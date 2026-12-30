@@ -1,6 +1,6 @@
 /*
  * Bittorrent Client using Qt and libtorrent.
- * Copyright (C) 2019  Mike Tzou (Chocobo1)
+ * Copyright (C) 2019-2024  Mike Tzou (Chocobo1)
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -28,17 +28,15 @@
 
 "use strict";
 
-const submitLoginForm = (event) => {
-    event.preventDefault();
+const submitLoginForm = () => {
+    const errorMsgElement = document.getElementById("error_msg");
+    errorMsgElement.textContent = ""; // clear previous error
 
-    const errorMsgElement = document.getElementById('error_msg');
-    errorMsgElement.textContent = ''; // clear previous error
+    const usernameElement = document.getElementById("username");
+    const passwordElement = document.getElementById("password");
 
-    const usernameElement = document.getElementById('username');
-    const passwordElement = document.getElementById('password');
-
-    fetch('api/v2/auth/login', {
-            method: 'POST',
+    fetch("api/v2/auth/login", {
+            method: "POST",
             body: new URLSearchParams({
                 username: usernameElement.value,
                 password: passwordElement.value
@@ -58,11 +56,14 @@ const submitLoginForm = (event) => {
                 errorMsgElement.textContent = `Unable to log in, server is probably unreachable.\n${error}`;
             });
 
-    passwordElement.value = ''; // clear previous value
+    passwordElement.value = ""; // clear previous value
 };
 
-document.addEventListener('DOMContentLoaded', () => {
-    const loginForm = document.getElementById('loginform');
-    loginForm.method = 'POST';
-    loginForm.addEventListener('submit', submitLoginForm);
+document.addEventListener("DOMContentLoaded", (_event) => {
+    const loginForm = document.getElementById("loginform");
+    loginForm.method = "POST";
+    loginForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        submitLoginForm();
+    });
 });

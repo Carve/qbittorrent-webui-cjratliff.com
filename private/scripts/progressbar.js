@@ -42,8 +42,8 @@ window.qBittorrent.ProgressBar ??= (() => {
             height: 12,
             darkbg: "var(--color-primary)",
             darkfg: "var(--color-background)",
-            lightbg: "var(--color-primary)",
-            lightfg: "var(--color-text-alt)",
+            lightbg: "var(--color-text-alt)",
+            lightfg: "var(--color-background)",
         };
 
         #value = 0;
@@ -69,9 +69,9 @@ window.qBittorrent.ProgressBar ??= (() => {
 
             this.#light.style.width = "100%";
             this.#light.style.height = `${ProgressBar.#styles.height}px`;
-            this.#light.style.background = ProgressBar.#styles.lightfg;
+            this.#light.style.background = ProgressBar.#styles.lightbg;
             this.#light.style.boxSizing = "content-box";
-            this.#light.style.color = ProgressBar.#styles.darkfg;
+            this.#light.style.color = ProgressBar.#styles.lightfg;
             this.#light.style.position = "absolute";
             this.#light.style.textAlign = "center";
             this.#light.style.left = "0";
@@ -110,13 +110,9 @@ window.qBittorrent.ProgressBar ??= (() => {
             this.#light.style.clipPath = `inset(0 0 0 ${this.#value}%)`;
         }
 
-        invertHex(hex) {
-            return (Number(`0x1${hex}`) ^ 0xFFFFFF).toString(16).substr(1).toUpperCase()
-        }
-
+        // theme: override the filled part's color, or restore it when no color is given
         setBackgroundColor(color) {
-            this.#dark.style.backgroundColor = color;
-            this.#light.style.backgroundColor = invertHex(color) || color;
+            this.#dark.style.background = color || ProgressBar.#styles.darkbg;
         }
     }
 

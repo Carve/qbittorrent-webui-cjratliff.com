@@ -30,9 +30,9 @@
 <div id="torrentCreatorContainer">
     <ul id="torrentCreationTasksTableMenu" class="contextMenu">
         <li><a href="#exportTorrent"><img src="images/edit-copy.svg" alt="Download Torrent">
-               Export Torrent</a></li>
+                Export Torrent</a></li>
         <li><a href="#deleteTask"><img src="images/list-remove.svg" alt="Remove Task">
-               Remove Task</a></li>
+                Remove Task</a></li>
     </ul>
     <div id="torrentCreatorTopBar">
         <button type="button" id="addTaskButton">
@@ -40,18 +40,15 @@
         </button>
     </div>
     <div id="torrentCreatorContentView">
-        <div id="torrentCreationTasksTableFixedHeaderDiv" class="dynamicTableFixedHeaderDiv">
-            <table class="dynamicTable" style="position:relative;">
-                <thead>
-                    <tr class="dynamicTableHeader"></tr>
-                </thead>
-            </table>
-        </div>
         <div id="torrentCreationTasksTableDiv" class="dynamicTableDiv">
+            <div id="torrentCreationTasksTableFixedHeaderDiv" class="dynamicTableFixedHeaderDiv">
+                <table class="dynamicTable" style="position:relative;">
+                    <thead>
+                        <tr class="dynamicTableHeader"></tr>
+                    </thead>
+                </table>
+            </div>
             <table class="dynamicTable">
-                <thead>
-                    <tr class="dynamicTableHeader"></tr>
-                </thead>
                 <tbody></tbody>
             </table>
         </div>
@@ -91,7 +88,7 @@
                         if (!confirm("Are you sure you want to delete selected tasks?"))
                             return;
 
-                        selectedTasks.forEach(task => {
+                        for (const task of selectedTasks) {
                             fetch("api/v2/torrentcreator/deleteTask", {
                                 method: "POST",
                                 body: new URLSearchParams({
@@ -100,7 +97,7 @@
                             }).then((response) => {
                                 load();
                             });
-                        });
+                        }
                     },
                     exportTorrent: exportTorrents,
                 },
@@ -242,23 +239,24 @@
                 table.clear();
 
                 if (responseJSON.length > 0) {
-                    for (let i = 0; i < responseJSON.length; ++i) {
-                        const status = responseJSON[i].status;
+                    for (const entry of responseJSON) {
+                        const status = entry.status;
                         const row = {
-                            rowId: responseJSON[i].taskID,
-                            source_path: responseJSON[i].sourcePath,
-                            progress: status === "Finished" ? 100 : responseJSON[i].progress,
+                            rowId: entry.taskID,
+                            source_path: entry.sourcePath,
+                            progress: status === "Finished" ? 100 : entry.progress,
                             status: status,
-                            torrent_format: responseJSON[i].format,
-                            piece_size: responseJSON[i].pieceSize,
-                            private: responseJSON[i].private,
-                            added_on: responseJSON[i].timeAdded,
-                            start_on: responseJSON[i].timeStarted,
-                            completion_on: responseJSON[i].timeFinished,
-                            trackers: responseJSON[i].trackers,
-                            comment: responseJSON[i].comment,
-                            source: responseJSON[i].source,
-                            error_message: responseJSON[i].errorMessage,
+                            torrent_format: entry.format,
+                            piece_size: entry.pieceSize,
+                            ignore_dotfiles: entry.ignoreDotfiles,
+                            private: entry.private,
+                            added_on: entry.timeAdded,
+                            start_on: entry.timeStarted,
+                            completion_on: entry.timeFinished,
+                            trackers: entry.trackers,
+                            comment: entry.comment,
+                            source: entry.source,
+                            error_message: entry.errorMessage,
                         };
 
                         table.updateRowData(row);

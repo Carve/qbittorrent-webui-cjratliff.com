@@ -22,7 +22,7 @@
             windowEl
         } = window.MUI.Windows.instances["confirmAutoTMMDialog"];
 
-        confirmText.textContent = "QBT_TR(Are you sure you want to enable Automatic Torrent Management for the selected torrent(s)? They may be relocated.)QBT_TR[CONTEXT=confirmAutoTMMDialog]";
+        confirmText.textContent = "Are you sure you want to enable Automatic Torrent Management for the selected torrent(s)? They may be relocated.";
 
         cancelButton.addEventListener("click", (e) => { window.qBittorrent.Client.closeWindow(windowEl); });
         confirmButton.addEventListener("click", (e) => {

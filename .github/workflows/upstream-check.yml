@@ -1,0 +1,44 @@
+name: Upstream WebUI check
+
+on:
+  schedule:
+    - cron: "0 12 * * 1" # Mondays 12:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Merge the latest upstream release
+        id: sync
+        run: node tools/upstream-sync.mjs update --report "$RUNNER_TEMP/report.md"
+
+      - name: Open a pull request
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ steps.sync.outputs.target }}
+          CONFLICTS: ${{ steps.sync.outputs.conflicts }}
+        run: |
+          branch="upstream/$TARGET"
+          # never overwrite a branch that may hold hand-resolved conflicts
+          if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
+            echo "$branch already exists, nothing to do"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add -A
+          git commit -m "Merge upstream WebUI $TARGET"
+          git push origin "$branch"
+          draft=""
+          if [ "$CONFLICTS" = "true" ]; then draft="--draft"; fi
+          gh pr create $draft --head "$branch" --base "$GITHUB_REF_NAME" \
+            --title "Merge upstream WebUI $TARGET" --body-file "$RUNNER_TEMP/report.md"

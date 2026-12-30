@@ -108,25 +108,24 @@ window.qBittorrent.Dialog ??= (() => {
 })();
 Object.freeze(window.qBittorrent.Dialog);
 
-const LocalPreferences = new window.qBittorrent.LocalPreferences.LocalPreferences();
-
 let saveWindowSize = () => {};
 let loadWindowWidth = () => {};
 let loadWindowHeight = () => {};
 let showDownloadPage = () => {};
-let globalUploadLimitFN = () => {};
+let globalLimitFN = () => {};
 let uploadLimitFN = () => {};
 let shareRatioFN = () => {};
 let toggleSequentialDownloadFN = () => {};
 let toggleFirstLastPiecePrioFN = () => {};
 let setSuperSeedingFN = () => {};
 let setForceStartFN = () => {};
-let globalDownloadLimitFN = () => {};
 let StatisticsLinkFN = () => {};
 let downloadLimitFN = () => {};
 let deleteSelectedTorrentsFN = () => {};
 let stopFN = () => {};
 let startFN = () => {};
+let pauseSessionFN = () => {};
+let resumeSessionFN = () => {};
 let autoTorrentManagementFN = () => {};
 let recheckFN = () => {};
 let reannounceFN = () => {};
@@ -134,6 +133,7 @@ let setLocationFN = () => {};
 let renameFN = () => {};
 let renameFilesFN = () => {};
 let startVisibleTorrentsFN = () => {};
+let forceStartVisibleTorrentsFN = () => {};
 let stopVisibleTorrentsFN = () => {};
 let deleteVisibleTorrentsFN = () => {};
 let torrentNewCategoryFN = () => {};
@@ -155,34 +155,37 @@ let copyInfohashFN = (policy) => {};
 let copyMagnetLinkFN = () => {};
 let copyIdFN = () => {};
 let copyCommentFN = () => {};
+let copyContentPathFN = () => {};
 let setQueuePositionFN = () => {};
 let exportTorrentFN = () => {};
 
 const initializeWindows = () => {
+    const localPreferences = new window.qBittorrent.LocalPreferences.LocalPreferences();
+
     saveWindowSize = (windowName, windowId = windowName) => {
         const windowInstance = MochaUI.Windows.instances[windowId];
         const size = windowInstance.contentWrapperEl.getSize();
-        LocalPreferences.set(`window_${windowName}_width`, size.x);
-        LocalPreferences.set(`window_${windowName}_height`, size.y);
+        localPreferences.set(`window_${windowName}_width`, size.x);
+        localPreferences.set(`window_${windowName}_height`, size.y);
     };
 
     loadWindowWidth = (windowId, defaultValue, limitToViewportWidth = true) => {
         if (limitToViewportWidth)
             defaultValue = window.qBittorrent.Dialog.limitWidthToViewport(defaultValue);
-        return LocalPreferences.get(`window_${windowId}_width`, defaultValue);
+        return localPreferences.get(`window_${windowId}_width`, defaultValue);
     };
 
     loadWindowHeight = (windowId, defaultValue, limitToViewportHeight = true) => {
         if (limitToViewportHeight)
             defaultValue = window.qBittorrent.Dialog.limitHeightToViewport(defaultValue);
-        return LocalPreferences.get(`window_${windowId}_height`, defaultValue);
+        return localPreferences.get(`window_${windowId}_height`, defaultValue);
     };
 
     const addClickEvent = (el, fn) => {
-        ["Link", "Button"].each((item) => {
+        for (const item of ["Link", "Button"]) {
             if (document.getElementById(el + item))
-                document.getElementById(el + item).addEventListener("click", fn);
-        });
+                document.getElementById(el + item).addEventListener("click", (event) => fn(event));
+        }
     };
 
     addClickEvent("download", (e) => {
@@ -214,7 +217,7 @@ const initializeWindows = () => {
             paddingVertical: 0,
             paddingHorizontal: 0,
             width: loadWindowWidth(id, 500),
-            height: loadWindowHeight(id, 300),
+            height: loadWindowHeight(id, 350),
             onResize: window.qBittorrent.Misc.createDebounceHandler(500, (e) => {
                 saveWindowSize(id);
             })
@@ -297,51 +300,47 @@ const initializeWindows = () => {
         });
     });
 
-    addClickEvent("upload", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-
-        const id = "uploadPage";
-        new MochaUI.Window({
-            id: id,
-            icon: "images/qbittorrent-tray.svg",
-            title: "Upload local torrent",
-            loadMethod: "iframe",
-            contentURL: "upload.html",
-            addClass: "windowFrame", // fixes iframe scrolling on iOS Safari
-            scrollbars: true,
-            maximizable: false,
-            paddingVertical: 0,
-            paddingHorizontal: 0,
-            width: loadWindowWidth(id, 500),
-            height: loadWindowHeight(id, 460),
-            onResize: window.qBittorrent.Misc.createDebounceHandler(500, (e) => {
-                saveWindowSize(id);
-            })
-        });
-        updateMainData();
+    document.querySelector("#uploadButton #fileselectButton").addEventListener("click", function(event) {
+        // clear the value so that reselecting the same file(s) still triggers the 'change' event
+        this.value = null;
     });
 
-    globalUploadLimitFN = () => {
-        const contentURL = new URL("speedlimit.html", window.location);
-        contentURL.search = new URLSearchParams({
-            v: "${CACHEID}",
-            hashes: "global",
-            type: "upload",
+    // make the entire anchor tag trigger the input, despite the input's label not spanning the entire anchor
+    document.getElementById("uploadLink").addEventListener("click", (e) => {
+        const fileSelector = document.getElementById("fileselectLink");
+        // clear the value so that reselecting the same file(s) still triggers the 'change' event
+        if (e.target === fileSelector) {
+            e.target.value = null;
+        }
+        else {
+            e.preventDefault();
+            fileSelector.click();
+        }
+    });
+
+    for (const element of document.querySelectorAll("#uploadButton #fileselectButton, #uploadLink #fileselectLink")) {
+        element.addEventListener("change", (event) => {
+            if (element.files.length === 0)
+                return;
+
+            window.qBittorrent.Client.uploadTorrentFiles(element.files);
         });
+    }
+
+    globalLimitFN = () => {
         new MochaUI.Window({
-            id: "uploadLimitPage",
+            id: "globalSpeedLimitsPage",
             icon: "images/qbittorrent-tray.svg",
-            title: "Global Upload Speed Limit",
-            loadMethod: "iframe",
-            contentURL: contentURL.toString(),
+            title: "Global Speed Limits",
+            loadMethod: "xhr",
+            contentURL: "views/globalspeedlimits.html?v=${CACHEID}",
             scrollbars: false,
             resizable: false,
             maximizable: false,
             paddingVertical: 0,
             paddingHorizontal: 0,
-            width: window.qBittorrent.Dialog.limitWidthToViewport(424),
-            height: 100
+            width: window.qBittorrent.Dialog.limitWidthToViewport(480),
+            height: 245
         });
     };
 
@@ -381,11 +380,10 @@ const initializeWindows = () => {
         let torrentsHaveSameShareRatio = true;
 
         // check if all selected torrents have same share ratio
-        for (let i = 0; i < hashes.length; ++i) {
-            const hash = hashes[i];
+        for (const hash of hashes) {
             const row = torrentsTable.getRow(hash).full_data;
             const origValues = `${row.ratio_limit}|${row.seeding_time_limit}|${row.inactive_seeding_time_limit}|${row.max_ratio}`
-                + `|${row.max_seeding_time}|${row.max_inactive_seeding_time}|${row.share_limit_action}`;
+                + `|${row.max_seeding_time}|${row.max_inactive_seeding_time}|${row.share_limit_action}|${row.share_limits_mode}`;
 
             // initialize value
             if (shareRatio === null)
@@ -473,29 +471,6 @@ const initializeWindows = () => {
         }
     };
 
-    globalDownloadLimitFN = () => {
-        const contentURL = new URL("speedlimit.html", window.location);
-        contentURL.search = new URLSearchParams({
-            v: "${CACHEID}",
-            hashes: "global",
-            type: "download",
-        });
-        new MochaUI.Window({
-            id: "downloadLimitPage",
-            icon: "images/qbittorrent-tray.svg",
-            title: "Global Download Speed Limit",
-            loadMethod: "iframe",
-            contentURL: contentURL.toString(),
-            scrollbars: false,
-            resizable: false,
-            maximizable: false,
-            paddingVertical: 0,
-            paddingHorizontal: 0,
-            width: window.qBittorrent.Dialog.limitWidthToViewport(424),
-            height: 100
-        });
-    };
-
     StatisticsLinkFN = () => {
         const id = "statisticspage";
         new MochaUI.Window({
@@ -551,7 +526,7 @@ const initializeWindows = () => {
                 new MochaUI.Modal({
                     ...window.qBittorrent.Dialog.baseModalOptions,
                     id: "confirmDeletionPage",
-                    title: "QBT_TR(Remove torrent(s))QBT_TR[CONTEXT=confirmDeletionDlg]",
+                    title: "Remove torrent(s)",
                     data: {
                         hashes: hashes,
                         forceDeleteFiles: forceDeleteFiles
@@ -619,6 +594,30 @@ const initializeWindows = () => {
             });
             updateMainData();
         }
+    };
+
+    pauseSessionFN = () => {
+        fetch("api/v2/transfer/pauseSession", {
+            method: "POST",
+        }).then((response) => {
+            if (!response.ok) {
+                alert("Unable to pause the session.");
+                return;
+            }
+            updateMainData();
+        });
+    };
+
+    resumeSessionFN = () => {
+        fetch("api/v2/transfer/resumeSession", {
+            method: "POST",
+        }).then((response) => {
+            if (!response.ok) {
+                alert("Unable to resume the session.");
+                return;
+            }
+            updateMainData();
+        });
     };
 
     autoTorrentManagementFN = () => {
@@ -806,6 +805,28 @@ const initializeWindows = () => {
         }
     };
 
+    forceStartVisibleTorrentsFN = () => {
+        const hashes = torrentsTable.getFilteredTorrentsHashes(selectedStatus, selectedCategory, selectedTag, selectedTracker);
+        if (hashes.length > 0) {
+            fetch("api/v2/torrents/setForceStart", {
+                    method: "POST",
+                    body: new URLSearchParams({
+                        hashes: hashes.join("|"),
+                        value: "true"
+                    })
+                })
+                .then((response) => {
+                    if (!response.ok) {
+                        alert("Unable to force start torrents.");
+                        return;
+                    }
+
+                    updateMainData();
+                    updatePropertiesPanel();
+                });
+        }
+    };
+
     stopVisibleTorrentsFN = () => {
         const hashes = torrentsTable.getFilteredTorrentsHashes(selectedStatus, selectedCategory, selectedTag, selectedTracker);
         if (hashes.length > 0) {
@@ -834,7 +855,7 @@ const initializeWindows = () => {
                 new MochaUI.Modal({
                     ...window.qBittorrent.Dialog.baseModalOptions,
                     id: "confirmDeletionPage",
-                    title: "QBT_TR(Remove torrent(s))QBT_TR[CONTEXT=confirmDeletionDlg]",
+                    title: "Remove torrent(s)",
                     data: {
                         hashes: hashes,
                         isDeletingVisibleTorrents: true
@@ -890,8 +911,8 @@ const initializeWindows = () => {
             maximizable: false,
             paddingVertical: 0,
             paddingHorizontal: 0,
-            width: window.qBittorrent.Dialog.limitWidthToViewport(400),
-            height: 200
+            width: window.qBittorrent.Dialog.limitWidthToViewport(500),
+            height: 400
         });
     };
 
@@ -932,8 +953,8 @@ const initializeWindows = () => {
             maximizable: false,
             paddingVertical: 0,
             paddingHorizontal: 0,
-            width: window.qBittorrent.Dialog.limitWidthToViewport(400),
-            height: 200
+            width: window.qBittorrent.Dialog.limitWidthToViewport(500),
+            height: 400
         });
     };
 
@@ -955,8 +976,8 @@ const initializeWindows = () => {
             maximizable: false,
             paddingVertical: 0,
             paddingHorizontal: 0,
-            width: window.qBittorrent.Dialog.limitWidthToViewport(400),
-            height: 200
+            width: window.qBittorrent.Dialog.limitWidthToViewport(500),
+            height: 400
         });
     };
 
@@ -978,8 +999,8 @@ const initializeWindows = () => {
             maximizable: false,
             paddingVertical: 0,
             paddingHorizontal: 0,
-            width: window.qBittorrent.Dialog.limitWidthToViewport(400),
-            height: 200
+            width: window.qBittorrent.Dialog.limitWidthToViewport(500),
+            height: 400
         });
     };
 
@@ -1064,6 +1085,10 @@ const initializeWindows = () => {
     torrentRemoveAllTagsFN = () => {
         const hashes = torrentsTable.selectedRowsIds();
         if (hashes.length) {
+            if (window.qBittorrent.Cache.preferences.get().confirm_remove_all_tags
+                && !confirm("Remove all tags from selected torrents?"))
+                return;
+
             fetch("api/v2/torrents/removeTags", {
                 method: "POST",
                 body: new URLSearchParams({
@@ -1129,11 +1154,33 @@ const initializeWindows = () => {
             || (trackerHost === TRACKERS_WARNING))
             return;
 
+        const urls = [...trackerMap.get(trackerHost).keys()].map(encodeURIComponent).join("|");
+
+        const trackerRemoved = () => {
+            updateMainData();
+            window.qBittorrent.Filters.clearTrackerFilter();
+        };
+
+        if (!window.qBittorrent.Cache.preferences.get().confirm_remove_tracker_from_all_torrents) {
+            fetch("api/v2/torrents/removeTrackers", {
+                    method: "POST",
+                    body: new URLSearchParams({
+                        hash: "*",
+                        urls: urls
+                    })
+                })
+                .then((response) => {
+                    if (response.ok)
+                        trackerRemoved();
+                });
+            return;
+        }
+
         const contentURL = new URL("confirmtrackerdeletion.html", window.location);
         contentURL.search = new URLSearchParams({
             v: "${CACHEID}",
             host: trackerHost,
-            urls: [...trackerMap.get(trackerHost).keys()].map(encodeURIComponent).join("|")
+            urls: urls
         });
         new MochaUI.Window({
             id: "confirmDeletionPage",
@@ -1146,10 +1193,7 @@ const initializeWindows = () => {
             padding: 10,
             width: window.qBittorrent.Dialog.limitWidthToViewport(424),
             height: 100,
-            onCloseComplete: () => {
-                updateMainData();
-                window.qBittorrent.Filters.clearTrackerFilter();
-            }
+            onCloseComplete: trackerRemoved
         });
     };
 
@@ -1158,10 +1202,8 @@ const initializeWindows = () => {
         const names = [];
         if (selectedRows.length > 0) {
             const rows = torrentsTable.getFilteredAndSortedRows();
-            for (let i = 0; i < selectedRows.length; ++i) {
-                const hash = selectedRows[i];
+            for (const hash of selectedRows)
                 names.push(rows[hash].full_data.name);
-            }
         }
         return names.join("\n");
     };
@@ -1196,10 +1238,8 @@ const initializeWindows = () => {
         const magnets = [];
         if (selectedRows.length > 0) {
             const rows = torrentsTable.getFilteredAndSortedRows();
-            for (let i = 0; i < selectedRows.length; ++i) {
-                const hash = selectedRows[i];
+            for (const hash of selectedRows)
                 magnets.push(rows[hash].full_data.magnet_uri);
-            }
         }
         return magnets.join("\n");
     };
@@ -1213,14 +1253,27 @@ const initializeWindows = () => {
         const comments = [];
         if (selectedRows.length > 0) {
             const rows = torrentsTable.getFilteredAndSortedRows();
-            for (let i = 0; i < selectedRows.length; ++i) {
-                const hash = selectedRows[i];
+            for (const hash of selectedRows) {
                 const comment = rows[hash].full_data.comment;
                 if (comment && (comment !== ""))
                     comments.push(comment);
             }
         }
         return comments.join("\n---------\n");
+    };
+
+    copyContentPathFN = () => {
+        const selectedRows = torrentsTable.selectedRowsIds();
+        const contentPaths = [];
+        if (selectedRows.length > 0) {
+            const rows = torrentsTable.getFilteredAndSortedRows();
+            for (const hash of selectedRows) {
+                const contentPath = rows[hash].full_data.content_path;
+                if ((contentPath !== null) && (contentPath.length > 0))
+                    contentPaths.push(contentPath);
+            }
+        }
+        return contentPaths.join("\n");
     };
 
     exportTorrentFN = async () => {
@@ -1274,33 +1327,61 @@ const initializeWindows = () => {
         }
     });
 
-    ["stop", "start", "recheck"].each((item) => {
+    addClickEvent("pauseSession", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+
+        pauseSessionFN();
+    });
+
+    addClickEvent("resumeSession", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+
+        resumeSessionFN();
+    });
+
+    addClickEvent("selectAll", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+
+        torrentsTable.selectAll();
+    });
+
+    addClickEvent("invertSelection", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+
+        torrentsTable.selectInverse();
+    });
+
+    for (const item of ["stop", "start", "recheck"]) {
         addClickEvent(item, (e) => {
             e.preventDefault();
             e.stopPropagation();
 
             const hashes = torrentsTable.selectedRowsIds();
-            if (hashes.length) {
-                hashes.each((hash, index) => {
+            if (hashes.length > 0) {
+                for (const hash of hashes) {
                     fetch(`api/v2/torrents/${item}`, {
                         method: "POST",
                         body: new URLSearchParams({
                             hashes: hash
                         })
                     });
-                });
+                }
                 updateMainData();
             }
         });
-    });
+    }
 
-    ["decreasePrio", "increasePrio", "topPrio", "bottomPrio"].each((item) => {
+    for (const item of ["decreasePrio", "increasePrio", "topPrio", "bottomPrio"]) {
         addClickEvent(item, (e) => {
             e.preventDefault();
             e.stopPropagation();
             setQueuePositionFN(item);
         });
-    });
+    }
 
     setQueuePositionFN = (cmd) => {
         const hashes = torrentsTable.selectedRowsIds();

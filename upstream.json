@@ -1,0 +1,10 @@
+{
+    "repository": "https://github.com/qbittorrent/qBittorrent.git",
+    "path": "src/webui/www",
+    "ref": "release-5.3.2",
+    "commit": "63f379494f2a95a49a977b235e5f48f06e883877",
+    "directories": [
+        "private",
+        "public"
+    ]
+}

@@ -1,24 +1,49 @@
 <div id="BehaviorTab" class="PrefTab">
     <fieldset class="settings">
-        <legend>Language</legend>
-        <label for="locale_select">User interface language:</label>
-        <select id="locale_select">
-            ${LANGUAGE_OPTIONS}
-        </select>
+        <legend>Localization</legend>
+        <table>
+            <tbody>
+                <tr>
+                    <td><label for="locale_select">User interface language:</label></td>
+                    <td>
+                        <select id="locale_select">
+                            ${LANGUAGE_OPTIONS}
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label for="dateFormatSelect">Date format:</label></td>
+                    <td>
+                        <select id="dateFormatSelect">
+                            <option value="default" selected>Browser default</option>
+                        </select>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
     </fieldset>
 
     <fieldset class="settings">
         <legend>Interface</legend>
-        <label for="colorSchemeSelect">Color scheme:</label>
-        <select id="colorSchemeSelect">
-            <option value="0">Auto</option>
-            <option value="1">Light</option>
-            <option value="2">Dark</option>
-        </select>
+        <div class="formRow" style="margin-bottom: 3px;">
+            <label for="colorSchemeSelect">Color scheme:</label>
+            <select id="colorSchemeSelect">
+                <option value="0">Auto</option>
+                <option value="1">Light</option>
+                <option value="2">Dark</option>
+            </select>
+        </div>
+        <div class="formRow">
+            <label for="displayDensitySelect">Display density:</label>
+            <select id="displayDensitySelect">
+                <option value="default">Default</option>
+                <option value="compact">Compact</option>
+            </select>
+        </div>
     </fieldset>
 
     <fieldset class="settings">
-        <legend>Transfer list</legend>
+        <legend>Transfer List</legend>
         <div class="formRow" style="margin-bottom: 3px;" title="Shows a confirmation dialog upon torrent deletion">
             <input type="checkbox" id="confirmTorrentDeletion">
             <label for="confirmTorrentDeletion">Confirm when deleting torrents</label>
@@ -68,6 +93,26 @@
     </fieldset>
 
     <fieldset class="settings">
+        <legend>Status bar</legend>
+        <div class="formRow" style="margin-bottom: 3px;">
+            <input type="checkbox" id="statusBarExternalIP">
+            <label for="statusBarExternalIP">Show external IP</label>
+        </div>
+    </fieldset>
+
+    <fieldset class="settings">
+        <legend>Search</legend>
+        <div class="formRow" style="margin-bottom: 3px;">
+            <input type="checkbox" id="storeSearchJobs" onclick="qBittorrent.Preferences.updateStoreSearchJobsEnabled();">
+            <label for="storeSearchJobs">Save search tabs</label>
+        </div>
+        <div class="formRow" style="margin-bottom: 3px; margin-left: 30px;">
+            <input type="checkbox" id="storeSearchJobResults">
+            <label for="storeSearchJobResults">Also save search results</label>
+        </div>
+    </fieldset>
+
+    <fieldset class="settings">
         <legend>
             <input type="checkbox" id="filelog_checkbox" onclick="qBittorrent.Preferences.updateFileLogEnabled();">
             <label for="filelog_checkbox">Log Files</label>
@@ -99,11 +144,6 @@
         </table>
     </fieldset>
 
-    <div class="formRow" style="margin-bottom: 3px;">
-        <input type="checkbox" id="statusBarExternalIP">
-        <label for="statusBarExternalIP">Show external IP in status bar</label>
-    </div>
-
     <div class="formRow" style="margin-bottom: 5px;">
         <input type="checkbox" id="performanceWarning">
         <label for="performanceWarning">Log performance warnings</label>
@@ -112,12 +152,16 @@
     <fieldset class="settings">
         <legend title="Following settings are WebUI only">Custom WebUI settings</legend>
         <div class="formRow" style="margin-bottom: 3px;">
+            <input type="checkbox" id="addTorrentWindowEnabled">
+            <label for="addTorrentWindowEnabled">Display torrent content and some options</label>
+        </div>
+        <div class="formRow" style="margin-bottom: 3px;">
             <input type="checkbox" id="displayFullURLTrackerColumn">
             <label for="displayFullURLTrackerColumn">Display full announce URL in the Tracker column</label>
         </div>
         <div class="formRow" style="margin-bottom: 3px;">
             <input type="checkbox" id="useVirtualList">
-            <label for="useVirtualList">QBT_TR(Enable optimized table rendering (experimental))QBT_TR[CONTEXT=OptionsDialog]</label>
+            <label for="useVirtualList">Enable optimized table rendering</label>
         </div>
     </fieldset>
 </div>
@@ -156,9 +200,46 @@
                 <label for="mergeTrackersInput">Merge trackers to existing torrent</label>
             </div>
         </fieldset>
+        <fieldset class="settings">
+            <legend>
+                <label>Store backup .torrent file</label>
+            </legend>
+            <table id="torrentBackupSettings">
+                <tbody>
+                    <tr>
+                        <td>
+                            <input type="checkbox" id="torrentBackupDirCheckbox" onclick="qBittorrent.Preferences.updateTorrentBackupControls();">
+                            <label id="backupDirLabel" for="torrentBackupDirCheckbox">Store backup in:</label>
+                        </td>
+                        <td>
+                            <input type="text" id="torrentBackupDir" class="pathDirectory" style="width: 30em;" autocorrect="off" autocapitalize="none" aria-labelledby="backupDirLabel">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <input type="checkbox" id="torrentBackupFinishedDirCheckbox" onclick="qBittorrent.Preferences.updateFinishedTorrentBackupControls();">
+                            <label id="backupDirFinLabel" for="torrentBackupFinishedDirCheckbox">When torrent finished move backup to:</label>
+                        </td>
+                        <td>
+                            <input type="text" id="torrentBackupFinishedDir" class="pathDirectory" style="width: 30em;" autocorrect="off" autocapitalize="none" aria-labelledby="backupDirFinLabel">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <input type="checkbox" id="torrentBackupRemoveCheckbox">
+                            <label id="backupRemoveLabel" for="torrentBackupRemoveCheckbox">Remove backup when removing torrent</label>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </fieldset>
         <div class="formRow">
-            <input type="checkbox" id="deletetorrentfileafter_checkbox">
-            <label for="deletetorrentfileafter_checkbox">Delete .torrent files afterwards</label>
+            <input type="checkbox" id="deleteTorrentFileAfterCheckbox">
+            <label for="deleteTorrentFileAfterCheckbox">Delete .torrent files afterwards</label>
+        </div>
+        <div class="formRow" style="margin-left: 30px;" title="Also delete .torrent files whose addition was cancelled">
+            <input type="checkbox" id="deleteCancelledTorrentFileCheckbox">
+            <label for="deleteCancelledTorrentFileCheckbox">Also when addition is cancelled</label>
         </div>
     </fieldset>
 
@@ -230,10 +311,6 @@
             </tbody>
         </table>
         <div class="formRow">
-            <input type="checkbox" id="use_subcategories_checkbox">
-            <label for="use_subcategories_checkbox">Use Subcategories</label>
-        </div>
-        <div class="formRow">
             <input type="checkbox" id="categoryPathsManualModeCheckbox" title="Resolve relative Save Path against appropriate Category path instead of Default one">
             <label for="categoryPathsManualModeCheckbox">Use Category paths in Manual Mode</label>
         </div>
@@ -250,28 +327,10 @@
                 <tr>
                     <td>
                         <input type="checkbox" id="temppath_checkbox" onclick="qBittorrent.Preferences.updateTempDirEnabled();">
-                        <label id="tempPathLabel" for="temppath_checkbox">Keep incomplete torrents in:</label>
+                        <label id="tempPathLabel" for="temppath_checkbox">Use another path for incomplete torrents:</label>
                     </td>
                     <td>
                         <input type="text" id="temppath_text" class="pathDirectory" autocorrect="off" autocapitalize="none" aria-labelledby="tempPathLabel">
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <input type="checkbox" id="exportdir_checkbox" onclick="qBittorrent.Preferences.updateExportDirEnabled();">
-                        <label id="exportDirLabel" for="exportdir_checkbox">Copy .torrent files to:</label>
-                    </td>
-                    <td>
-                        <input type="text" id="exportdir_text" class="pathDirectory" autocorrect="off" autocapitalize="none" aria-labelledby="exportDirLabel">
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <input type="checkbox" id="exportdirfin_checkbox" onclick="qBittorrent.Preferences.updateExportDirFinEnabled();">
-                        <label id="exportDirFinLabel" for="exportdirfin_checkbox">Copy .torrent files for finished downloads to:</label>
-                    </td>
-                    <td>
-                        <input type="text" id="exportdirfin_text" class="pathDirectory" autocorrect="off" autocapitalize="none" aria-labelledby="exportDirFinLabel">
                     </td>
                 </tr>
             </tbody>
@@ -311,7 +370,7 @@
                         <label for="src_email_txt">From:</label>
                     </td>
                     <td>
-                        <input type="text" id="src_email_txt">
+                        <input type="text" id="src_email_txt" placeholder="qBittorrent_notification@example.com" style="width: 40em;" title="Provide the sending email address.">
                     </td>
                 </tr>
                 <tr>
@@ -319,7 +378,15 @@
                         <label for="dest_email_txt">To:</label>
                     </td>
                     <td>
-                        <input type="text" id="dest_email_txt">
+                        <input type="text" id="dest_email_txt" style="width: 40em;" title="Provide the recipient email address or addresses.
+
+Separate multiple emails with a semicolon.
+Separate multiple email addresses within each email with a comma.
+
+Example:
+a@x.com;b@y.com,c@z.com - send two emails: the first to just a@x.com, the second to both b@y.com and c@z.com
+
+Note: b@y.com & c@z.com will both see each other's email addresses, whereas a@x.com will not see them nor be seen.">
                     </td>
                 </tr>
                 <tr>
@@ -327,14 +394,38 @@
                         <label for="smtp_server_txt">SMTP server:</label>
                     </td>
                     <td>
-                        <input type="text" id="smtp_server_txt">
+                        <input type="text" id="smtp_server_txt" placeholder="smtp.example.com:465" style="width: 40em;" title="Provide the SMTP server address for sending email notifications.
+
+The server address can be entered either as a DNS name or an IP address (DNS name recommended).
+To manually specify the server port, add a colon and then the port number to the end.
+
+Example:
+smtp.example.com:465 - connect to server smtp.example.com on port 465">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <label for="mailNotificationEncryptionCombobox">SMTP encryption:</label>
+                    </td>
+                    <td>
+                        <select id="mailNotificationEncryptionCombobox" title="Select the encryption type used when sending SMTP emails
+
+None: no encryption used when sending emails
+(last choice if no other option) Default port : 25
+
+STARTTLS: use STARTTLS encryption when sending emails
+(alternative choice if supported) Default port : 587
+
+SMTPS: use SMTPS encryption when sending emails
+(best choice if supported) Default port : 465">
+                            <option value="None">None</option>
+                            <option value="STARTTLS">STARTTLS</option>
+                            <option value="SMTPS">SMTPS</option>
+                        </select>
                     </td>
                 </tr>
             </tbody>
         </table>
-        <div class="formRow">
-            <input type="checkbox" id="mail_ssl_checkbox"><label for="mail_ssl_checkbox">QBT_TR(This server requires a secure connection (SSL))QBT_TR[CONTEXT=OptionsDialog]</label>
-        </div>
         <fieldset class="settings">
             <legend>
                 <input type="checkbox" id="mail_auth_checkbox" onclick="qBittorrent.Preferences.updateMailAuthSettings();">
@@ -355,7 +446,7 @@
                             <label for="mail_password_text">Password:</label>
                         </td>
                         <td>
-                            <input type="password" id="mail_password_text">
+                            <input type="password" id="mail_password_text" autocomplete="new-password">
                         </td>
                     </tr>
                 </tbody>
@@ -368,7 +459,7 @@
 
     <fieldset class="settings">
         <legend>
-           Run external program
+            Run external program
         </legend>
         <div class="formRow">
             <input type="checkbox" id="autorunOnTorrentAddedCheckbox" onclick="qBittorrent.Preferences.updateAutoRunOnTorrentAdded();">
@@ -380,23 +471,23 @@
             <label id="autorunLabel" for="autorun_checkbox">Run on torrent finished:</label>
             <input type="text" id="autorunProg_txt" aria-labelledby="autorunLabel" style="width: 100%;">
         </div>
-        <div style="font-style: italic;">QBT_TR(Supported parameters (case sensitive):)QBT_TR[CONTEXT=OptionsDialog]
+        <div style="font-style: italic;">Supported parameters (case sensitive):
             <ul>
                 <li>%N: Torrent name</li>
                 <li>%L: Category</li>
-                <li>QBT_TR(%G: Tags (separated by comma))QBT_TR[CONTEXT=OptionsDialog]</li>
-                <li>QBT_TR(%F: Content path (same as root path for multifile torrent))QBT_TR[CONTEXT=OptionsDialog]</li>
-                <li>QBT_TR(%R: Root path (first torrent subdirectory path))QBT_TR[CONTEXT=OptionsDialog]</li>
+                <li>%G: Tags (separated by comma)</li>
+                <li>%F: Content path (same as root path for multifile torrent)</li>
+                <li>%R: Root path (first torrent subdirectory path)</li>
                 <li>%D: Save path</li>
                 <li>%C: Number of files</li>
-                <li>QBT_TR(%Z: Torrent size (bytes))QBT_TR[CONTEXT=OptionsDialog]</li>
+                <li>%Z: Torrent size (bytes)</li>
                 <li>%T: Current tracker</li>
                 <li>%I: Info hash v1</li>
                 <li>%J: Info hash v2</li>
                 <li>%K: Torrent ID</li>
                 <li>%M: Comment</li>
             </ul>
-            QBT_TR(Tip: Encapsulate parameter with quotation marks to avoid text being cut off at whitespace (e.g., "%N"))QBT_TR[CONTEXT=OptionsDialog]
+            Tip: Encapsulate parameter with quotation marks to avoid text being cut off at whitespace (e.g., "%N")
         </div>
     </fieldset>
 </div>
@@ -462,7 +553,7 @@
     <fieldset class="settings" id="fieldsetI2p">
         <legend>
             <input type="checkbox" id="i2pEnabledCheckbox" onclick="qBittorrent.Preferences.updateI2PSettingsEnabled();">
-            <label for="i2pEnabledCheckbox">QBT_TR(I2P (Experimental))QBT_TR[CONTEXT=OptionsDialog]</label>
+            <label for="i2pEnabledCheckbox">I2P (Experimental)</label>
         </legend>
         <table>
             <tbody>
@@ -486,6 +577,10 @@
             <input type="checkbox" id="i2pMixedMode" title="If &quot;mixed mode&quot; is enabled, I2P torrents are allowed to also get peers from other sources than the tracker, and connect to regular IPs, not providing any anonymization. This may be useful if the user is not interested in the anonymization of I2P, but still wants to be able to connect to I2P peers.">
             <label for="i2pMixedMode">Mixed mode</label>
         </div>
+        <div class="formRow" id="i2pPeXDiv">
+            <input type="checkbox" id="i2pPeXEnabled">
+            <label for="i2pPeXEnabled">Enable I2P Peer Exchange (I2P PeX) to find more peers (requires restart)</label>
+        </div>
     </fieldset>
 
     <fieldset class="settings">
@@ -498,7 +593,7 @@
                     </td>
                     <td>
                         <select id="peer_proxy_type_select" onchange="qBittorrent.Preferences.updatePeerProxySettings();">
-                            <option value="None">QBT_TR((None))QBT_TR[CONTEXT=OptionsDialog]</option>
+                            <option value="None">(None)</option>
                             <option value="SOCKS4">SOCKS4</option>
                             <option value="SOCKS5">SOCKS5</option>
                             <option value="HTTP">HTTP</option>
@@ -545,7 +640,7 @@
                             <label for="peer_proxy_password_text">Password:</label>
                         </td>
                         <td>
-                            <input type="password" id="peer_proxy_password_text">
+                            <input type="password" id="peer_proxy_password_text" autocomplete="new-password">
                         </td>
                     </tr>
                 </tbody>
@@ -581,7 +676,7 @@
         </legend>
         <div class="formRow">
             <input type="checkbox" id="ipfilter_text_checkbox" onclick="qBittorrent.Preferences.updateFilterSettings();">
-            <label id="ipfilterTextLabel" for="ipfilter_text_checkbox">QBT_TR(Filter path (.dat, .p2p, .p2b):)QBT_TR[CONTEXT=OptionsDialog]</label>
+            <label id="ipfilterTextLabel" for="ipfilter_text_checkbox">Filter path (.dat, .p2p, .p2b):</label>
             <input type="text" id="ipfilter_text" aria-labelledby="ipfilterTextLabel">
         </div>
         <div class="formRow">
@@ -818,6 +913,14 @@
                     </td>
                 </tr>
                 <tr>
+                    <td>
+                        <input type="radio" name="shareLimitMode" id="shareLimitModeAny" value="MatchAny">
+                        <label for="shareLimitModeAny">Any of the above</label>
+                        <input type="radio" name="shareLimitMode" id="shareLimitModeAll" value="MatchAll">
+                        <label for="shareLimitModeAll">All the above</label>
+                    </td>
+                </tr>
+                <tr>
                     <td style="text-align: right;"><label for="maxRatioSelect">then</label></td>
                     <td>
                         <select id="maxRatioSelect">
@@ -918,7 +1021,7 @@
 
 <div id="WebUITab" class="PrefTab invisible">
     <fieldset class="settings">
-        <legend>QBT_TR(Web User Interface (Remote control))QBT_TR[CONTEXT=OptionsDialog]</legend>
+        <legend>Web User Interface (Remote control)</legend>
         <table>
             <tbody>
                 <tr>
@@ -1050,6 +1153,10 @@
                         <td><label for="webUISessionTimeoutInput">Session timeout:</label></td>
                         <td><input type="number" id="webUISessionTimeoutInput" style="width: 6em;" min="0">&nbsp;&nbsp;sec</td>
                     </tr>
+                    <tr>
+                        <td><label for="webUISessionsCountLimitInput">Sessions count limit:</label></td>
+                        <td><input type="number" id="webUISessionsCountLimitInput" style="width: 7em;" min="0">&nbsp;&nbsp;<i>0 means unlimited</i></td>
+                    </tr>
                 </tbody>
             </table>
         </fieldset>
@@ -1079,7 +1186,7 @@
             </div>
             <div class="formRow">
                 <input type="checkbox" id="secureCookieCheckbox">
-                <label for="secureCookieCheckbox">QBT_TR(Enable cookie Secure flag (requires HTTPS or localhost connection))QBT_TR[CONTEXT=OptionsDialog]</label>
+                <label for="secureCookieCheckbox">Enable cookie Secure flag (requires HTTPS or localhost connection)</label>
             </div>
 
             <fieldset class="settings">
@@ -1094,11 +1201,11 @@
                                 <label for="webuiDomainTextarea">Server domains:</label>
                             </td>
                             <td>
-                                <textarea id="webuiDomainTextarea" rows="1" cols="60" title="QBT_TR(Whitelist for filtering HTTP Host header values.
+                                <textarea id="webuiDomainTextarea" rows="1" cols="60" title="Whitelist for filtering HTTP Host header values.
 In order to defend against DNS rebinding attack,
 you should put in domain names used by WebUI server.
 
-Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsDialog]"></textarea>
+Use ';' to split multiple entries. Can use wildcard '*'."></textarea>
                             </td>
                         </tr>
                     </tbody>
@@ -1121,7 +1228,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             </legend>
             <div class="formRow">
                 <label for="webUIReverseProxiesListTextarea">Trusted proxies list:</label>
-                <input type="text" id="webUIReverseProxiesListTextarea" title="QBT_TR(Specify reverse proxy IPs (or subnets, e.g. 0.0.0.0/24) in order to use forwarded client address (X-Forwarded-For header). Use ';' to split multiple entries.)QBT_TR[CONTEXT=OptionsDialog]">
+                <input type="text" id="webUIReverseProxiesListTextarea" title="Specify reverse proxy IPs (or subnets, e.g. 0.0.0.0/24) in order to use forwarded client address (X-Forwarded-For header). Use ';' to split multiple entries.">
             </div>
             <div class="formRow">
                 <a href="https://github.com/qbittorrent/qBittorrent/wiki#reverse-proxy-setup-for-webui-access" target="_blank">Reverse proxy setup examples</a>
@@ -1163,7 +1270,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         <label for="dyndns_password_text">Password:</label>
                     </td>
                     <td>
-                        <input type="password" id="dyndns_password_text">
+                        <input type="password" id="dyndns_password_text" autocomplete="new-password">
                     </td>
                 </tr>
             </tbody>
@@ -1178,12 +1285,12 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             <tbody>
                 <tr>
                     <td>
-                        <label for="resumeDataStorageType">QBT_TR(Resume data storage type (requires restart):)QBT_TR[CONTEXT=OptionsDialog]</label>
+                        <label for="resumeDataStorageType">Resume data storage type (requires restart):</label>
                     </td>
                     <td>
                         <select id="resumeDataStorageType" style="width: 15em;">
                             <option value="Legacy">Fastresume files</option>
-                            <option value="SQLite">QBT_TR(SQLite database (experimental))QBT_TR[CONTEXT=OptionsDialog]</option>
+                            <option value="SQLite">SQLite database (experimental)</option>
                         </select>
                     </td>
                 </tr>
@@ -1194,7 +1301,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                     <td>
                         <select id="torrentContentRemoveOption" style="width: 15em;">
                             <option value="Delete">Delete files permanently</option>
-                            <option value="MoveToTrash">QBT_TR(Move files to trash (if possible))QBT_TR[CONTEXT=OptionsDialog]</option>
+                            <option value="MoveToTrash">Move files to trash (if possible)</option>
                         </select>
                     </td>
                 </tr>
@@ -1269,7 +1376,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         <label for="appInstanceName">Customize application instance name:</label>
                     </td>
                     <td>
-                        <input type="text" id="appInstanceName" style="width: 15em;" title="It appends the text to the window title to help distinguish qBittorent instances">
+                        <input type="text" id="appInstanceName" style="width: 15em;" title="It appends the text to the window title to help distinguish qBittorrent instances">
                     </td>
                 </tr>
                 <tr>
@@ -1282,10 +1389,34 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                 </tr>
                 <tr>
                     <td>
+                        <label for="resolvePeerHostNames">Resolve peer host names:</label>
+                    </td>
+                    <td>
+                        <input type="checkbox" id="resolvePeerHostNames">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
                         <label for="resolvePeerCountries">Resolve peer countries:</label>
                     </td>
                     <td>
                         <input type="checkbox" id="resolvePeerCountries">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <label for="confirmRemoveAllTags">Confirm removal of all tags:</label>
+                    </td>
+                    <td>
+                        <input type="checkbox" id="confirmRemoveAllTags">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <label for="confirmRemoveTrackerFromAllTorrents">Confirm removal of tracker from all torrents:</label>
+                    </td>
+                    <td>
+                        <input type="checkbox" id="confirmRemoveTrackerFromAllTorrents">
                     </td>
                 </tr>
                 <tr>
@@ -1322,7 +1453,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                 </tr>
                 <tr id="rowMarkOfTheWeb">
                     <td>
-                        <label for="markOfTheWeb">QBT_TR(Enable Mark-of-the-Web (MOTW) for downloaded files (require macOS or Windows):)QBT_TR[CONTEXT=OptionsDialog]</label>
+                        <label for="markOfTheWeb">Enable Mark-of-the-Web (MOTW) for downloaded files (require macOS or Windows):</label>
                     </td>
                     <td>
                         <input type="checkbox" id="markOfTheWeb">
@@ -1338,10 +1469,26 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                 </tr>
                 <tr>
                     <td>
-                        <label for="pythonExecutablePath">QBT_TR(Python executable path (may require restart):)QBT_TR[CONTEXT=OptionsDialog]</label>
+                        <label for="pythonExecutablePath">Python executable path (may require restart):</label>
                     </td>
                     <td>
-                        <input type="text" id="pythonExecutablePath" class="pathFile" placeholder="QBT_TR((Auto detect if empty))QBT_TR[CONTEXT=OptionsDialog]" style="width: 15em;">
+                        <input type="text" id="pythonExecutablePath" class="pathFile" placeholder="(Auto detect if empty)" style="width: 15em;">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <label for="startPaused">Start BitTorrent session in paused state:</label>
+                    </td>
+                    <td>
+                        <input type="checkbox" id="startPaused">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <label for="sessionShutdownTimeout">BitTorrent session shutdown timeout [-1: unlimited]:</label>
+                    </td>
+                    <td>
+                        <input type="text" id="sessionShutdownTimeout" style="width: 15em;">&nbsp;&nbsp;sec
                     </td>
                 </tr>
             </tbody>
@@ -1425,7 +1572,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                 </tr>
                 <tr id="rowDiskIOType">
                     <td>
-                        <label for="diskIOType">QBT_TR(Disk IO type (requires restart):)QBT_TR[CONTEXT=OptionsDialog]&nbsp;<a href="https://www.libtorrent.org/single-page-ref.html#default-disk-io-constructor" target="_blank">(?)</a></label>
+                        <label for="diskIOType">Disk IO type (requires restart):&nbsp;<a href="https://www.libtorrent.org/single-page-ref.html#default-disk-io-constructor" target="_blank">(?)</a></label>
                     </td>
                     <td>
                         <select id="diskIOType" style="width: 15em;">
@@ -1433,6 +1580,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                             <option value="1">Memory mapped files</option>
                             <option value="2">POSIX-compliant</option>
                             <option value="3">Simple pread/pwrite</option>
+                            <option value="4" id="diskIOTypePreadPwrite">Pread/pwrite</option>
                         </select>
                     </td>
                 </tr>
@@ -1517,6 +1665,14 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                 </tr>
                 <tr>
                     <td>
+                        <label for="seedingOutgoingConnections">Allow outgoing connections when seeding:&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#seeding_outgoing_connections" target="_blank">(?)</a></label>
+                    </td>
+                    <td>
+                        <input type="checkbox" id="seedingOutgoingConnections">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
                         <label for="socketSendBufferSize">Socket send buffer size [0: system default]:&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#send_socket_buffer_size" target="_blank">(?)</a></label>
                     </td>
                     <td>
@@ -1565,10 +1721,10 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                 </tr>
                 <tr>
                     <td>
-                        <label for="peerToS">Type of service (ToS) for connections to peers&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#peer_tos" target="_blank">(?)</a></label>
+                        <label for="peerDSCP">Differentiated Services Code Point (DSCP) for connections to peers&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#peer_dscp" target="_blank">(?)</a></label>
                     </td>
                     <td>
-                        <input type="text" id="peerToS" style="width: 15em;">
+                        <input type="text" id="peerDSCP" style="width: 15em;">
                     </td>
                 </tr>
                 <tr>
@@ -1578,7 +1734,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                     <td>
                         <select id="utpTCPMixedModeAlgorithm" style="width: 15em;">
                             <option value="0">Prefer TCP</option>
-                            <option value="1">QBT_TR(Peer proportional (throttles TCP))QBT_TR[CONTEXT=OptionsDialog]</option>
+                            <option value="1">Peer proportional (throttles TCP)</option>
                         </select>
                     </td>
                 </tr>
@@ -1592,7 +1748,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                 </tr>
                 <tr>
                     <td>
-                        <label for="IDNSupportCheckbox">QBT_TR(Support internationalized domain name (IDN):)QBT_TR[CONTEXT=OptionsDialog]&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#allow_idna" target="_blank">(?)</a></label>
+                        <label for="IDNSupportCheckbox">Support internationalized domain name (IDN):&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#allow_idna" target="_blank">(?)</a></label>
                     </td>
                     <td>
                         <input type="checkbox" id="IDNSupportCheckbox">
@@ -1604,6 +1760,14 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                     </td>
                     <td>
                         <input type="checkbox" id="allowMultipleConnectionsFromTheSameIPAddress">
+                    </td>
+                </tr>
+                <tr id="rowMultiConnectionsPerPeerID">
+                    <td>
+                        <label for="allowMultipleConnectionsFromTheSamePeerID">Allow multiple connections from the same Peer ID:&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#allow_multiple_connections_per_pid" target="_blank">(?)</a></label>
+                    </td>
+                    <td>
+                        <input type="checkbox" id="allowMultipleConnectionsFromTheSamePeerID">
                     </td>
                 </tr>
                 <tr>
@@ -1671,7 +1835,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                 </tr>
                 <tr>
                     <td>
-                        <label for="announceIP">QBT_TR(IP address reported to trackers (requires restart):)QBT_TR[CONTEXT=OptionsDialog]&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#announce_ip" target="_blank">(?)</a></label>
+                        <label for="announceIP">IP address reported to trackers (requires restart):&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#announce_ip" target="_blank">(?)</a></label>
                     </td>
                     <td>
                         <input type="text" id="announceIP" style="width: 15em;">
@@ -1735,10 +1899,26 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                 </tr>
                 <tr>
                     <td>
+                        <label for="maxOutstandingBlockRequests">Maximum outstanding block requests from a peer:&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#max_allowed_in_request_queue" target="_blank">(?)</a></label>
+                    </td>
+                    <td>
+                        <input type="text" id="maxOutstandingBlockRequests" style="width: 15em;">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
                         <label for="dhtBootstrapNodes">DHT bootstrap nodes:&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#dht_bootstrap_nodes" target="_blank">(?)</a></label>
                     </td>
                     <td>
                         <input type="text" id="dhtBootstrapNodes" placeholder="Resets to default if empty" style="width: 15em;">
+                    </td>
+                </tr>
+                <tr id="rowWebTorrentSTUNServer">
+                    <td>
+                        <label for="webTorrentSTUNServer">STUN server for WebTorrent NAT traversal:&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#webtorrent_stun_server" target="_blank">(?)</a></label>
+                    </td>
+                    <td>
+                        <input type="text" id="webTorrentSTUNServer" style="width: 15em;">
                     </td>
                 </tr>
                 <tr id="rowI2pInboundQuantity">
@@ -1773,6 +1953,22 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         <input id="i2pOutboundLength" type="number" min="0" max="7" onchange="qBittorrent.Preferences.numberInputLimiter(this);" style="width: 15em;">
                     </td>
                 </tr>
+                <tr id="rowI2pInboundLengthVariance">
+                    <td>
+                        <label for="i2pInboundLengthVariance">I2P inbound length variance:&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#i2p_inbound_length_variance" target="_blank">(?)</a></label>
+                    </td>
+                    <td>
+                        <input id="i2pInboundLengthVariance" type="number" min="-7" max="7" onchange="qBittorrent.Preferences.numberInputLimiter(this);" style="width: 15em;">
+                    </td>
+                </tr>
+                <tr id="rowI2pOutboundLengthVariance">
+                    <td>
+                        <label for="i2pOutboundLengthVariance">I2P outbound length variance:&nbsp;<a href="https://www.libtorrent.org/reference-Settings.html#i2p_outbound_length_variance" target="_blank">(?)</a></label>
+                    </td>
+                    <td>
+                        <input id="i2pOutboundLengthVariance" type="number" min="-7" max="7" onchange="qBittorrent.Preferences.numberInputLimiter(this);" style="width: 15em;">
+                    </td>
+                </tr>
             </tbody>
         </table>
     </fieldset>
@@ -1792,12 +1988,11 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                 updateFileLogEnabled: updateFileLogEnabled,
                 updateFileLogBackupEnabled: updateFileLogBackupEnabled,
                 updateFileLogDeleteEnabled: updateFileLogDeleteEnabled,
+                updateStoreSearchJobsEnabled: updateStoreSearchJobsEnabled,
                 updateTempDirEnabled: updateTempDirEnabled,
-                updateExportDirEnabled: updateExportDirEnabled,
-                updateExportDirFinEnabled: updateExportDirFinEnabled,
-                addWatchFolder: addWatchFolder,
+                updateTorrentBackupControls: updateTorrentBackupControls,
+                updateFinishedTorrentBackupControls: updateFinishedTorrentBackupControls,
                 updateExcludedFileNamesEnabled: updateExcludedFileNamesEnabled,
-                changeWatchFolderSelect: changeWatchFolderSelect,
                 updateMailNotification: updateMailNotification,
                 updateMailAuthSettings: updateMailAuthSettings,
                 sendTestEmail: sendTestEmail,
@@ -1867,6 +2062,16 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             document.getElementById("filelog_age_type_select").disabled = pros.disabled || !pros.checked;
         };
 
+        const updateStoreSearchJobsEnabled = () => {
+            const enabled = document.getElementById("storeSearchJobs").checked;
+            document.getElementById("storeSearchJobResults").disabled = !enabled;
+        };
+
+        const updateDeleteCancelledTorrentEnabled = () => {
+            const enabled = document.getElementById("deleteTorrentFileAfterCheckbox").checked;
+            document.getElementById("deleteCancelledTorrentFileCheckbox").disabled = !enabled;
+        };
+
         // Downloads tab
         let watchedFoldersTable;
 
@@ -1890,25 +2095,45 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
 
         const addWatchFolder = (folder = "", sel = "default_folder", other = "") => {
             const pos = document.getElementById("watched_folders_tab").getChildren("tbody")[0].getChildren("tr").length;
-            const myinput = `<input id='text_watch_${pos}' type='text' value='${folder}'>`;
             const disableInput = (sel !== "other");
-            const mycb = "<div class='select-watched-folder-editable'>"
-                + `<select id ='cb_watch_${pos}' onchange='qBittorrent.Preferences.changeWatchFolderSelect(this);'>`
-                + "<option value='watch_folder'>Monitored folder</option>"
-                + "<option value='default_folder'>Default save location</option>"
-                + "<option value='other'>Other...</option>"
-                + "</select>"
-                + `<input id='cb_watch_txt_${pos}' type='text' ${disableInput ? "hidden " : ""}/>`
-                + `<img src='images/list-add.svg' id='addFolderImg_${pos}' alt='Add' style='padding-left:170px;width:16px;cursor:pointer;' onclick='qBittorrent.Preferences.addWatchFolder();'>`
-                + "</div>";
 
-            watchedFoldersTable.push([myinput, mycb]);
-            document.getElementById(`cb_watch_${pos}`).value = sel;
-            if (disableInput) {
-                const elt = document.getElementById(`cb_watch_${pos}`);
-                other = elt.options[elt.selectedIndex].textContent;
-            }
-            document.getElementById(`cb_watch_txt_${pos}`).value = other;
+            const folderInput = document.createElement("input");
+            folderInput.id = `text_watch_${pos}`;
+            folderInput.type = "text";
+            folderInput.value = folder;
+
+            const folderTypeSelect = document.createElement("select");
+            folderTypeSelect.id = `cb_watch_${pos}`;
+            folderTypeSelect.options.add(new Option("Monitored folder", "watch_folder"));
+            folderTypeSelect.options.add(new Option("Default save location", "default_folder"));
+            folderTypeSelect.options.add(new Option("Other...", "other"));
+            folderTypeSelect.value = sel;
+            folderTypeSelect.addEventListener("change", (e) => {
+                changeWatchFolderSelect(e.target);
+            });
+
+            const otherInput = document.createElement("input");
+            otherInput.id = `cb_watch_txt_${pos}`;
+            otherInput.type = "text";
+            otherInput.hidden = disableInput;
+            if (disableInput)
+                other = folderTypeSelect.options[folderTypeSelect.selectedIndex].textContent;
+            otherInput.value = other;
+
+            const addFolderImg = document.createElement("img");
+            addFolderImg.id = `addFolderImg_${pos}`;
+            addFolderImg.src = "images/list-add.svg";
+            addFolderImg.alt = "Add";
+            addFolderImg.style.cssText = "padding-left:170px;width:16px;cursor:pointer;";
+            addFolderImg.addEventListener("click", (e) => {
+                addWatchFolder();
+            });
+
+            const folderTypeContainer = document.createElement("div");
+            folderTypeContainer.className = "select-watched-folder-editable";
+            folderTypeContainer.append(folderTypeSelect, otherInput, addFolderImg);
+
+            watchedFoldersTable.push([folderInput, folderTypeContainer]);
 
             // hide previous img
             if (pos > 0)
@@ -1950,14 +2175,14 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             document.getElementById("excludedFileNamesTextarea").disabled = !isAExcludedFileNamesEnabled;
         };
 
-        const updateExportDirEnabled = () => {
-            const isExportDirEnabled = document.getElementById("exportdir_checkbox").checked;
-            document.getElementById("exportdir_text").disabled = !isExportDirEnabled;
+        const updateTorrentBackupControls = () => {
+            const isTorrentBackupEnabled = document.getElementById("torrentBackupDirCheckbox").checked;
+            document.getElementById("torrentBackupDir").disabled = !isTorrentBackupEnabled;
         };
 
-        const updateExportDirFinEnabled = () => {
-            const isExportDirFinEnabled = document.getElementById("exportdirfin_checkbox").checked;
-            document.getElementById("exportdirfin_text").disabled = !isExportDirFinEnabled;
+        const updateFinishedTorrentBackupControls = () => {
+            const isFinishedTorrentBackupEnabled = document.getElementById("torrentBackupFinishedDirCheckbox").checked;
+            document.getElementById("torrentBackupFinishedDir").disabled = !isFinishedTorrentBackupEnabled;
         };
 
         const updateMailNotification = () => {
@@ -1965,33 +2190,52 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             document.getElementById("src_email_txt").disabled = !isMailNotificationEnabled;
             document.getElementById("dest_email_txt").disabled = !isMailNotificationEnabled;
             document.getElementById("smtp_server_txt").disabled = !isMailNotificationEnabled;
-            document.getElementById("mail_ssl_checkbox").disabled = !isMailNotificationEnabled;
+            document.getElementById("mailNotificationEncryptionCombobox").disabled = !isMailNotificationEnabled;
             document.getElementById("mail_auth_checkbox").disabled = !isMailNotificationEnabled;
             document.getElementById("mail_test_button").disabled = !isMailNotificationEnabled;
-
-            if (!isMailNotificationEnabled) {
-                document.getElementById("mail_auth_checkbox").checked = !isMailNotificationEnabled;
-                updateMailAuthSettings();
-            }
+            updateMailAuthSettings();
         };
 
         const updateMailAuthSettings = () => {
-            const isMailAuthEnabled = document.getElementById("mail_auth_checkbox").checked;
+            // the stored setting is left alone when notifications are off, so that saving the
+            // preferences does not silently turn authentication off
+            const isMailAuthEnabled = document.getElementById("mail_notification_checkbox").checked
+                && document.getElementById("mail_auth_checkbox").checked;
             document.getElementById("mail_username_text").disabled = !isMailAuthEnabled;
             document.getElementById("mail_password_text").disabled = !isMailAuthEnabled;
         };
 
         const sendTestEmail = () => {
+            const showNotification = (text, width, height, duration) => {
+                const content = document.createElement("div");
+                content.style.whiteSpace = "pre-line";
+                content.textContent = text;
+
+                new MochaUI.Window({
+                    id: "testEmailNotificationDialog",
+                    icon: "images/qbittorrent-tray.svg",
+                    title: "Notification",
+                    loadMethod: "html",
+                    closeAfter: duration,
+                    type: "notification",
+                    addClass: "notification",
+                    content: content,
+                    width: width,
+                    height: height,
+                    padding: { top: 10, right: 12, bottom: 10, left: 12 },
+                });
+            };
+
             fetch("api/v2/app/sendTestEmail", {
                     method: "POST"
                 })
                 .then((response) => {
                     if (!response.ok) {
-                        alert("Could not contact qBittorrent");
+                        showNotification("Could not contact qBittorrent.", 300, 60, 5000);
                         return;
                     }
 
-                    alert("Attempted to send email. Check your inbox to confirm success");
+                    showNotification("Attempted to send test email.\nCheck your inbox to confirm success.\nCheck the Execution Log for errors.", 300, 80, 5000);
                 });
         };
 
@@ -2032,6 +2276,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             document.getElementById("i2pAddress").disabled = !isI2PEnabled;
             document.getElementById("i2pPort").disabled = !isI2PEnabled;
             document.getElementById("i2pMixedMode").disabled = !isI2PEnabled;
+            document.getElementById("i2pPeXEnabled").disabled = !isI2PEnabled;
         };
 
         const updatePeerProxySettings = () => {
@@ -2103,6 +2348,10 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             document.getElementById("maxInactiveSeedingTimeValue").disabled = !isMaxInactiveSeedingTimeEnabled;
 
             document.getElementById("maxRatioSelect").disabled = !(isMaxRatioEnabled || isMaxSeedingTimeEnabled || isMaxInactiveSeedingTimeEnabled);
+
+            const shareLimitModeGroup = document.getElementsByName("shareLimitMode");
+            for (const radioEl of shareLimitModeGroup)
+                radioEl.disabled = !(isMaxRatioEnabled || isMaxSeedingTimeEnabled || isMaxInactiveSeedingTimeEnabled);
         };
 
         const updateAddTrackersEnabled = () => {
@@ -2180,7 +2429,8 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
 
         // Advanced Tab
         const updateNetworkInterfaces = (default_iface, default_iface_name) => {
-            [...document.getElementById("networkInterface").children].forEach((el) => { el.remove(); });
+            for (const el of [...document.getElementById("networkInterface").children])
+                el.remove();
 
             fetch("api/v2/app/networkInterfaceList", {
                     method: "GET",
@@ -2201,15 +2451,15 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         ifaces.push({ name: default_iface_name || default_iface, value: default_iface });
 
                     document.getElementById("networkInterface").options.add(new Option("Any interface", ""));
-                    ifaces.forEach((item, index) => {
+                    for (const item of ifaces)
                         document.getElementById("networkInterface").options.add(new Option(item.name, item.value));
-                    });
                     document.getElementById("networkInterface").value = default_iface;
                 });
         };
 
         const updateInterfaceAddresses = (iface, default_addr) => {
-            [...document.getElementById("optionalIPAddressToBind").children].forEach((el) => { el.remove(); });
+            for (const el of [...document.getElementById("optionalIPAddressToBind").children])
+                el.remove();
 
             const url = new URL("api/v2/app/networkInterfaceAddressList", window.location);
             url.search = new URLSearchParams({
@@ -2232,9 +2482,8 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                     document.getElementById("optionalIPAddressToBind").options.add(new Option("All addresses", ""));
                     document.getElementById("optionalIPAddressToBind").options.add(new Option("All IPv4 addresses", "0.0.0.0"));
                     document.getElementById("optionalIPAddressToBind").options.add(new Option("All IPv6 addresses", "::"));
-                    addresses.forEach((item, index) => {
+                    for (const item of addresses)
                         document.getElementById("optionalIPAddressToBind").options.add(new Option(item, item));
-                    });
                     document.getElementById("optionalIPAddressToBind").value = default_addr;
                 });
         };
@@ -2251,10 +2500,8 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             document.getElementById("locale_select").value = selected;
         };
 
-        const updateColoSchemeSelect = () => {
+        const updateColoSchemeSelect = (colorScheme) => {
             const combobox = document.getElementById("colorSchemeSelect");
-            const colorScheme = LocalPreferences.get("color_scheme");
-
             if (colorScheme === "light")
                 combobox.options[1].selected = true;
             else if (colorScheme === "dark")
@@ -2264,22 +2511,51 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
         };
 
         const loadPreferences = () => {
-            window.parent.qBittorrent.Cache.preferences.init({
-                onSuccess: (pref) => {
+            window.parent.qBittorrent.Cache.preferences.init()
+                .then((pref) => {
+                    const clientData = window.parent.qBittorrent.ClientData;
+                    const dateFormat = clientData.get("date_format");
+                    const colorScheme = clientData.get("color_scheme");
+                    const displayDensity = clientData.get("display_density") ?? "default";
+                    const fullUrlTrackerColumn = clientData.get("full_url_tracker_column");
+                    const useVirtualList = clientData.get("use_virtual_list") ?? true;
+                    const hideZeroStatusFilters = clientData.get("hide_zero_status_filters");
+                    const dblclickDownload = clientData.get("dblclick_download") ?? "1";
+                    const dblclickComplete = clientData.get("dblclick_complete") ?? "1";
+                    const dblclickFilter = clientData.get("dblclick_filter") ?? "1";
+                    const useAltRowColors = clientData.get("use_alt_row_colors");
+                    const addTorrentWindowEnabled = clientData.get("add_new_torrent_dialog_enabled") ?? true;
+
                     // Behavior tab
-                    // Language
+                    // Localization
                     updateWebuiLocaleSelect(pref.locale);
-                    updateColoSchemeSelect();
+                    const now = new Date();
+                    const dateFormatSelect = document.getElementById("dateFormatSelect");
+                    for (const format of Object.keys(window.qBittorrent.Misc.DateFormatOptions)) {
+                        const option = document.createElement("option");
+                        option.value = format;
+                        option.textContent = window.qBittorrent.Misc.formatDate(now, format);
+                        option.selected = format === dateFormat;
+                        dateFormatSelect.appendChild(option);
+                    }
+
+                    // Interface
+                    updateColoSchemeSelect(colorScheme);
+                    document.getElementById("displayDensitySelect").value = displayDensity;
+                    document.getElementById("addTorrentWindowEnabled").checked = addTorrentWindowEnabled === true;
                     document.getElementById("statusBarExternalIP").checked = pref.status_bar_external_ip;
                     document.getElementById("performanceWarning").checked = pref.performance_warning;
-                    document.getElementById("displayFullURLTrackerColumn").checked = (LocalPreferences.get("full_url_tracker_column", "false") === "true");
-                    document.getElementById("useVirtualList").checked = (LocalPreferences.get("use_virtual_list", "false") === "true");
-                    document.getElementById("hideZeroFiltersCheckbox").checked = (LocalPreferences.get("hide_zero_status_filters", "false") === "true");
-                    document.getElementById("dblclickDownloadSelect").value = LocalPreferences.get("dblclick_download", "1");
-                    document.getElementById("dblclickCompleteSelect").value = LocalPreferences.get("dblclick_complete", "1");
-                    document.getElementById("dblclickFiltersSelect").value = LocalPreferences.get("dblclick_filter", "1");
+                    document.getElementById("displayFullURLTrackerColumn").checked = fullUrlTrackerColumn === true;
+                    document.getElementById("useVirtualList").checked = useVirtualList === true;
+                    document.getElementById("hideZeroFiltersCheckbox").checked = hideZeroStatusFilters === true;
+                    document.getElementById("dblclickDownloadSelect").value = dblclickDownload;
+                    document.getElementById("dblclickCompleteSelect").value = dblclickComplete;
+                    document.getElementById("dblclickFiltersSelect").value = dblclickFilter;
                     document.getElementById("confirmTorrentDeletion").checked = pref.confirm_torrent_deletion;
-                    document.getElementById("useAltRowColorsInput").checked = (LocalPreferences.get("use_alt_row_colors", "true") === "true");
+                    document.getElementById("storeSearchJobs").checked = pref.store_search_jobs;
+                    document.getElementById("storeSearchJobResults").checked = pref.store_search_job_results;
+                    qBittorrent.Preferences.updateStoreSearchJobsEnabled();
+                    document.getElementById("useAltRowColorsInput").checked = useAltRowColors === true;
                     document.getElementById("filelog_checkbox").checked = pref.file_log_enabled;
                     document.getElementById("filelog_save_path_input").value = pref.file_log_path;
                     document.getElementById("filelog_backup_checkbox").checked = pref.file_log_backup_enabled;
@@ -2319,7 +2595,9 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                     }
                     document.getElementById("stopConditionSelect").getChildren("option")[index].selected = true;
                     document.getElementById("mergeTrackersInput").checked = pref.merge_trackers;
-                    document.getElementById("deletetorrentfileafter_checkbox").checked = pref.auto_delete_mode;
+                    document.getElementById("deleteTorrentFileAfterCheckbox").checked = (pref.auto_delete_mode > 0);
+                    document.getElementById("deleteCancelledTorrentFileCheckbox").checked = (pref.auto_delete_mode === 2);
+                    updateDeleteCancelledTorrentEnabled();
 
                     document.getElementById("preallocateall_checkbox").checked = pref.preallocate_all;
                     document.getElementById("appendext_checkbox").checked = pref.incomplete_files_ext;
@@ -2330,30 +2608,19 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                     document.getElementById("torrent_changed_tmm_combobox").value = pref.torrent_changed_tmm_enabled;
                     document.getElementById("save_path_changed_tmm_combobox").value = pref.save_path_changed_tmm_enabled;
                     document.getElementById("category_changed_tmm_combobox").value = pref.category_changed_tmm_enabled;
-                    document.getElementById("use_subcategories_checkbox").checked = pref.use_subcategories;
                     document.getElementById("categoryPathsManualModeCheckbox").checked = pref.use_category_paths_in_manual_mode;
                     document.getElementById("savepath_text").value = pref.save_path;
                     document.getElementById("temppath_checkbox").checked = pref.temp_path_enabled;
                     document.getElementById("temppath_text").value = pref.temp_path;
                     updateTempDirEnabled();
-                    if (pref.export_dir !== "") {
-                        document.getElementById("exportdir_checkbox").checked = true;
-                        document.getElementById("exportdir_text").value = pref.export_dir;
-                    }
-                    else {
-                        document.getElementById("exportdir_checkbox").checked = false;
-                        document.getElementById("exportdir_text").value = "";
-                    }
-                    updateExportDirEnabled();
-                    if (pref.export_dir_fin !== "") {
-                        document.getElementById("exportdirfin_checkbox").checked = true;
-                        document.getElementById("exportdirfin_text").value = pref.export_dir_fin;
-                    }
-                    else {
-                        document.getElementById("exportdirfin_checkbox").checked = false;
-                        document.getElementById("exportdirfin_text").value = "";
-                    }
-                    updateExportDirFinEnabled();
+
+                    document.getElementById("torrentBackupDirCheckbox").checked = pref.torrent_files_backup_enabled;
+                    document.getElementById("torrentBackupDir").value = pref.torrent_files_backup_dir;
+                    updateTorrentBackupControls();
+                    document.getElementById("torrentBackupFinishedDirCheckbox").checked = pref.torrent_files_finished_backup_dir_enabled;
+                    document.getElementById("torrentBackupFinishedDir").value = pref.torrent_files_finished_backup_dir;
+                    updateFinishedTorrentBackupControls();
+                    document.getElementById("torrentBackupRemoveCheckbox").checked = pref.remove_torrent_file_backup;
 
                     // Automatically add torrents from
                     for (const folder in pref.scan_dirs) {
@@ -2374,13 +2641,14 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                     // Excluded file names
                     document.getElementById("excludedFileNamesCheckbox").checked = pref.excluded_file_names_enabled;
                     document.getElementById("excludedFileNamesTextarea").value = pref.excluded_file_names;
+                    updateExcludedFileNamesEnabled();
 
                     // Email notification upon download completion
                     document.getElementById("mail_notification_checkbox").checked = pref.mail_notification_enabled;
                     document.getElementById("src_email_txt").value = pref.mail_notification_sender;
                     document.getElementById("dest_email_txt").value = pref.mail_notification_email;
                     document.getElementById("smtp_server_txt").value = pref.mail_notification_smtp;
-                    document.getElementById("mail_ssl_checkbox").checked = pref.mail_notification_ssl_enabled;
+                    document.getElementById("mailNotificationEncryptionCombobox").value = pref.mail_notification_encryption_type;
                     document.getElementById("mail_auth_checkbox").checked = pref.mail_notification_auth_enabled;
                     document.getElementById("mail_username_text").value = pref.mail_notification_username;
                     document.getElementById("mail_password_text").value = pref.mail_notification_password;
@@ -2451,6 +2719,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                     document.getElementById("i2pAddress").value = pref.i2p_address;
                     document.getElementById("i2pPort").value = pref.i2p_port;
                     document.getElementById("i2pMixedMode").checked = pref.i2p_mixed_mode;
+                    document.getElementById("i2pPeXEnabled").checked = pref.i2p_pex_enabled;
                     updateI2PSettingsEnabled();
 
                     // Proxy Server
@@ -2528,7 +2797,6 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                     let maxRatioAct = 0;
                     switch (Number(pref.max_ratio_act)) {
                         case 0: // Stop
-                        default:
                             maxRatioAct = 0;
                             break;
                         case 1: // Remove
@@ -2541,6 +2809,11 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                             maxRatioAct = 2;
                             break;
                     }
+
+                    const shareLimitMode = pref.share_limits_mode;
+
+                    document.getElementById("shareLimitModeAny").checked = shareLimitMode === "MatchAny";
+                    document.getElementById("shareLimitModeAll").checked = shareLimitMode === "MatchAll";
                     document.getElementById("maxRatioSelect").getChildren("option")[maxRatioAct].selected = true;
                     updateMaxRatioTimeEnabled();
 
@@ -2576,9 +2849,16 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                     // Authentication
                     document.getElementById("webui_username_text").value = pref.web_ui_username;
                     document.getElementById("bypass_local_auth_checkbox").checked = pref.bypass_local_auth;
+                    document.getElementById("bypass_auth_subnet_whitelist_checkbox").checked = pref.bypass_auth_subnet_whitelist_enabled;
+                    document.getElementById("bypass_auth_subnet_whitelist_textarea").value = pref.bypass_auth_subnet_whitelist;
+                    updateBypasssAuthSettings();
+                    document.getElementById("webUIMaxAuthFailCountInput").value = Number(pref.web_ui_max_auth_fail_count);
+                    document.getElementById("webUIBanDurationInput").value = Number(pref.web_ui_ban_duration);
+                    document.getElementById("webUISessionTimeoutInput").value = Number(pref.web_ui_session_timeout);
+                    document.getElementById("webUISessionsCountLimitInput").value = Number(pref.web_ui_sessions_count_limit);
 
                     // API key
-                    if (pref.web_ui_api_key && (pref.web_ui_api_key.length > 0)) {
+                    if (pref.web_ui_api_key.length > 0) {
                         document.getElementById("WebUIAPIKeyText").value = maskAPIKey(pref.web_ui_api_key);
                         document.getElementById("WebUIAPIKeyText").dataset.apiKey = pref.web_ui_api_key;
                         document.getElementById("webUIAPIKeyCopyButton").disabled = false;
@@ -2586,12 +2866,6 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                         document.querySelector("#webUIAPIKeyRotateButton img").title = "Rotate API key";
                         document.getElementById("webUIAPIKeyDeleteButton").disabled = false;
                     }
-                    document.getElementById("bypass_auth_subnet_whitelist_checkbox").checked = pref.bypass_auth_subnet_whitelist_enabled;
-                    document.getElementById("bypass_auth_subnet_whitelist_textarea").value = pref.bypass_auth_subnet_whitelist;
-                    updateBypasssAuthSettings();
-                    document.getElementById("webUIMaxAuthFailCountInput").value = Number(pref.web_ui_max_auth_fail_count);
-                    document.getElementById("webUIBanDurationInput").value = Number(pref.web_ui_ban_duration);
-                    document.getElementById("webUISessionTimeoutInput").value = Number(pref.web_ui_session_timeout);
 
                     // Use alternative WebUI
                     document.getElementById("use_alt_webui_checkbox").checked = pref.alternative_webui_enabled;
@@ -2637,7 +2911,10 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                     document.getElementById("recheckTorrentsOnCompletion").checked = pref.recheck_completed_torrents;
                     document.getElementById("appInstanceName").value = pref.app_instance_name;
                     document.getElementById("refreshInterval").value = pref.refresh_interval;
+                    document.getElementById("resolvePeerHostNames").checked = pref.resolve_peer_host_names;
                     document.getElementById("resolvePeerCountries").checked = pref.resolve_peer_countries;
+                    document.getElementById("confirmRemoveAllTags").checked = pref.confirm_remove_all_tags;
+                    document.getElementById("confirmRemoveTrackerFromAllTorrents").checked = pref.confirm_remove_tracker_from_all_torrents;
                     document.getElementById("reannounceWhenAddressChanged").checked = pref.reannounce_when_address_changed;
                     document.getElementById("enableEmbeddedTracker").checked = pref.enable_embedded_tracker;
                     document.getElementById("embeddedTrackerPort").value = pref.embedded_tracker_port;
@@ -2645,6 +2922,8 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                     document.getElementById("markOfTheWeb").checked = pref.mark_of_the_web;
                     document.getElementById("ignoreSSLErrors").checked = pref.ignore_ssl_errors;
                     document.getElementById("pythonExecutablePath").value = pref.python_executable_path;
+                    document.getElementById("startPaused").checked = pref.start_paused;
+                    document.getElementById("sessionShutdownTimeout").value = pref.shutdown_timeout;
                     // libtorrent section
                     document.getElementById("bdecodeDepthLimit").value = pref.bdecode_depth_limit;
                     document.getElementById("bdecodeTokenLimit").value = pref.bdecode_token_limit;
@@ -2665,17 +2944,19 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                     document.getElementById("sendBufferLowWatermark").value = pref.send_buffer_low_watermark;
                     document.getElementById("sendBufferWatermarkFactor").value = pref.send_buffer_watermark_factor;
                     document.getElementById("connectionSpeed").value = pref.connection_speed;
+                    document.getElementById("seedingOutgoingConnections").checked = pref.seeding_outgoing_connections;
                     document.getElementById("socketSendBufferSize").value = (pref.socket_send_buffer_size / 1024);
                     document.getElementById("socketReceiveBufferSize").value = (pref.socket_receive_buffer_size / 1024);
                     document.getElementById("socketBacklogSize").value = pref.socket_backlog_size;
                     document.getElementById("outgoingPortsMin").value = pref.outgoing_ports_min;
                     document.getElementById("outgoingPortsMax").value = pref.outgoing_ports_max;
                     document.getElementById("UPnPLeaseDuration").value = pref.upnp_lease_duration;
-                    document.getElementById("peerToS").value = pref.peer_tos;
+                    document.getElementById("peerDSCP").value = pref.peer_tos;
                     document.getElementById("utpTCPMixedModeAlgorithm").value = pref.utp_tcp_mixed_mode;
                     document.getElementById("hostnameCacheTTL").value = pref.hostname_cache_ttl;
                     document.getElementById("IDNSupportCheckbox").checked = pref.idn_support_enabled;
                     document.getElementById("allowMultipleConnectionsFromTheSameIPAddress").checked = pref.enable_multi_connections_from_same_ip;
+                    document.getElementById("allowMultipleConnectionsFromTheSamePeerID").checked = pref.enable_multi_connections_from_same_peer_id;
                     document.getElementById("validateHTTPSTrackerCertificate").checked = pref.validate_https_tracker_certificate;
                     document.getElementById("mitigateSSRF").checked = pref.ssrf_mitigation;
                     document.getElementById("blockPeersOnPrivilegedPorts").checked = pref.block_peers_on_privileged_ports;
@@ -2691,39 +2972,52 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                     document.getElementById("peerTurnoverCutoff").value = pref.peer_turnover_cutoff;
                     document.getElementById("peerTurnoverInterval").value = pref.peer_turnover_interval;
                     document.getElementById("requestQueueSize").value = pref.request_queue_size;
+                    document.getElementById("maxOutstandingBlockRequests").value = pref.max_outstanding_block_requests;
                     document.getElementById("dhtBootstrapNodes").value = pref.dht_bootstrap_nodes;
+                    document.getElementById("webTorrentSTUNServer").value = pref.webtorrent_stun_server;
                     document.getElementById("i2pInboundQuantity").value = pref.i2p_inbound_quantity;
                     document.getElementById("i2pOutboundQuantity").value = pref.i2p_outbound_quantity;
                     document.getElementById("i2pInboundLength").value = pref.i2p_inbound_length;
                     document.getElementById("i2pOutboundLength").value = pref.i2p_outbound_length;
-                }
-            });
+                    document.getElementById("i2pInboundLengthVariance").value = pref.i2p_inbound_length_variance;
+                    document.getElementById("i2pOutboundLengthVariance").value = pref.i2p_outbound_length_variance;
+                }).catch((error) => {
+                    console.error(error);
+                    alert("Unable to load program preferences, qBittorrent is probably unreachable.");
+                });
         };
 
         const applyPreferences = () => {
             const settings = {};
+            const clientData = {};
             // Validate form data
 
             // Behavior tab
             // Language
             settings["locale"] = document.getElementById("locale_select").value;
+            clientData.date_format = document.getElementById("dateFormatSelect").getSelected()[0].value;
             const colorScheme = Number(document.getElementById("colorSchemeSelect").value);
             if (colorScheme === 0)
-                LocalPreferences.remove("color_scheme");
+                clientData.color_scheme = null;
             else if (colorScheme === 1)
-                LocalPreferences.set("color_scheme", "light");
+                clientData.color_scheme = "light";
             else
-                LocalPreferences.set("color_scheme", "dark");
+                clientData.color_scheme = "dark";
+            const displayDensity = document.getElementById("displayDensitySelect").value;
+            clientData.display_density = (displayDensity === "default") ? null : displayDensity;
             settings["status_bar_external_ip"] = document.getElementById("statusBarExternalIP").checked;
             settings["performance_warning"] = document.getElementById("performanceWarning").checked;
-            LocalPreferences.set("full_url_tracker_column", document.getElementById("displayFullURLTrackerColumn").checked.toString());
-            LocalPreferences.set("use_virtual_list", document.getElementById("useVirtualList").checked.toString());
-            LocalPreferences.set("hide_zero_status_filters", document.getElementById("hideZeroFiltersCheckbox").checked.toString());
-            LocalPreferences.set("dblclick_download", document.getElementById("dblclickDownloadSelect").value);
-            LocalPreferences.set("dblclick_complete", document.getElementById("dblclickCompleteSelect").value);
-            LocalPreferences.set("dblclick_filter", document.getElementById("dblclickFiltersSelect").value);
+            clientData.full_url_tracker_column = document.getElementById("displayFullURLTrackerColumn").checked;
+            clientData.use_virtual_list = document.getElementById("useVirtualList").checked;
+            clientData.add_new_torrent_dialog_enabled = document.getElementById("addTorrentWindowEnabled").checked;
+            clientData.hide_zero_status_filters = document.getElementById("hideZeroFiltersCheckbox").checked;
+            clientData.dblclick_download = document.getElementById("dblclickDownloadSelect").value;
+            clientData.dblclick_complete = document.getElementById("dblclickCompleteSelect").value;
+            clientData.dblclick_filter = document.getElementById("dblclickFiltersSelect").value;
             settings["confirm_torrent_deletion"] = document.getElementById("confirmTorrentDeletion").checked;
-            LocalPreferences.set("use_alt_row_colors", document.getElementById("useAltRowColorsInput").checked.toString());
+            settings["store_search_jobs"] = document.getElementById("storeSearchJobs").checked;
+            settings["store_search_job_results"] = document.getElementById("storeSearchJobResults").checked;
+            clientData.use_alt_row_colors = document.getElementById("useAltRowColorsInput").checked;
             settings["file_log_enabled"] = document.getElementById("filelog_checkbox").checked;
             settings["file_log_path"] = document.getElementById("filelog_save_path_input").value;
             settings["file_log_backup_enabled"] = document.getElementById("filelog_backup_checkbox").checked;
@@ -2739,7 +3033,9 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             settings["add_stopped_enabled"] = document.getElementById("dontstartdownloads_checkbox").checked;
             settings["torrent_stop_condition"] = document.getElementById("stopConditionSelect").getSelected()[0].value;
             settings["merge_trackers"] = document.getElementById("mergeTrackersInput").checked;
-            settings["auto_delete_mode"] = Number(document.getElementById("deletetorrentfileafter_checkbox").checked);
+            settings["auto_delete_mode"] = !document.getElementById("deleteTorrentFileAfterCheckbox").checked
+                ? 0
+                : (document.getElementById("deleteCancelledTorrentFileCheckbox").checked ? 2 : 1);
 
             settings["preallocate_all"] = document.getElementById("preallocateall_checkbox").checked;
             settings["incomplete_files_ext"] = document.getElementById("appendext_checkbox").checked;
@@ -2750,19 +3046,17 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             settings["torrent_changed_tmm_enabled"] = (document.getElementById("torrent_changed_tmm_combobox").value === "true");
             settings["save_path_changed_tmm_enabled"] = (document.getElementById("save_path_changed_tmm_combobox").value === "true");
             settings["category_changed_tmm_enabled"] = (document.getElementById("category_changed_tmm_combobox").value === "true");
-            settings["use_subcategories"] = document.getElementById("use_subcategories_checkbox").checked;
             settings["use_category_paths_in_manual_mode"] = document.getElementById("categoryPathsManualModeCheckbox").checked;
             settings["save_path"] = document.getElementById("savepath_text").value;
             settings["temp_path_enabled"] = document.getElementById("temppath_checkbox").checked;
             settings["temp_path"] = document.getElementById("temppath_text").value;
-            if (document.getElementById("exportdir_checkbox").checked)
-                settings["export_dir"] = document.getElementById("exportdir_text").value;
-            else
-                settings["export_dir"] = "";
-            if (document.getElementById("exportdirfin_checkbox").checked)
-                settings["export_dir_fin"] = document.getElementById("exportdirfin_text").value;
-            else
-                settings["export_dir_fin"] = "";
+
+            // Backup management
+            settings["torrent_files_backup_enabled"] = document.getElementById("torrentBackupDirCheckbox").checked;
+            settings["torrent_files_backup_dir"] = document.getElementById("torrentBackupDir").value;
+            settings["torrent_files_finished_backup_dir_enabled"] = document.getElementById("torrentBackupFinishedDirCheckbox").checked;
+            settings["torrent_files_finished_backup_dir"] = document.getElementById("torrentBackupFinishedDir").value;
+            settings["remove_torrent_file_backup"] = document.getElementById("torrentBackupRemoveCheckbox").checked;
 
             // Automatically add torrents from
             settings["scan_dirs"] = getWatchedFolders();
@@ -2776,7 +3070,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             settings["mail_notification_sender"] = document.getElementById("src_email_txt").value;
             settings["mail_notification_email"] = document.getElementById("dest_email_txt").value;
             settings["mail_notification_smtp"] = document.getElementById("smtp_server_txt").value;
-            settings["mail_notification_ssl_enabled"] = document.getElementById("mail_ssl_checkbox").checked;
+            settings["mail_notification_encryption_type"] = document.getElementById("mailNotificationEncryptionCombobox").value;
             settings["mail_notification_auth_enabled"] = document.getElementById("mail_auth_checkbox").checked;
             settings["mail_notification_username"] = document.getElementById("mail_username_text").value;
             settings["mail_notification_password"] = document.getElementById("mail_password_text").value;
@@ -2844,6 +3138,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             settings["i2p_address"] = document.getElementById("i2pAddress").value;
             settings["i2p_port"] = Number(document.getElementById("i2pPort").value);
             settings["i2p_mixed_mode"] = document.getElementById("i2pMixedMode").checked;
+            settings["i2p_pex_enabled"] = document.getElementById("i2pPeXEnabled").checked;
 
             // Proxy Server
             settings["proxy_type"] = document.getElementById("peer_proxy_type_select").value;
@@ -2972,7 +3267,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             let maxRatio = -1;
             if (document.getElementById("maxRatioCheckbox").checked) {
                 maxRatio = Number(document.getElementById("maxRatioValue").value);
-                if (isNaN(maxRatio) || (maxRatio < 0)) {
+                if (Number.isNaN(maxRatio) || (maxRatio < 0)) {
                     alert("Share ratio limit must not have a negative value.");
                     return;
                 }
@@ -3001,6 +3296,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             }
             settings["max_inactive_seeding_time_enabled"] = document.getElementById("maxInactiveSeedingTimeCheckbox").checked;
             settings["max_inactive_seeding_time"] = maxInactiveSeedingTime;
+            settings["share_limits_mode"] = document.querySelector('input[name="shareLimitMode"]:checked').value;
             settings["max_ratio_act"] = Number(document.getElementById("maxRatioSelect").value);
 
             // Add trackers
@@ -3054,6 +3350,10 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                 alert("The WebUI username must be at least 3 characters long.");
                 return;
             }
+            if (web_ui_username.includes(":")) {
+                alert("The WebUI username must not contain a colon.");
+                return;
+            }
             const web_ui_password = document.getElementById("webui_password_text").value;
             if ((0 < web_ui_password.length) && (web_ui_password.length < 6)) {
                 alert("The WebUI password must be at least 6 characters long.");
@@ -3069,6 +3369,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             settings["web_ui_max_auth_fail_count"] = Number(document.getElementById("webUIMaxAuthFailCountInput").value);
             settings["web_ui_ban_duration"] = Number(document.getElementById("webUIBanDurationInput").value);
             settings["web_ui_session_timeout"] = Number(document.getElementById("webUISessionTimeoutInput").value);
+            settings["web_ui_sessions_count_limit"] = Number(document.getElementById("webUISessionsCountLimitInput").value);
 
             // Use alternative WebUI
             const alternative_webui_enabled = document.getElementById("use_alt_webui_checkbox").checked;
@@ -3115,14 +3416,35 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             settings["recheck_completed_torrents"] = document.getElementById("recheckTorrentsOnCompletion").checked;
             settings["app_instance_name"] = document.getElementById("appInstanceName").value;
             settings["refresh_interval"] = Number(document.getElementById("refreshInterval").value);
+            settings["resolve_peer_host_names"] = document.getElementById("resolvePeerHostNames").checked;
             settings["resolve_peer_countries"] = document.getElementById("resolvePeerCountries").checked;
+            settings["confirm_remove_all_tags"] = document.getElementById("confirmRemoveAllTags").checked;
+            settings["confirm_remove_tracker_from_all_torrents"] = document.getElementById("confirmRemoveTrackerFromAllTorrents").checked;
             settings["reannounce_when_address_changed"] = document.getElementById("reannounceWhenAddressChanged").checked;
             settings["enable_embedded_tracker"] = document.getElementById("enableEmbeddedTracker").checked;
             settings["embedded_tracker_port"] = Number(document.getElementById("embeddedTrackerPort").value);
             settings["embedded_tracker_port_forwarding"] = document.getElementById("embeddedTrackerPortForwarding").checked;
             settings["mark_of_the_web"] = document.getElementById("markOfTheWeb").checked;
             settings["ignore_ssl_errors"] = document.getElementById("ignoreSSLErrors").checked;
-            settings["python_executable_path"] = document.getElementById("pythonExecutablePath").value;
+
+            const pyPath = document.getElementById("pythonExecutablePath").value;
+            if ((pyPath.length > 0)
+                && (pyPath.startsWith("\"") || pyPath.startsWith("'")
+                    || pyPath.endsWith("\"") || pyPath.endsWith("'"))) {
+                alert("Invalid path to Python executable. Path contains unnecessary leading and trailing quotes.");
+                return;
+            }
+            settings["python_executable_path"] = pyPath;
+
+            settings["start_paused"] = document.getElementById("startPaused").checked;
+
+            const shutdownTimeoutStr = document.getElementById("sessionShutdownTimeout").value.trim();
+            const shutdownTimeout = (shutdownTimeoutStr === "") ? -1 : Number.parseInt(shutdownTimeoutStr, 10);
+            if (Number.isNaN(shutdownTimeout) || (shutdownTimeout < -1) || (shutdownTimeout > 2147483647)) {
+                alert("BitTorrent session shutdown timeout must be between -1 and 2147483647.");
+                return;
+            }
+            settings["shutdown_timeout"] = shutdownTimeout;
 
             // libtorrent section
             settings["bdecode_depth_limit"] = Number(document.getElementById("bdecodeDepthLimit").value);
@@ -3151,6 +3473,7 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             settings["send_buffer_low_watermark"] = Number(document.getElementById("sendBufferLowWatermark").value);
             settings["send_buffer_watermark_factor"] = Number(document.getElementById("sendBufferWatermarkFactor").value);
             settings["connection_speed"] = Number(document.getElementById("connectionSpeed").value);
+            settings["seeding_outgoing_connections"] = document.getElementById("seedingOutgoingConnections").checked;
             settings["socket_send_buffer_size"] = (document.getElementById("socketSendBufferSize").value * 1024);
             settings["socket_receive_buffer_size"] = (document.getElementById("socketReceiveBufferSize").value * 1024);
             settings["socket_backlog_size"] = Number(document.getElementById("socketBacklogSize").value);
@@ -3158,17 +3481,18 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             settings["outgoing_ports_max"] = Number(document.getElementById("outgoingPortsMax").value);
             settings["upnp_lease_duration"] = Number(document.getElementById("UPnPLeaseDuration").value);
 
-            const peerToS = Number(document.getElementById("peerToS").value);
-            if (Number.isNaN(peerToS) || (peerToS < 0) || (peerToS > 255)) {
-                alert("Peer ToS must be between 0 and 255.");
+            const peerDSCP = Number(document.getElementById("peerDSCP").value);
+            if (Number.isNaN(peerDSCP) || (peerDSCP < 0) || (peerDSCP > 255)) {
+                alert("Peer DSCP must be between 0 and 255.");
                 return;
             }
-            settings["peer_tos"] = peerToS;
+            settings["peer_tos"] = peerDSCP;
 
             settings["utp_tcp_mixed_mode"] = Number(document.getElementById("utpTCPMixedModeAlgorithm").value);
             settings["hostname_cache_ttl"] = Number(document.getElementById("hostnameCacheTTL").value);
             settings["idn_support_enabled"] = document.getElementById("IDNSupportCheckbox").checked;
             settings["enable_multi_connections_from_same_ip"] = document.getElementById("allowMultipleConnectionsFromTheSameIPAddress").checked;
+            settings["enable_multi_connections_from_same_peer_id"] = document.getElementById("allowMultipleConnectionsFromTheSamePeerID").checked;
             settings["validate_https_tracker_certificate"] = document.getElementById("validateHTTPSTrackerCertificate").checked;
             settings["ssrf_mitigation"] = document.getElementById("mitigateSSRF").checked;
             settings["block_peers_on_privileged_ports"] = document.getElementById("blockPeersOnPrivilegedPorts").checked;
@@ -3208,29 +3532,94 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
             settings["peer_turnover_interval"] = peerTurnoverInterval;
 
             settings["request_queue_size"] = Number(document.getElementById("requestQueueSize").value);
+            settings["max_outstanding_block_requests"] = Number(document.getElementById("maxOutstandingBlockRequests").value);
             settings["dht_bootstrap_nodes"] = document.getElementById("dhtBootstrapNodes").value;
+            settings["webtorrent_stun_server"] = document.getElementById("webTorrentSTUNServer").value;
             settings["i2p_inbound_quantity"] = Number(document.getElementById("i2pInboundQuantity").value);
             settings["i2p_outbound_quantity"] = Number(document.getElementById("i2pOutboundQuantity").value);
             settings["i2p_inbound_length"] = Number(document.getElementById("i2pInboundLength").value);
             settings["i2p_outbound_length"] = Number(document.getElementById("i2pOutboundLength").value);
+            settings["i2p_inbound_length_variance"] = Number(document.getElementById("i2pInboundLengthVariance").value);
+            settings["i2p_outbound_length_variance"] = Number(document.getElementById("i2pOutboundLengthVariance").value);
 
-            // Send it to qBT
-            window.parent.qBittorrent.Cache.preferences.set({
-                data: settings,
-                onFailure: () => {
-                    alert("Unable to save program preferences, qBittorrent is probably unreachable.");
-                    window.parent.qBittorrent.Client.closeWindow(document.getElementById("preferencesPage"));
-                },
-                onSuccess: () => {
-                    // Close window
+            // Send data to qBT
+            Promise.allSettled([
+                window.parent.qBittorrent.ClientData.set(clientData),
+                window.parent.qBittorrent.Cache.preferences.set(settings)
+            ]).then((results) => {
+                if (results.every((result) => result.status === "fulfilled")) {
                     window.parent.location.reload();
                     window.parent.qBittorrent.Client.closeWindow(document.getElementById("preferencesPage"));
+                }
+                else {
+                    // keep window open so user can reattempt saving
+                    if (error.name === "ServerError")
+                        alert(`Error: ${error.message}`);
+                    else
+                        alert("Unable to save preferences, qBittorrent is probably unreachable.");
                 }
             });
         };
 
+        const setup = () => {
+            watchedFoldersTable = new HtmlTable(document.getElementById("watched_folders_tab"));
+
+            const buildInfo = window.qBittorrent.Cache.buildInfo.get();
+
+            // hide entries
+            const libtorrentVersion = window.qBittorrent.Misc.parseVersion(buildInfo.libtorrent);
+            if (window.qBittorrent.Misc.compareVersions(libtorrentVersion, "2") >= 0) {
+                document.getElementById("rowDiskCache").style.display = "none";
+                document.getElementById("rowDiskCacheExpiryInterval").style.display = "none";
+                document.getElementById("rowCoalesceReadsAndWrites").style.display = "none";
+            }
+            else {
+                document.getElementById("fieldsetI2p").style.display = "none";
+                document.getElementById("rowMemoryWorkingSetLimit").style.display = "none";
+                document.getElementById("rowHashingThreads").style.display = "none";
+                document.getElementById("rowDiskIOType").style.display = "none";
+                document.getElementById("rowI2pInboundQuantity").style.display = "none";
+                document.getElementById("rowI2pOutboundQuantity").style.display = "none";
+                document.getElementById("rowI2pInboundLength").style.display = "none";
+                document.getElementById("rowI2pOutboundLength").style.display = "none";
+            }
+
+            if (window.qBittorrent.Misc.compareVersions(libtorrentVersion, "2.0.6") < 0)
+                document.getElementById("diskIOWriteModeWriteThrough").hidden = true;
+
+            if (window.qBittorrent.Misc.compareVersions(libtorrentVersion, "2.0.12") < 0) {
+                document.getElementById("rowI2pInboundLengthVariance").style.display = "none";
+                document.getElementById("rowI2pOutboundLengthVariance").style.display = "none";
+            }
+
+            if (window.qBittorrent.Misc.compareVersions(libtorrentVersion, "2.0.13") < 0)
+                document.getElementById("rowMultiConnectionsPerPeerID").style.display = "none";
+
+            if (window.qBittorrent.Misc.compareVersions(libtorrentVersion, "2.1") < 0) {
+                document.getElementById("diskIOTypePreadPwrite").hidden = true;
+                document.getElementById("i2pPeXDiv").style.display = "none";
+                document.getElementById("rowWebTorrentSTUNServer").hidden = true;
+            }
+
+            if ((buildInfo.platform === "linux") || (buildInfo.platform === "macos"))
+                document.getElementById("rowMemoryWorkingSetLimit").style.display = "none";
+
+            if ((buildInfo.platform !== "macos") && (buildInfo.platform !== "windows"))
+                document.getElementById("rowMarkOfTheWeb").style.display = "none";
+
+            document.getElementById("networkInterface").addEventListener("change", function(event) {
+                updateInterfaceAddresses(this.value, "");
+            });
+
+            document.getElementById("deleteTorrentFileAfterCheckbox").addEventListener("change", (e) => { updateDeleteCancelledTorrentEnabled(); });
+
+            loadPreferences();
+
+            window.qBittorrent.pathAutofill.attachPathAutofill();
+        };
+
         // show static prefix plus 6 sensitive characters
-        const maskAPIKey = (key) => (key.slice(0, 4) + "\u2022".repeat(key.length - 10) + key.slice(key.length - 6));
+        const maskAPIKey = (key) => (key.slice(0, 4) + "•".repeat(key.length - 10) + key.slice(key.length - 6));
 
         const rotateAPIKey = () => {
             fetch("api/v2/app/rotateAPIKey", {
@@ -3281,98 +3670,57 @@ Use ';' to split multiple entries. Can use wildcard '*'.)QBT_TR[CONTEXT=OptionsD
                 });
         };
 
-        const setup = () => {
-            watchedFoldersTable = new HtmlTable(document.getElementById("watched_folders_tab"));
+        document.getElementById("webUIAPIKeyCopyButton").addEventListener("click", async (e) => {
+            const apiKey = document.getElementById("WebUIAPIKeyText").dataset.apiKey;
+            await clipboardCopy(apiKey);
 
-            const buildInfo = window.qBittorrent.Cache.buildInfo.get();
+            const copyImg = document.querySelector("#webUIAPIKeyCopyButton img.copyImg");
+            const checkImg = document.querySelector("#webUIAPIKeyCopyButton img.checkImg");
 
-            // hide entries
-            const libtorrentVersion = window.qBittorrent.Misc.parseVersion(buildInfo.libtorrent);
-            if (libtorrentVersion.valid) {
-                if (libtorrentVersion.major >= 2) {
-                    document.getElementById("rowDiskCache").style.display = "none";
-                    document.getElementById("rowDiskCacheExpiryInterval").style.display = "none";
-                    document.getElementById("rowCoalesceReadsAndWrites").style.display = "none";
-                }
-                else {
-                    document.getElementById("fieldsetI2p").style.display = "none";
-                    document.getElementById("rowMemoryWorkingSetLimit").style.display = "none";
-                    document.getElementById("rowHashingThreads").style.display = "none";
-                    document.getElementById("rowDiskIOType").style.display = "none";
-                    document.getElementById("rowI2pInboundQuantity").style.display = "none";
-                    document.getElementById("rowI2pOutboundQuantity").style.display = "none";
-                    document.getElementById("rowI2pInboundLength").style.display = "none";
-                    document.getElementById("rowI2pOutboundLength").style.display = "none";
-                }
+            copyImg.style.display = "none";
+            checkImg.style.display = "inline";
 
-                if (!((libtorrentVersion.major >= 2) && (libtorrentVersion.minor >= 0) && (libtorrentVersion.fix >= 6)))
-                    document.getElementById("diskIOWriteModeWriteThrough").style.display = "none";
-            }
+            setTimeout(() => {
+                copyImg.style.display = "inline";
+                checkImg.style.display = "none";
+            }, 2000);
+        });
 
-            if ((buildInfo.platform === "linux") || (buildInfo.platform === "macos"))
-                document.getElementById("rowMemoryWorkingSetLimit").style.display = "none";
+        document.getElementById("webUIAPIKeyRotateButton").addEventListener("click", (e) => {
+            const hasKey = e.target.parentElement.dataset.hasKey === "true";
+            const title = hasKey
+                ? "Rotate API key"
+                : "Generate API key";
+            const message = hasKey
+                ? "Rotate this API key? The current key will immediately stop working and a new key will be generated."
+                : "Generate an API key? This key can be used to interact with qBittorrent's API.";
 
-            if ((buildInfo.platform !== "macos") && (buildInfo.platform !== "windows"))
-                document.getElementById("rowMarkOfTheWeb").style.display = "none";
-
-            document.getElementById("networkInterface").addEventListener("change", function(event) {
-                updateInterfaceAddresses(this.value, "");
+            new MochaUI.Modal({
+                ...window.qBittorrent.Dialog.baseModalOptions,
+                title: title,
+                id: "confirmAPIKeyDialog",
+                contentURL: "views/confirmAPIKey.html?v=${CACHEID}",
+                data: {
+                    action: "rotate",
+                    message: message,
+                },
             });
+        });
 
-            loadPreferences();
-
-            window.qBittorrent.pathAutofill.attachPathAutofill();
-
-            document.getElementById("webUIAPIKeyCopyButton").addEventListener("click", async (e) => {
-                const apiKey = document.getElementById("WebUIAPIKeyText").dataset.apiKey;
-                await clipboardCopy(apiKey);
-
-                const copyImg = document.querySelector("#webUIAPIKeyCopyButton img.copyImg");
-                const checkImg = document.querySelector("#webUIAPIKeyCopyButton img.checkImg");
-
-                copyImg.style.display = "none";
-                checkImg.style.display = "inline";
-
-                setTimeout(() => {
-                    copyImg.style.display = "inline";
-                    checkImg.style.display = "none";
-                }, 2000);
+        document.getElementById("webUIAPIKeyDeleteButton").addEventListener("click", (e) => {
+            const title = "Delete API key";
+            const message = "Delete this API key? The current key will immediately stop working.";
+            new MochaUI.Modal({
+                ...window.qBittorrent.Dialog.baseModalOptions,
+                title: title,
+                id: "confirmAPIKeyDialog",
+                contentURL: "views/confirmAPIKey.html?v=${CACHEID}",
+                data: {
+                    action: "delete",
+                    message: message,
+                },
             });
-
-            document.getElementById("webUIAPIKeyRotateButton").addEventListener("click", (e) => {
-                const hasKey = e.target.parentElement.dataset.hasKey === "true";
-                const title = hasKey ? "Rotate API key" : "Generate API key";
-                const message = hasKey
-                    ? "Rotate this API key? The current key will immediately stop working and a new key will be generated."
-                    : "Generate an API key? This key can be used to interact with qBittorrent's API.";
-
-                new MochaUI.Modal({
-                    ...window.qBittorrent.Dialog.baseModalOptions,
-                    title: title,
-                    id: "confirmAPIKeyDialog",
-                    contentURL: "views/confirmAPIKey.html?v=${CACHEID}",
-                    data: {
-                        action: "rotate",
-                        message: message,
-                    },
-                });
-            });
-
-            document.getElementById("webUIAPIKeyDeleteButton").addEventListener("click", (e) => {
-                const title = "Delete API key";
-                const message = "Delete this API key? The current key will immediately stop working.";
-                new MochaUI.Modal({
-                    ...window.qBittorrent.Dialog.baseModalOptions,
-                    title: title,
-                    id: "confirmAPIKeyDialog",
-                    contentURL: "views/confirmAPIKey.html?v=${CACHEID}",
-                    data: {
-                        action: "delete",
-                        message: message,
-                    },
-                });
-            });
-        };
+        });
 
         return exports();
     })();

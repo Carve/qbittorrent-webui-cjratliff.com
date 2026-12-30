@@ -5,13 +5,13 @@ Window.css for Mocha UI
 Theme: Default
 
 Copyright:
-	Copyright (c) 2007-2009 Greg Houston, <http://greghoustondesign.com/>.
+    Copyright (c) 2007-2009 Greg Houston, <http://greghoustondesign.com/>.
 
 License:
-	MIT-style license.
+    MIT-style license.
 
 Required by:
-	Window.js and Modal.css
+    Window.js and Modal.css
 
 */
 
@@ -20,6 +20,9 @@ Required by:
 
 .mocha {
     background: var(--color-background);
+    border: 1px solid var(--color-line-color);
+    border-radius: 5px;
+    box-shadow: 0 1px 5px rgb(0 0 0 / 40%);
     display: none;
     overflow: hidden;
 }
@@ -35,12 +38,12 @@ Required by:
 
 /*
 
-	We get a little creative here in order to define a gradient in the CSS using a query
-	string appended to a background image.
+    We get a little creative here in order to define a gradient in the CSS using a query
+    string appended to a background image.
 
-	"from" is the top color of the gradient. "to" is the bottom color of the gradient.
+    "from" is the top color of the gradient. "to" is the bottom color of the gradient.
 
-	Both must be hex values without the leading # sign.
+    Both must be hex values without the leading # sign.
 
 */
 
@@ -58,8 +61,10 @@ Required by:
     font-size: 12px;
     font-weight: bold;
     line-height: 15px;
-    margin: 0;
+    overflow: hidden;
     padding: 5px 10px 4px 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .mocha.isFocused .mochaTitlebar h3 {
@@ -104,7 +109,7 @@ div.mochaToolbarWrapper.bottom {
 }
 
 .mocha .handle {
-    background: #0f0;
+    background: #00ff00;
     font-size: 1px; /* For IE6 */
     height: 3px;
     opacity: 0;
@@ -116,66 +121,73 @@ div.mochaToolbarWrapper.bottom {
 
 /* Corner resize handles */
 .mocha .corner {
-    background: #f00;
+    background: #ff0000;
     height: 10px;
     width: 10px;
 }
 
 /* Bottom right resize handle */
 .mocha .cornerSE {
-    background: #fefefe; /* This is the color of the visible resize handle */
+    background-color: var(--color-background-default);
     height: 20px;
     width: 20px;
 }
 
-.mochaCanvasHeader {
-    background: transparent;
-    left: 0;
-    overflow: hidden;
-    position: absolute;
-    top: 0;
-    visibility: hidden;
-    z-index: -1;
-}
-
 .mochaControls {
-    background: transparent;
     height: 14px;
     position: absolute;
-    right: 8px;
-    top: 8px;
+    right: 6px;
+    top: 6px;
     width: 52px;
     z-index: 4;
 }
 
-.mochaCanvasControls {
-    background: transparent;
-    position: absolute;
-    right: 8px;
-    top: 8px;
-    z-index: 3;
-}
-
 /*
-	To use images for these buttons:
-	1. Set the useCanvasControls window option to false.
-	2. If you use a different button size you may need to reposition the controls.
-	   Modify the controlsOffset window option.
-	2. Replcac the background-color with a background-image for each button.
-
+    To use images for these buttons:
+    1. Set the useCanvasControls window option to false.
+    2. If you use a different button size you may need to reposition the controls.
+    3. Modify the controlsOffset window option.
+    4. Replace the background-color with a background-image for each button.
 */
 .mochaMinimizeButton,
 .mochaMaximizeButton,
 .mochaCloseButton {
-    background-color: #fff;
-    color: #666;
     cursor: pointer;
     float: right;
-    font-size: 1px;
     height: 14px;
     margin-left: 5px;
+    position: relative;
     width: 14px;
     z-index: 4;
+}
+
+.mochaMaximizeButton::before,
+.mochaMaximizeButton::after,
+.mochaMinimizeButton::before,
+.mochaCloseButton::before,
+.mochaCloseButton::after {
+    background-color: var(--color-text-default);
+    border-radius: 1px;
+    content: "";
+    height: 2px;
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 9px;
+}
+
+.mochaMaximizeButton::after {
+    height: 9px;
+    width: 2px;
+}
+
+.mochaCloseButton::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.mochaCloseButton::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
 }
 
 .mochaMinimizeButton {
@@ -183,9 +195,19 @@ div.mochaToolbarWrapper.bottom {
 }
 
 .mochaSpinner {
-    background: url("../images/spinner.gif") no-repeat;
+    background: url("../images/spinner.svg") no-repeat;
     bottom: 7px;
     display: none;
+    height: 16px;
+    left: 6px;
+    position: absolute;
+    width: 16px;
+}
+
+.mochaErrorIcon {
+    background: url("../images/error.svg") no-repeat;
+    background-size: 16px;
+    bottom: 7px;
     height: 16px;
     left: 6px;
     position: absolute;
@@ -213,7 +235,7 @@ div.mochaToolbarWrapper.bottom {
 ---------------------------------------------------------------- */
 
 #modalOverlay {
-    background: #000;
+    background: hsl(0deg 0% 0% / 30%);
     display: none;
     left: 0;
     opacity: 0;
@@ -237,7 +259,7 @@ div.mochaToolbarWrapper.bottom {
 /* Underlay */
 
 #windowUnderlay {
-    background: #fff;
+    background: #ffffff;
     left: 0;
     position: fixed;
     top: 0;
@@ -246,16 +268,6 @@ div.mochaToolbarWrapper.bottom {
 
 * html #windowUnderlay {
     position: absolute;
-}
-
-/* The replaced class is used internally when converting CSS values to Canvas. These classes should not be removed. */
-
-.mocha.replaced,
-.mochaTitlebar.replaced,
-.mochaMinimizeButton.replaced,
-.mochaMaximizeButton.replaced,
-.mochaCloseButton.replaced {
-    background-color: transparent !important;
 }
 
 .windowClosed {
@@ -271,8 +283,7 @@ div.mochaToolbarWrapper.bottom {
 .windowClosed .mochaContentBorder,
 .windowClosed .mochaToolbarWrapper,
 .windowClosed .mochaTitlebar,
-.windowClosed .mochaControls,
-.windowClosed .mochaCanvasControls {
+.windowClosed .mochaControls {
     display: none;
     left: 0;
     position: absolute;
@@ -284,18 +295,18 @@ div.mochaToolbarWrapper.bottom {
 /* Modals */
 
 .modal2 {
-    border: 8px solid #fff;
+    border: 8px solid #ffffff;
 }
 
 .modal2 .mochaContentBorder {
-    border-width: 0px;
+    border-width: 0;
 }
 
 /* Window Themes */
 
 .mocha.no-canvas {
     background: #e5e5e5;
-    border: 1px solid #555;
+    border: 1px solid #555555;
 }
 
 .mocha.no-canvas .mochaTitlebar {
@@ -303,7 +314,7 @@ div.mochaToolbarWrapper.bottom {
 }
 
 .mocha.transparent .mochaTitlebar h3 {
-    color: #fff;
+    color: #ffffff;
     display: none;
 }
 
@@ -320,7 +331,7 @@ div.mochaToolbarWrapper.bottom {
 }
 
 .mocha.notification .mochaContentBorder {
-    border-width: 0px;
+    border-width: 0;
 }
 
 .mocha.notification .mochaContentWrapper {
@@ -330,35 +341,9 @@ div.mochaToolbarWrapper.bottom {
     text-align: center;
 }
 
-/* Example Window Themes */
-
-#about_contentWrapper {
-    background: #e5e5e5 url("../images/logo2.gif") 3px 3px no-repeat;
-}
-
-#builder_contentWrapper {
-    background: #f5f5f7;
-}
-
-#json01 .mochaTitlebar {
-    background: #6dd2db;
-}
-
-#json02 .mochaTitlebar {
-    background: #6db6db;
-}
-
-#json03 .mochaTitlebar {
-    background: #6d92db;
-}
-
-.jsonExample .mochaTitlebar h3 {
-    color: #ddd;
-}
-
 /* This does not work in IE6. */
 .isFocused.jsonExample .mochaTitlebar h3 {
-    color: #fff;
+    color: #ffffff;
 }
 
 #fxmorpherExample .mochaContentWrapper {
@@ -366,15 +351,7 @@ div.mochaToolbarWrapper.bottom {
 }
 
 #clock {
-    background: #fff;
-}
-
-/* Workaround to make invisible buttons clickable */
-
-.mochaMinimizeButton.replaced,
-.mochaMaximizeButton.replaced,
-.mochaCloseButton.replaced {
-    background-image: url("data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7") !important;
+    background: #ffffff;
 }
 
 /* iOS iframe scrolling */

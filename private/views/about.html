@@ -5,7 +5,7 @@
         <h3 id="qbittorrentVersion">qBittorrent</h3>
     </div>
     <p>An advanced BitTorrent client programmed in C++, based on Qt toolkit and libtorrent-rasterbar.</p>
-    <p>Copyright © 2006-2025 The qBittorrent project</p>
+    <p>Copyright © 2006-2026 The qBittorrent project</p>
     <table>
         <tbody>
             <tr>
@@ -820,28 +820,28 @@
 </div>
 
 <div id="aboutSoftwareUsedContent" class="aboutTabContent invisible">
-    <p>qBittorrent was built with the following libraries:</p>
-    <table style="margin-left: 20px;">
+    <p>qBittorrent is using the following libraries:</p>
+    <table style="margin: 0 auto;">
         <tbody>
             <tr>
-                <td>Qt:</td>
-                <td><span id="qtVersion"></span></td>
+                <td style="text-align: right;">Qt:</td>
+                <td id="qtVersion"></td>
             </tr>
             <tr>
-                <td>Libtorrent:</td>
-                <td><span id="libtorrentVersion"></span></td>
+                <td style="text-align: right;">Libtorrent:</td>
+                <td id="libtorrentVersion"></td>
             </tr>
             <tr>
-                <td>Boost:</td>
-                <td><span id="boostVersion"></span></td>
+                <td style="text-align: right;">Boost:</td>
+                <td id="boostVersion"></td>
             </tr>
             <tr>
-                <td>OpenSSL:</td>
-                <td><span id="opensslVersion"></span></td>
+                <td style="text-align: right;">OpenSSL:</td>
+                <td id="opensslVersion"></td>
             </tr>
             <tr>
-                <td>zlib:</td>
-                <td><span id="zlibVersion"></span></td>
+                <td style="text-align: right;">zlib:</td>
+                <td id="zlibVersion"></td>
             </tr>
         </tbody>
     </table>
@@ -855,7 +855,7 @@
         const qbtVersion = window.parent.qBittorrent.Cache.qbtVersion.get();
         const buildInfo = window.parent.qBittorrent.Cache.buildInfo.get();
 
-        document.getElementById("qbittorrentVersion").textContent = `qBittorrent ${qbtVersion}WebUI`;
+        document.getElementById("qbittorrentVersion").textContent = `qBittorrent ${qbtVersion} WebUI`;
         document.getElementById("qtVersion").textContent = buildInfo.qt;
         document.getElementById("libtorrentVersion").textContent = buildInfo.libtorrent;
         document.getElementById("boostVersion").textContent = buildInfo.boost;
