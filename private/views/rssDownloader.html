@@ -126,11 +126,20 @@
         background-image: url('images/edit-clear.svg');
     }
 
+    #rulesFileButtons {
+        display: flex;
+        gap: 4px;
+    }
+
+    #rulesFileButtons button {
+        flex: 1;
+    }
+
 </style>
 
 <div id="RssDownloader" class="RssDownloader">
     <div id="rssDownloaderDisabled" class="invisible">
-       Auto downloading of RSS torrents is disabled now! You can enable it in application settings.
+        Auto downloading of RSS torrents is disabled now! You can enable it in application settings.
     </div>
     <div id="leftRssDownloaderColumn">
         <div id="topMenuBar">
@@ -138,20 +147,22 @@
             <button type="button" id="newRuleButton" aria-label="Add rule" class="imageButton" onclick="qBittorrent.RssDownloader.addRule()"></button>
             <button type="button" id="deleteRuleButton" aria-label="Remove rule" class="imageButton" onclick="qBittorrent.RssDownloader.removeSelectedRule()"></button>
         </div>
+        <div id="rulesFileButtons">
+            <button type="button" onclick="qBittorrent.RssDownloader.exportRules()">Export</button>
+            <button type="button" onclick="qBittorrent.RssDownloader.importRules()">Import</button>
+            <input type="file" id="rssRulesFileInput" accept=".json" hidden>
+        </div>
         <div id="rulesTable">
             <div id="rulesSelectionCheckBoxList">
-                <div id="rssDownloaderRuleFixedHeaderDiv" class="dynamicTableFixedHeaderDiv invisible">
-                    <table class="dynamicTable unselectable">
-                        <thead>
-                            <tr class="dynamicTableHeader"></tr>
-                        </thead>
-                    </table>
-                </div>
                 <div id="rssDownloaderRuleTableDiv" class="dynamicTableDiv">
+                    <div id="rssDownloaderRuleFixedHeaderDiv" class="dynamicTableFixedHeaderDiv invisible">
+                        <table class="dynamicTable unselectable">
+                            <thead>
+                                <tr class="dynamicTableHeader"></tr>
+                            </thead>
+                        </table>
+                    </div>
                     <table class="dynamicTable unselectable">
-                        <thead>
-                            <tr class="dynamicTableHeader"></tr>
-                        </thead>
                         <tbody></tbody>
                     </table>
                 </div>
@@ -193,8 +204,8 @@
                     </tr>
                 </tbody>
             </table>
-            <div class="formRow" title="QBT_TR(Smart Episode Filter will check the episode number to prevent downloading of duplicates.
-Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also support - as a separator))QBT_TR[CONTEXT=AutomatedRssDownloader]">
+            <div class="formRow" title="Smart Episode Filter will check the episode number to prevent downloading of duplicates.
+Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also support - as a separator)">
                 <input disabled type="checkbox" id="useSmartFilter">
                 <label for="useSmartFilter">Use Smart Episode Filter</label>
             </div>
@@ -243,7 +254,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
             <table>
                 <tbody>
                     <tr>
-                        <td><label for="ignoreDaysValue">QBT_TR(Ignore Subsequent Matches for (0 to Disable))QBT_TR[CONTEXT=AutomatedRssDownloader]</label></td>
+                        <td><label for="ignoreDaysValue">Ignore Subsequent Matches for (0 to Disable)</label></td>
                         <td><input type="number" id="ignoreDaysValue" min="0"> days</td>
                     </tr>
                 </tbody>
@@ -288,42 +299,36 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
         <fieldset class="settings" id="rssDownloaderFeeds">
             <legend>Apply Rule to Feeds:</legend>
             <div id="rssDownloaderFeedsTable">
-                <div id="rssDownloaderFeedSelectionFixedHeaderDiv" class="dynamicTableFixedHeaderDiv invisible">
-                    <table class="dynamicTable unselectable">
-                        <thead>
-                            <tr class="dynamicTableHeader"></tr>
-                        </thead>
-                    </table>
-                </div>
                 <div id="rssDownloaderFeedSelectionTableDiv" class="dynamicTableDiv">
+                    <div id="rssDownloaderFeedSelectionFixedHeaderDiv" class="dynamicTableFixedHeaderDiv invisible">
+                        <table class="dynamicTable unselectable">
+                            <thead>
+                                <tr class="dynamicTableHeader"></tr>
+                            </thead>
+                        </table>
+                    </div>
                     <table class="dynamicTable unselectable">
-                        <thead>
-                            <tr class="dynamicTableHeader"></tr>
-                        </thead>
                         <tbody></tbody>
                     </table>
                 </div>
             </div>
         </fieldset>
         <button disabled type="button" id="saveButton" onclick="qBittorrent.RssDownloader.saveSettings()">
-           Save
+            Save
         </button>
     </div>
     <div id="rightRssDownloaderColumn">
         <b id="articleTableDesc">Matching RSS Articles</b>
         <div id="rssDownloaderArticlesTable">
-            <div id="rssDownloaderArticlesFixedHeaderDiv" class="dynamicTableFixedHeaderDiv invisible">
-                <table class="dynamicTable unselectable">
-                    <thead>
-                        <tr class="dynamicTableHeader"></tr>
-                    </thead>
-                </table>
-            </div>
             <div id="rssDownloaderArticlesTableDiv" class="dynamicTableDiv">
+                <div id="rssDownloaderArticlesFixedHeaderDiv" class="dynamicTableFixedHeaderDiv invisible">
+                    <table class="dynamicTable unselectable">
+                        <thead>
+                            <tr class="dynamicTableHeader"></tr>
+                        </thead>
+                    </table>
+                </div>
                 <table class="dynamicTable unselectable">
-                    <thead>
-                        <tr class="dynamicTableHeader"></tr>
-                    </thead>
                     <tbody></tbody>
                 </table>
             </div>
@@ -332,10 +337,11 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
 </div>
 
 <ul id="rssDownloaderRuleMenu" class="contextMenu">
-    <li><a href="#addRule"><img src="images/list-add.svg" alt="Add new rule...">Add new rule...</a></li>
-    <li><a href="#deleteRule"><img src="images/edit-clear.svg" alt="Delete rule">Delete rule</a></li>
-    <li class="separator"><a href="#renameRule"><img src="images/edit-rename.svg" alt="Rename rule...">Rename rule...</a></li>
-    <li class="separator"><a href="#clearDownloadedEpisodes"><img src="images/edit-clear.svg" alt="Clear downloaded episodes...">Clear downloaded episodes...</a></li>
+    <li><a href="#addRule"><img src="images/list-add.svg" alt="Add new rule..."> Add new rule...</a></li>
+    <li><a href="#deleteRule"><img src="images/edit-clear.svg" alt="Delete rule"> Delete rule</a></li>
+    <li class="separator"><a href="#renameRule"><img src="images/edit-rename.svg" alt="Rename rule..."> Rename rule...</a></li>
+    <li class="separator"><a href="#cloneRule"><img src="images/edit-copy.svg" alt="Clone rule..."> Clone rule...</a></li>
+    <li class="separator"><a href="#clearDownloadedEpisodes"><img src="images/edit-clear.svg" alt="Clear downloaded episodes..."> Clear downloaded episodes...</a></li>
 </ul>
 
 <script>
@@ -349,13 +355,16 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
                 updateRulesList: updateRulesList,
                 showRule: showRule,
                 renameRule: renameRule,
+                cloneRule: cloneRule,
                 modifyRuleState: modifyRuleState,
                 saveSettings: saveSettings,
                 rssDownloaderRulesTable: rssDownloaderRulesTable,
                 rssDownloaderFeedSelectionTable: rssDownloaderFeedSelectionTable,
                 setElementTitles: setElementTitles,
                 addRule: addRule,
-                removeSelectedRule: removeSelectedRule
+                removeSelectedRule: removeSelectedRule,
+                exportRules: exportRules,
+                importRules: importRules
             };
         };
 
@@ -365,6 +374,36 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
 
         let rulesList = {};
         let feedList = [];
+
+        const exportRules = () => {
+            const url = new URL("api/v2/rss/exportRules", window.location);
+            window.qBittorrent.Misc.downloadFile(url, "rss-downloader-rules.json");
+        };
+
+        const importRules = () => {
+            const input = document.getElementById("rssRulesFileInput");
+            input.value = "";
+            input.click();
+        };
+
+        document.getElementById("rssRulesFileInput").addEventListener("change", (event) => {
+            const file = document.getElementById("rssRulesFileInput").files[0];
+            if (!file)
+                return;
+
+            const formData = new FormData();
+            formData.append("rules", file, "rules");
+            fetch("api/v2/rss/importRules", {
+                    method: "POST",
+                    body: formData
+                })
+                .then(async (response) => {
+                    if (!response.ok)
+                        throw new Error(await response.text());
+                    updateRulesList();
+                })
+                .catch((error) => alert(error.message));
+        });
 
         const setup = () => {
             const pref = window.parent.qBittorrent.Cache.preferences.get();
@@ -379,7 +418,9 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
             document.getElementById("centerRssDownloaderColumn").style.height = `calc(100% - ${warningHeight}px)`;
             document.getElementById("rightRssDownloaderColumn").style.height = `calc(100% - ${warningHeight}px)`;
 
-            document.getElementById("rulesTable").style.height = `calc(100% - ${document.getElementById("rulesTableDesc").getBoundingClientRect().height}px)`;
+            const rulesTableHeaderHeight = document.getElementById("topMenuBar").getBoundingClientRect().height
+                + document.getElementById("rulesFileButtons").getBoundingClientRect().height;
+            document.getElementById("rulesTable").style.height = `calc(100% - ${rulesTableHeaderHeight}px)`;
             document.getElementById("rssDownloaderArticlesTable").style.height = `calc(100% - ${document.getElementById("articleTableDesc").getBoundingClientRect().height}px)`;
 
             const centerRowNotTableHeight = document.getElementById("saveButton").getBoundingClientRect().height
@@ -405,6 +446,9 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
                     renameRule: (el) => {
                         renameRule(rssDownloaderRulesTable.getRow(rssDownloaderRulesTable.selectedRows[0]).full_data.name);
                     },
+                    cloneRule: (el) => {
+                        cloneRule(rssDownloaderRulesTable.getRow(rssDownloaderRulesTable.selectedRows[0]).full_data.name);
+                    },
                     clearDownloadedEpisodes: (el) => {
                         clearDownloadedEpisodes(rssDownloaderRulesTable.selectedRows
                             .map((sRow) => rssDownloaderRulesTable.getRow(sRow).full_data.name));
@@ -412,7 +456,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
                 },
                 offsets: {
                     x: 0,
-                    y: -3
+                    y: 0
                 }
             });
             rssDownloaderRulesTable.setup("rssDownloaderRuleTableDiv", "rssDownloaderRuleFixedHeaderDiv", rssDownloaderRuleContextMenu);
@@ -556,6 +600,24 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
             });
         };
 
+        const cloneRule = (rule) => {
+            new MochaUI.Modal({
+                ...window.qBittorrent.Dialog.baseModalOptions,
+                id: "rssCloneRuleDialog",
+                icon: "images/qbittorrent-tray.svg",
+                title: "Rule cloning",
+                data: {
+                    sourceName: rule
+                },
+                contentURL: `views/rssCloneRule.html?v=${CACHEID}`,
+                modalOverlayClose: false,
+                onContentLoaded: (w) => {
+                    MochaUI.resizeWindow(w, { centered: true });
+                    MochaUI.centerWindow(w);
+                }
+            });
+        };
+
         const removeSelectedRule = () => {
             if (rssDownloaderRulesTable.selectedRows.length === 0)
                 return;
@@ -584,7 +646,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
             new MochaUI.Window({
                 id: "clearRulesPage",
                 icon: "images/qbittorrent-tray.svg",
-                title: "New rule name",
+                title: "Clear downloaded episodes confirmation",
                 loadMethod: "iframe",
                 contentURL: `confirmruleclear.html?v=${CACHEID}&rules=${encodeURIComponent(encodedRules.join("|"))}`,
                 scrollbars: false,
@@ -686,13 +748,13 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
                             name: feed,
                             isFeed: true
                         });
-                        responseJSON[feed].each((article) => {
+                        for (const article of responseJSON[feed]) {
                             rssDownloaderArticlesTable.updateRowData({
                                 rowId: ++rowID,
                                 name: article,
                                 isFeed: false
                             });
-                        });
+                        }
                     }
                     rssDownloaderArticlesTable.updateTable(false);
                 });
@@ -769,7 +831,7 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
                 if (rulesList[ruleName].lastMatch !== "") {
                     const timeDiffInMs = Date.now() - new Date(rulesList[ruleName].lastMatch).getTime();
                     const daysAgo = Math.floor(timeDiffInMs / (1000 * 60 * 60 * 24)).toString();
-                    document.getElementById("lastMatchText").textContent = "Last Match: %1 days ago".replace("%1", daysAgo);
+                    document.getElementById("lastMatchText").textContent = " Last Match: %1 days ago".replace("%1", daysAgo);
                 }
                 else {
                     document.getElementById("lastMatchText").textContent = "Last Match: Unknown";
@@ -789,14 +851,14 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
 
                 rssDownloaderFeedSelectionTable.clear();
                 let rowID = -1;
-                feedList.forEach((feed) => {
+                for (const feed of feedList) {
                     rssDownloaderFeedSelectionTable.updateRowData({
                         rowId: ++rowID,
                         checked: rulesList[ruleName].affectedFeeds.contains(feed.url),
                         name: feed.name,
                         url: feed.url
                     });
-                });
+                }
                 rssDownloaderFeedSelectionTable.updateTable(false);
                 updateMatchingArticles(ruleName);
             }
@@ -809,13 +871,13 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
             }
             else {
                 mainPart = "Wildcard mode: you can use\n\n"
-                    + " ●? to match any single character\n"
-                    + " ●* to match zero or more of any characters\n"
-                    + " ● QBT_TR(Whitespaces count as AND operators (all words, any order))QBT_TR[CONTEXT=AutomatedRssDownloader]\n"
-                    + " ●| is used as OR operator\n\n"
+                    + " ● ? to match any single character\n"
+                    + " ● * to match zero or more of any characters\n"
+                    + " ● Whitespaces count as AND operators (all words, any order)\n"
+                    + " ● | is used as OR operator\n\n"
                     + "If word order is important use * instead of whitespace.\n\n";
             }
-            const secondPart = "QBT_TR(An expression with an empty %1 clause (e.g. %2))QBT_TR[CONTEXT=AutomatedRssDownloader]"
+            const secondPart = "An expression with an empty %1 clause (e.g. %2)"
                 .replace("%1", "|").replace("%2", "expr|");
 
             document.getElementById("mustContainText").title = `${mainPart}${secondPart} will match all articles.`;
@@ -826,13 +888,13 @@ Supports the formats: S01E01, 1x1, 2017.12.31 and 31.12.2017 (Date formats also 
                 + "1x2;8-15;5;30-;"
                 + " will match 2, 5, 8 through 15, 30 and onward episodes of season one\n\n"
                 + "Episode filter rules: \n\n"
-                + " ●Season number is a mandatory non-zero value\n"
-                + " ●Episode number is a mandatory positive value\n"
-                + " ●Filter must end with semicolon\n"
-                + " ●Three range types for episodes are supported: \n"
-                + "    ●Single number: <b>1x25;</b> matches episode 25 of season one\n"
-                + "    ●Normal range: <b>1x25-40;</b> matches episodes 25 through 40 of season one\n"
-                + "    ●Infinite range: <b>1x25-;</b> matches episodes 25 and upward of season one, and all episodes of later seasons";
+                + " ● Season number is a mandatory non-zero value\n"
+                + " ● Episode number is a mandatory positive value\n"
+                + " ● Filter must end with semicolon\n"
+                + " ● Three range types for episodes are supported: \n"
+                + "    ● Single number: <b>1x25;</b> matches episode 25 of season one\n"
+                + "    ● Normal range: <b>1x25-40;</b> matches episodes 25 through 40 of season one\n"
+                + "    ● Infinite range: <b>1x25-;</b> matches episodes 25 and upward of season one, and all episodes of later seasons";
 
             episodeFilterTitle = episodeFilterTitle.replace(/<b>/g, "").replace(/<\/b>/g, "");
             document.getElementById("episodeFilterText").title = episodeFilterTitle;

@@ -112,10 +112,10 @@
 <div id="searchResults">
     <div id="searchResultsHeader">
         <div id="searchResultsHeaderContainer">
-            <input type="search" id="searchPattern" placeholder="Search" aria-label="Search" autocorrect="off" autocomplete="off" autocapitalize="none" oninput="qBittorrent.Search.onSearchPatternChanged()">
-            <select id="categorySelect" aria-label="Select category" onchange="qBittorrent.Search.categorySelected()"></select>
-            <select id="pluginsSelect" aria-label="Select plugins" onchange="qBittorrent.Search.pluginSelected()"></select>
-            <button type="button" id="startSearchButton" onclick="qBittorrent.Search.startStopSearch()">
+            <input type="search" id="searchPattern" class="searchInputField" placeholder="Search" aria-label="Search" autocorrect="off" autocomplete="off" autocapitalize="none" oninput="qBittorrent.Search.onSearchPatternChanged()">
+            <select id="categorySelect" class="searchInputField" aria-label="Select category" onchange="qBittorrent.Search.categorySelected()"></select>
+            <select id="pluginsSelect" class="searchInputField" aria-label="Select plugins" onchange="qBittorrent.Search.pluginSelected()"></select>
+            <button type="button" id="startSearchButton" class="searchInputField" onclick="qBittorrent.Search.startStopSearch()">
                 <img src="images/edit-find.svg" alt="Search" width="16" height="16">Search
             </button>
         </div>
@@ -126,9 +126,9 @@
             <tbody>
                 <tr>
                     <td>
-                       There aren't any search plugins installed.
+                        There aren't any search plugins installed.
                         <br>
-                       Click the "Search plugins..." button at the bottom right of the window to install some.
+                        Click the "Search plugins..." button at the bottom right of the window to install some.
                     </td>
                 </tr>
             </tbody>
@@ -141,7 +141,7 @@
             <tbody>
                 <tr>
                     <td>
-                       Start a search above.
+                        Start a search above.
                     </td>
                 </tr>
             </tbody>
@@ -157,7 +157,7 @@
     <div id="searchResultsFilters" class="invisible">
         <input type="search" id="searchInNameFilter" placeholder="Filter" aria-label="Filter" autocorrect="off" autocapitalize="none">
 
-        <span>Results (showing <span id="numSearchResultsVisible" class="numSearchResults">0</span>out of <span id="numSearchResultsTotal" class="numSearchResults">0</span>):</span>
+        <span>Results (showing <span id="numSearchResultsVisible" class="numSearchResults">0</span> out of <span id="numSearchResultsTotal" class="numSearchResults">0</span>):</span>
 
         <div style="display: inline-block; float: right;">
             <label for="searchInTorrentName" style="margin-left: 15px;">Search in:</label>
@@ -201,18 +201,15 @@
     </div>
 
     <div id="searchResultsTableContainer" class="invisible">
-        <div id="searchResultsTableFixedHeaderDiv" class="dynamicTableFixedHeaderDiv">
-            <table class="dynamicTable unselectable" style="position:relative;">
-                <thead>
-                    <tr class="dynamicTableHeader"></tr>
-                </thead>
-            </table>
-        </div>
         <div id="searchResultsTableDiv" class="dynamicTableDiv">
+            <div id="searchResultsTableFixedHeaderDiv" class="dynamicTableFixedHeaderDiv">
+                <table class="dynamicTable unselectable" style="position:relative;">
+                    <thead>
+                        <tr class="dynamicTableHeader"></tr>
+                    </thead>
+                </table>
+            </div>
             <table class="dynamicTable unselectable">
-                <thead>
-                    <tr class="dynamicTableHeader"></tr>
-                </thead>
                 <tbody></tbody>
             </table>
         </div>
@@ -226,19 +223,23 @@
 </div>
 
 <ul id="searchResultsTableMenu" class="contextMenu">
-    <li><a href="#Download"><img src="images/downloading.svg" alt="Download">Download</a></li>
-    <li class="separator"><a href="#OpenDescriptionUrl"><img src="images/application-url.svg" alt="Open description page">Open description page</a></li>
+    <li><a href="#OpenDownloadWindow"><img src="images/download.svg" alt="Open download window"> Open download window</a></li>
+    <li><a href="#OpenSharedDownloadWindow"><img src="images/download.svg" alt="Open shared download window"> Open shared download window</a></li>
+    <li><a href="#Download"><img src="images/downloading.svg" alt="Download"> Download</a></li>
+    <li class="separator"><a href="#OpenDescriptionUrl"><img src="images/application-url.svg" alt="Open description page"> Open description page</a></li>
     <li>
-        <a href="#" class="arrow-right"><img src="images/edit-copy.svg" alt="Copy">Copy</a>
+        <a href="#" class="arrow-right"><img src="images/edit-copy.svg" alt="Copy"> Copy</a>
         <ul>
-            <li><a href="#" id="copySearchTorrentName" class="copySearchDataToClipboard"><img src="images/name.svg" alt="Name">Name</a></li>
-            <li><a href="#" id="copySearchTorrentDownloadLink" class="copySearchDataToClipboard"><img src="images/insert-link.svg" alt="Download link">Download link</a></li>
-            <li><a href="#" id="copySearchTorrentDescriptionUrl" class="copySearchDataToClipboard"><img src="images/application-url.svg" alt="Description page URL">Description page URL</a></li>
+            <li><a href="#" id="copySearchTorrentName" class="copySearchDataToClipboard"><img src="images/name.svg" alt="Name"> Name</a></li>
+            <li><a href="#" id="copySearchTorrentDownloadLink" class="copySearchDataToClipboard"><img src="images/insert-link.svg" alt="Download link"> Download link</a></li>
+            <li><a href="#" id="copySearchTorrentDescriptionUrl" class="copySearchDataToClipboard"><img src="images/application-url.svg" alt="Description page URL"> Description page URL</a></li>
         </ul>
     </li>
 </ul>
 <ul id="searchResultsTabsMenu" class="contextMenu">
-    <li><a href="#refreshTab">Refresh tab</a></li>
-    <li><a href="#closeTab">Close tab</a></li>
-    <li><a href="#closeAllTabs">Close all tabs</a></li>
+    <li><a href="#stopSearch"><img src="images/torrent-stop.svg" alt="Stop search">Stop search</a></li>
+    <li><a href="#refreshTab"><img src="images/view-refresh.svg" alt="Refresh tab">Refresh tab</a></li>
+    <li><a href="#useSearchText"><img src="images/edit-copy.svg" alt="Use as search text">Use as search text</a></li>
+    <li class="separator"><a href="#closeTab"><img src="images/list-remove.svg" alt="Close tab">Close tab</a></li>
+    <li><a href="#closeAllTabs"><img src="images/list-remove.svg" alt="Close all tabs">Close all tabs</a></li>
 </ul>

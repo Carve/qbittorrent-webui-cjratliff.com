@@ -89,8 +89,30 @@
         padding: 3px 6px;
     }
 
+    #rssButtonBar input {
+        background-color: var(--color-background-default);
+        background-image: url("../images/edit-find.svg");
+        background-position: 2px;
+        background-repeat: no-repeat;
+        background-size: 1.5em;
+        border: 1px solid var(--color-border-default);
+        border-radius: 3px;
+        min-width: 170px;
+        padding: 2px 2px 2px 25px;
+    }
+
+    #rssButtonBar div {
+        display: inline-block;
+        vertical-align: top;
+    }
+
     #rssButtonBar button img {
         margin: 0 5px -3px 0;
+    }
+
+    #rssFilterToolbar {
+        float: right;
+        margin-right: 5px;
     }
 
     #rssContentView table {
@@ -108,7 +130,7 @@
 <div id="rssView">
     <div id="rssTopBar">
         <div id="rssFetchingDisabled" class="invisible">
-           Fetching of RSS feeds is disabled now! You can enable it in application settings.
+            Fetching of RSS feeds is disabled now! You can enable it in application settings.
         </div>
         <div id="rssButtonBar">
             <button type="button" id="newSubscriptionButton" onclick="qBittorrent.Rss.addRSSFeed()">
@@ -120,42 +142,39 @@
             <button type="button" id="updateAllButton" onclick="qBittorrent.Rss.refreshAllFeeds()">
                 <img alt="Update all" src="images/view-refresh.svg" width="16" height="16">Update all
             </button>
-            <button type="button" id="rssDownloaderButton" class="alignRight" onclick="qBittorrent.Rss.openRssDownloader()">
-                <img alt="RSS Downloader..." src="images/downloading.svg" width="16" height="16">RSS Downloader...
-            </button>
+            <div id="rssFilterToolbar" class="alignRight">
+                <input type="search" id="rssFilterInput" placeholder="Filter feed items..." aria-label="Filter feed items..." autocorrect="off" autocapitalize="none">
+                <button type="button" id="rssDownloaderButton" onclick="qBittorrent.Rss.openRssDownloader()">
+                    <img alt="RSS Downloader..." src="images/downloading.svg" width="16" height="16">RSS Downloader...
+                </button>
+            </div>
         </div>
     </div>
     <div id="rssContentView">
         <div id="leftRssColumn">
-            <div id="rssFeedFixedHeaderDiv" class="dynamicTableFixedHeaderDiv">
-                <table class="dynamicTable unselectable">
-                    <thead>
-                        <tr class="dynamicTableHeader"></tr>
-                    </thead>
-                </table>
-            </div>
             <div id="rssFeedTableDiv" class="dynamicTableDiv">
+                <div id="rssFeedFixedHeaderDiv" class="dynamicTableFixedHeaderDiv">
+                    <table class="dynamicTable unselectable">
+                        <thead>
+                            <tr class="dynamicTableHeader"></tr>
+                        </thead>
+                    </table>
+                </div>
                 <table class="dynamicTable unselectable">
-                    <thead>
-                        <tr class="dynamicTableHeader"></tr>
-                    </thead>
                     <tbody></tbody>
                 </table>
             </div>
         </div>
         <div id="centerRssColumn">
-            <div id="rssArticleFixedHeaderDiv" class="dynamicTableFixedHeaderDiv">
-                <table class="dynamicTable unselectable">
-                    <thead>
-                        <tr class="dynamicTableHeader"></tr>
-                    </thead>
-                </table>
-            </div>
             <div id="rssArticleTableDiv" class="dynamicTableDiv">
+                <div id="rssArticleFixedHeaderDiv" class="dynamicTableFixedHeaderDiv">
+                    <table class="dynamicTable unselectable">
+                        <thead>
+                            <tr class="dynamicTableHeader"></tr>
+                        </thead>
+                    </table>
+                </div>
                 <table class="dynamicTable unselectable">
-                    <thead>
-                        <tr class="dynamicTableHeader"></tr>
-                    </thead>
                     <tbody></tbody>
                 </table>
             </div>
@@ -167,22 +186,23 @@
 </div>
 
 <ul id="rssFeedMenu" class="contextMenu">
-    <li><a href="#update"><img src="images/view-refresh.svg" alt="Update">Update</a></li>
-    <li><a href="#markRead"><img src="images/task-complete.svg" alt="Mark items read">Mark items read</a></li>
-    <li class="separator"><a href="#rename"><img src="images/edit-rename.svg" alt="Rename...">Rename...</a></li>
-    <li><a href="#edit"><img src="images/edit-rename.svg" alt="Edit feed URL...">Edit feed URL...</a></li>
-    <li><a href="#delete"><img src="images/edit-clear.svg" alt="Delete">Delete</a></li>
+    <li><a href="#update"><img src="images/view-refresh.svg" alt="Update"> Update</a></li>
+    <li><a href="#markRead"><img src="images/task-complete.svg" alt="Mark items read"> Mark items read</a></li>
+    <li class="separator"><a href="#rename"><img src="images/edit-rename.svg" alt="Rename..."> Rename...</a></li>
+    <li><a href="#edit"><img src="images/edit-rename.svg" alt="Edit feed URL..."> Edit feed URL...</a></li>
+    <li><a href="#delete"><img src="images/edit-clear.svg" alt="Delete"> Delete</a></li>
 
-    <li class="separator"><a href="#newSubscription"><img src="images/list-add.svg" alt="New subscription...">New subscription...</a></li>
-    <li><a href="#newFolder"><img src="images/folder-new.svg" alt="New folder...">New folder...</a></li>
-    <li class="separator"><a href="#updateAll"><img src="images/view-refresh.svg" alt="Update all feeds">Update all feeds</a></li>
+    <li class="separator"><a href="#newSubscription"><img src="images/list-add.svg" alt="New subscription..."> New subscription...</a></li>
+    <li><a href="#newFolder"><img src="images/folder-new.svg" alt="New folder..."> New folder...</a></li>
+    <li class="separator"><a href="#updateAll"><img src="images/view-refresh.svg" alt="Update all feeds"> Update all feeds</a></li>
 
-    <li class="separator"><a href="#copyFeedURL" id="CopyFeedURL"><img src="images/edit-copy.svg" alt="Copy feed URL">Copy feed URL</a></li>
+    <li class="separator"><a href="#copyFeedURL" id="CopyFeedURL"><img src="images/edit-copy.svg" alt="Copy feed URL"> Copy feed URL</a></li>
 </ul>
 
 <ul id="rssArticleMenu" class="contextMenu">
-    <li><a href="#Download"><img src="images/downloading.svg" alt="Download torrent">Download torrent</a></li>
-    <li><a href="#OpenNews"><img src="images/application-url.svg" alt="Open news URL">Open news URL</a></li>
+    <li><a href="#Download"><img src="images/downloading.svg" alt="Download torrent"> Download torrent</a></li>
+    <li><a href="#OpenSharedDownloadWindow"><img src="images/downloading.svg" alt="Open shared download window"> Open shared download window</a></li>
+    <li><a href="#OpenNews"><img src="images/application-url.svg" alt="Open news URL"> Open news URL</a></li>
 </ul>
 
 <script>
@@ -203,11 +223,15 @@
                 addRSSFeed: addRSSFeed,
                 markSelectedAsRead: markSelectedAsRead,
                 openRssDownloader: openRssDownloader,
-                rssFeedTable: rssFeedTable
+                rssFeedTable: rssFeedTable,
+                rssArticleTable: rssArticleTable
             };
         };
 
-        const serverSyncRssDataInterval = 1500;
+        const serverSyncRssDataInterval = 1.5 * 1000; // in milliseconds
+        const serverSyncRssDataMaxInterval = 5 * 60 * 1000; // in milliseconds
+        let currentServerSyncRssDataInterval = serverSyncRssDataInterval;
+        const blockedArticleUrlMessage = "Blocked opening RSS article URL. Only http:// and https:// links can be opened.";
         let feedData = {};
         let pathByFeedId = new Map();
         let feedRefreshTimer = -1;
@@ -233,7 +257,8 @@
                                     feedsToUpdate.add(row);
                             }
                         }
-                        feedsToUpdate.forEach((feed) => refreshFeed(feed.full_data.dataUid));
+                        for (const feed of feedsToUpdate)
+                            refreshFeed(feed.full_data.dataUid);
                     },
                     markRead: markSelectedAsRead,
                     rename: (el) => {
@@ -245,11 +270,11 @@
                     },
                     delete: (el) => {
                         const selectedDatapaths = rssFeedTable.selectedRows
-                            .filter((rowID) => rowID !== "0")
-                            .map((rowID) => rssFeedTable.getRow(rowID).full_data.dataPath);
+                            .filter(rowID => (rowID !== "0"))
+                            .map(rowID => rssFeedTable.getRow(rowID).full_data.dataPath);
                         // filter children
                         const reducedDatapaths = selectedDatapaths.filter((path) =>
-                            selectedDatapaths.filter((innerPath) => path.slice(0, innerPath.length) === innerPath).length === 1
+                            selectedDatapaths.filter(innerPath => path.startsWith(innerPath)).length === 1
                         );
                         removeItem(reducedDatapaths);
                     },
@@ -276,6 +301,17 @@
                     rssFeedContextMenu.updateMenuItems();
                 }
             });
+            document.getElementById("rssFilterInput").addEventListener("input", (event) => {
+                const rowId = rssFeedTable.selectedRows[0];
+                let path = "";
+                for (const row of rssFeedTable.getRowValues()) {
+                    if (row.rowId === rowId) {
+                        path = row.full_data.dataPath;
+                        break;
+                    }
+                }
+                qBittorrent.Rss.showRssFeed(path);
+            });
 
             document.getElementById("CopyFeedURL").addEventListener("click", async (event) => {
                 let joined = "";
@@ -299,9 +335,34 @@
                             window.qBittorrent.Client.createAddTorrentWindow(name, torrentURL);
                         }
                     },
+                    OpenSharedDownloadWindow: (el) => {
+                        const urls = [];
+                        for (const rowID of rssArticleTable.selectedRows) {
+                            const { torrentURL } = rssArticleTable.getRow(rowID).full_data;
+                            if (torrentURL)
+                                urls.push(torrentURL);
+                        }
+                        if (urls.length === 0)
+                            return;
+                        const title = "Add %1 torrents".replace("%1", urls.length);
+                        window.qBittorrent.Client.createAddTorrentWindow(title, urls.join("\n"), undefined, { shared: true });
+                    },
                     OpenNews: (el) => {
-                        for (const rowID of rssArticleTable.selectedRows)
-                            window.open(rssArticleTable.getRow(rowID).full_data.link);
+                        const blockedUrls = [];
+                        for (const rowID of rssArticleTable.selectedRows) {
+                            const { link, name } = rssArticleTable.getRow(rowID).full_data;
+                            if (window.qBittorrent.Misc.isHttpUrl(link)) {
+                                window.open(link);
+                            }
+                            else {
+                                console.error(`Blocked opening RSS article URL. Only http:// and https:// links can be opened. Article: "${name}". URL: "${link}".`);
+                                // collapse whitespace and cap the length so that a crafted URL can't pad the dialog with its own text
+                                blockedUrls.push(link.replace(/\s+/g, " ").slice(0, 256));
+                            }
+                        }
+
+                        if (blockedUrls.length > 0)
+                            alert(`${blockedArticleUrlMessage}\n\n${blockedUrls.join("\n")}`);
                     }
                 },
                 offsets: {
@@ -320,10 +381,16 @@
         };
 
         const load = () => {
-            feedRefreshTimer = setTimeout(() => {
-                updateRssFeedList();
+            feedRefreshTimer = setTimeout(async () => {
+                const hasChanges = await updateRssFeedList().catch(() => false);
+
+                if (hasChanges)
+                    currentServerSyncRssDataInterval = serverSyncRssDataInterval;
+                else
+                    currentServerSyncRssDataInterval = Math.min((currentServerSyncRssDataInterval * 2), serverSyncRssDataMaxInterval);
+
                 load();
-            }, serverSyncRssDataInterval);
+            }, currentServerSyncRssDataInterval);
         };
 
         const addRSSFeed = () => {
@@ -391,7 +458,7 @@
                     childFeeds.add(row.full_data.dataUid);
             }
 
-            let visibleArticles = [];
+            const visibleArticles = [];
             for (const feedEntry in feedData) {
                 if (childFeeds.has(feedEntry)) {
                     visibleArticles.append(feedData[feedEntry]
@@ -403,28 +470,35 @@
             }
             // filter read articles if "Unread" feed is selected
             if (path === "")
-                visibleArticles = visibleArticles.filter((a) => !a.isRead);
+                window.qBittorrent.Misc.filterInPlace(visibleArticles, (article => !article.isRead));
+
+            const rssFilterInput = document.getElementById("rssFilterInput");
+            if (rssFilterInput.value.length > 0) {
+                const lowerFilter = rssFilterInput.value.toLowerCase();
+                window.qBittorrent.Misc.filterInPlace(visibleArticles, (article => article.title.toLowerCase().includes(lowerFilter)));
+            }
 
             let rowID = -1;
-            visibleArticles.sort((e1, e2) => new Date(e2.date) - new Date(e1.date))
-                .each((torrentEntry) => {
-                    rssArticleTable.updateRowData({
-                        rowId: ++rowID,
-                        name: torrentEntry.title,
-                        link: torrentEntry.link,
-                        torrentURL: torrentEntry.torrentURL,
-                        feedUid: torrentEntry.feedUid,
-                        dataId: torrentEntry.id,
-                        isRead: torrentEntry.isRead
-                    });
+            visibleArticles.sort((e1, e2) => new Date(e2.date) - new Date(e1.date));
+            for (const torrentEntry of visibleArticles) {
+                rssArticleTable.updateRowData({
+                    rowId: ++rowID,
+                    name: torrentEntry.title,
+                    link: torrentEntry.link,
+                    torrentURL: torrentEntry.torrentURL,
+                    feedUid: torrentEntry.feedUid,
+                    dataId: torrentEntry.id,
+                    isRead: torrentEntry.isRead
                 });
+            }
 
             clearDetails();
             rssArticleTable.updateTable(false);
         };
 
         const clearDetails = () => {
-            [...document.getElementById("rssDetailsView").children].forEach((el) => { el.remove(); });
+            for (const el of [...document.getElementById("rssDetailsView").children])
+                el.remove();
         };
 
         const showDetails = (feedUid, articleID) => {
@@ -456,7 +530,7 @@
                 torrentDate.append(torrentDateDesc);
 
                 const torrentDateData = document.createElement("span");
-                torrentDateData.textContent = new Date(articleDate).toLocaleString();
+                torrentDateData.textContent = window.qBittorrent.Misc.formatDate(new Date(articleDate));
                 torrentDate.append(torrentDateData);
 
                 detailsView.append(torrentDate);
@@ -484,7 +558,10 @@
                 divElement.id = "rssTorrentDetailsLink";
 
                 const anchorElement = document.createElement("a");
-                anchorElement.href = articleLink;
+                if (window.qBittorrent.Misc.isHttpUrl(articleLink))
+                    anchorElement.href = articleLink;
+                else
+                    anchorElement.title = blockedArticleUrlMessage;
                 anchorElement.textContent = "Open link";
                 anchorElement.target = "_blank";
                 anchorElement.style = "font-weight: bold;";
@@ -501,253 +578,261 @@
                 const iframeElement = document.createElement("iframe");
                 iframeElement.id = "rssDescription";
                 iframeElement.sandbox = "allow-same-origin"; // allowed to get parent css
-                iframeElement.srcdoc = `<html ${rootColor}><head><meta charset="utf-8"><link rel="stylesheet" type="text/css" href="css/style.css?v=${CACHEID}"></head><body>${articleDescription}</body></html>`;
+                iframeElement.srcdoc = `<html ${rootColor}><head><meta charset="utf-8"><meta name="referrer" content="same-origin"><link rel="stylesheet" type="text/css" href="css/style.css?v=${CACHEID}"></head><body>${articleDescription}</body></html>`;
 
                 detailsView.append(iframeElement);
             }
         };
 
-        const updateRssFeedList = () => {
+        const updateRssFeedList = async (resetUpdateInterval = false) => {
             const url = new URL("api/v2/rss/items", window.location);
             url.search = new URLSearchParams({
                 withData: true
             });
-            fetch(url, {
-                    method: "GET",
-                    cache: "no-store"
-                })
-                .then(async (response) => {
-                    if (!response.ok)
-                        return;
+            const response = await fetch(url, {
+                method: "GET",
+                cache: "no-store"
+            });
 
-                    const responseJSON = await response.json();
+            if (!response.ok)
+                return false;
 
-                    // flatten folder structure
-                    const flattenedResp = [];
-                    const recFlatten = (current, name = "", depth = 0, fullName = "") => {
-                        for (const child in current) {
-                            if (!Object.hasOwn(current, child))
-                                continue;
+            const responseJSON = await response.json();
 
-                            const currentFullName = fullName ? `${fullName}\\${child}` : child;
-                            if (current[child].uid !== undefined) {
-                                current[child].name = child;
-                                current[child].isFolder = false;
-                                current[child].depth = depth;
-                                current[child].fullName = currentFullName;
-                                flattenedResp.push(current[child]);
-                            }
-                            else {
-                                flattenedResp.push({
-                                    name: child,
-                                    isFolder: true,
-                                    depth: depth,
-                                    fullName: currentFullName
-                                });
-                                recFlatten(current[child], child, depth + 1, currentFullName);
-                            }
-                        }
-                    };
-                    recFlatten(responseJSON);
+            // flatten folder structure
+            const flattenedResp = [];
+            const recFlatten = (current, name = "", depth = 0, fullName = "") => {
+                for (const child in current) {
+                    if (!Object.hasOwn(current, child))
+                        continue;
 
-                    // check if rows matches flattened response
-                    const rssFeedRows = [...rssFeedTable.getRowValues()];
-                    let match = false;
-                    // subtract 'unread' row
-                    if ((rssFeedRows.length - 1) === flattenedResp.length) {
-                        match = true;
-                        for (let i = 0; i < flattenedResp.length; ++i) {
-                            const newData = flattenedResp[i];
-                            const existingData = rssFeedRows[i + 1].full_data;
-
-                            if (newData.fullName !== existingData.dataPath) {
-                                match = false;
-                                break;
-                            }
-                            // only non-folders have these properties
-                            if (!newData.isFolder && ((newData.uid !== existingData.dataUid) || (newData.url !== existingData.dataUrl))) {
-                                match = false;
-                                break;
-                            }
-                        }
-                    }
-
-                    if (match) {
-                        // partial refresh
-                        // update status
-                        let statusDiffers = false;
-                        for (let i = 0; i < flattenedResp.length; ++i) {
-                            const oldStatus = rssFeedRows[i + 1].full_data.status;
-                            let status = "default";
-                            if (flattenedResp[i].hasError)
-                                status = "hasError";
-                            if (flattenedResp[i].isLoading)
-                                status = "isLoading";
-                            if (flattenedResp[i].isFolder)
-                                status = "isFolder";
-
-                            if (oldStatus !== status) {
-                                statusDiffers = true;
-                                rssFeedTable.updateRowData({
-                                    rowId: i + 1,
-                                    status: status
-                                });
-                            }
-                        }
-                        if (statusDiffers)
-                            rssFeedTable.updateIcons();
-
-                        // get currently opened feed
-                        let openedFeedPath = undefined;
-                        if (rssFeedTable.selectedRows.length !== 0) {
-                            const lastSelectedRow = rssFeedTable.selectedRows.at(-1);
-                            openedFeedPath = rssFeedTable.getRow(lastSelectedRow).full_data.dataPath;
-                        }
-
-                        // check if list of articles differs
-                        let needsUpdate = false;
-                        flattenedResp.filter((r) => !r.isFolder)
-                            .each((r) => {
-                                let articlesDiffer = true;
-                                if (r.articles.length === feedData[r.uid].length) {
-                                    articlesDiffer = false;
-                                    for (let i = 0; i < r.articles.length; ++i) {
-                                        if (feedData[r.uid][i].id !== r.articles[i].id)
-                                            articlesDiffer = true;
-                                    }
-                                }
-
-                                if (articlesDiffer) {
-                                    // update unread count
-                                    const oldUnread = feedData[r.uid].map((art) => !art.isRead).filter((v) => v).length;
-                                    const newUnread = r.articles.map((art) => !art.isRead).filter((v) => v).length;
-                                    const unreadDifference = newUnread - oldUnread;
-
-                                    // find all parents (and self) and add unread difference
-                                    for (const row of rssFeedTable.getRowValues()) {
-                                        if (r.fullName.slice(0, row.full_data.dataPath.length) === row.full_data.dataPath)
-                                            row.full_data.unread += unreadDifference;
-                                    }
-
-                                    needsUpdate = true;
-
-                                    // update data
-                                    feedData[r.uid] = r.articles;
-
-                                    // if feed that is open changed, reload
-                                    if ((openedFeedPath !== undefined) && (r.fullName.slice(0, openedFeedPath.length) === openedFeedPath))
-                                        showRssFeed(r.fullName);
-                                }
-                                else {
-                                    // calculate read difference and update feed data
-                                    let readDifference = 0;
-                                    let readChanged = false;
-                                    for (let i = 0; i < r.articles.length; ++i) {
-                                        const oldRead = feedData[r.uid][i].isRead ? 1 : 0;
-                                        const newRead = r.articles[i].isRead ? 1 : 0;
-                                        feedData[r.uid][i].isRead = r.articles[i].isRead;
-                                        readDifference += oldRead - newRead;
-                                        if (readDifference !== 0)
-                                            readChanged = true;
-                                    }
-
-                                    // if read on article changed
-                                    if (readChanged) {
-                                        needsUpdate = true;
-                                        // find all items that contain this rss feed and add read difference
-                                        for (const row of rssFeedTable.getRowValues()) {
-                                            if (r.fullName.slice(0, row.full_data.dataPath.length) === row.full_data.dataPath)
-                                                row.full_data.unread += readDifference;
-                                        }
-
-                                        // if feed that is opened changed update dynamically
-                                        if ((openedFeedPath !== undefined) && (r.fullName.slice(0, openedFeedPath.length) === openedFeedPath)) {
-                                            for (let i = 0; i < r.articles.length; ++i) {
-                                                for (const row of rssArticleTable.getRowValues()) {
-                                                    if ((row.full_data.feedUid === r.uid) && (row.full_data.dataId === r.articles[i].id)) {
-                                                        row.full_data.isRead = r.articles[i].isRead;
-                                                        break;
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            });
-                        if (needsUpdate) {
-                            rssFeedTable.updateTable(true);
-                            rssArticleTable.updateTable(true);
-                        }
-
+                    const currentFullName = fullName ? `${fullName}\\${child}` : child;
+                    if (current[child].uid !== undefined) {
+                        current[child].name = child;
+                        current[child].isFolder = false;
+                        current[child].depth = depth;
+                        current[child].fullName = currentFullName;
+                        flattenedResp.push(current[child]);
                     }
                     else {
-                        // full refresh
-                        rssFeedTable.clear();
-                        rssArticleTable.clear();
-                        feedData = {};
-                        pathByFeedId = new Map();
+                        flattenedResp.push({
+                            name: child,
+                            isFolder: true,
+                            depth: depth,
+                            fullName: currentFullName
+                        });
+                        recFlatten(current[child], child, depth + 1, currentFullName);
+                    }
+                }
+            };
+            recFlatten(responseJSON);
 
-                        // Unread entry at top
+            // check if rows matches flattened response
+            const rssFeedRows = [...rssFeedTable.getRowValues()];
+            let match = false;
+            // subtract 'unread' row
+            if ((rssFeedRows.length - 1) === flattenedResp.length) {
+                match = true;
+                for (const [i, newData] of flattenedResp.entries()) {
+                    const existingData = rssFeedRows[i + 1].full_data;
+
+                    if (newData.fullName !== existingData.dataPath) {
+                        match = false;
+                        break;
+                    }
+                    // only non-folders have these properties
+                    if (!newData.isFolder && ((newData.uid !== existingData.dataUid) || (newData.url !== existingData.dataUrl))) {
+                        match = false;
+                        break;
+                    }
+                }
+            }
+
+            if (match) {
+                // partial refresh
+                // update status
+                let statusDiffers = false;
+                for (const [i, item] of flattenedResp.entries()) {
+                    const oldStatus = rssFeedRows[i + 1].full_data.status;
+                    let status = "default";
+                    if (item.hasError)
+                        status = "hasError";
+                    if (item.isLoading)
+                        status = "isLoading";
+                    if (item.isFolder)
+                        status = "isFolder";
+
+                    if (oldStatus !== status) {
+                        statusDiffers = true;
                         rssFeedTable.updateRowData({
-                            rowId: 0,
-                            name: "Unread",
+                            rowId: i + 1,
+                            status: status
+                        });
+                    }
+                }
+
+                // get currently opened feed
+                let openedFeedPath = undefined;
+                if (rssFeedTable.selectedRows.length !== 0) {
+                    const lastSelectedRow = rssFeedTable.selectedRows.at(-1);
+                    openedFeedPath = rssFeedTable.getRow(lastSelectedRow).full_data.dataPath;
+                }
+
+                // check if list of articles differs
+                let needsUpdate = false;
+                for (const r of flattenedResp) {
+                    if (r.isFolder)
+                        continue;
+
+                    let articlesDiffer = true;
+                    if (r.articles.length === feedData[r.uid].length) {
+                        articlesDiffer = false;
+                        for (let i = 0; i < r.articles.length; ++i) {
+                            if (feedData[r.uid][i].id !== r.articles[i].id)
+                                articlesDiffer = true;
+                        }
+                    }
+
+                    if (articlesDiffer) {
+                        // update unread count
+                        const oldUnread = feedData[r.uid].reduce(((count, article) => !article.isRead ? (count + 1) : count), 0);
+                        const newUnread = r.articles.reduce(((count, article) => !article.isRead ? (count + 1) : count), 0);
+                        const unreadDifference = newUnread - oldUnread;
+
+                        // find all parents (and self) and add unread difference
+                        for (const row of rssFeedTable.getRowValues()) {
+                            if (r.fullName.slice(0, row.full_data.dataPath.length) === row.full_data.dataPath)
+                                row.full_data.unread += unreadDifference;
+                        }
+
+                        needsUpdate = true;
+
+                        // update data
+                        feedData[r.uid] = r.articles;
+
+                        // if feed that is open changed, reload
+                        if ((openedFeedPath !== undefined) && (r.fullName.slice(0, openedFeedPath.length) === openedFeedPath))
+                            showRssFeed(r.fullName);
+                    }
+                    else {
+                        // calculate read difference and update feed data
+                        let readDifference = 0;
+                        let readChanged = false;
+                        for (let i = 0; i < r.articles.length; ++i) {
+                            const oldRead = feedData[r.uid][i].isRead ? 1 : 0;
+                            const newRead = r.articles[i].isRead ? 1 : 0;
+                            feedData[r.uid][i].isRead = r.articles[i].isRead;
+                            readDifference += oldRead - newRead;
+                            if (readDifference !== 0)
+                                readChanged = true;
+                        }
+
+                        // if read on article changed
+                        if (readChanged) {
+                            needsUpdate = true;
+                            // find all items that contain this rss feed and add read difference
+                            for (const row of rssFeedTable.getRowValues()) {
+                                if (r.fullName.slice(0, row.full_data.dataPath.length) === row.full_data.dataPath)
+                                    row.full_data.unread += readDifference;
+                            }
+
+                            // if feed that is opened changed update dynamically
+                            if ((openedFeedPath !== undefined) && (r.fullName.slice(0, openedFeedPath.length) === openedFeedPath)) {
+                                for (let i = 0; i < r.articles.length; ++i) {
+                                    for (const row of rssArticleTable.getRowValues()) {
+                                        if ((row.full_data.feedUid === r.uid) && (row.full_data.dataId === r.articles[i].id)) {
+                                            row.full_data.isRead = r.articles[i].isRead;
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                if (statusDiffers)
+                    rssFeedTable.updateTable(true);
+                if (needsUpdate) {
+                    rssFeedTable.updateTable(true);
+                    rssArticleTable.updateTable(true);
+                }
+
+                if (resetUpdateInterval)
+                    resetInterval();
+
+                return statusDiffers || needsUpdate;
+            }
+            else {
+                // full refresh
+                rssFeedTable.clear();
+                rssArticleTable.clear();
+                feedData = {};
+                pathByFeedId = new Map();
+
+                // Unread entry at top
+                rssFeedTable.updateRowData({
+                    rowId: 0,
+                    name: "Unread",
+                    unread: 0,
+                    status: "unread",
+                    indentation: 0,
+                    dataUid: "",
+                    dataUrl: "",
+                    dataPath: ""
+                });
+
+                let rowCount = 1;
+                for (const dataEntry of flattenedResp) {
+                    if (dataEntry.isFolder) {
+                        rssFeedTable.updateRowData({
+                            rowId: rowCount,
+                            name: dataEntry.name,
                             unread: 0,
-                            status: "unread",
-                            indentation: 0,
+                            status: "isFolder",
+                            indentation: dataEntry.depth,
                             dataUid: "",
                             dataUrl: "",
-                            dataPath: ""
+                            dataPath: dataEntry.fullName
+                        });
+                    }
+                    else {
+                        let status = "default";
+                        if (dataEntry.hasError)
+                            status = "hasError";
+                        if (dataEntry.isLoading)
+                            status = "isLoading";
+
+                        rssFeedTable.updateRowData({
+                            rowId: rowCount,
+                            name: dataEntry.name,
+                            unread: 0,
+                            status: status,
+                            indentation: dataEntry.depth,
+                            dataUid: dataEntry.uid,
+                            dataUrl: dataEntry.url,
+                            dataPath: dataEntry.fullName
                         });
 
-                        let rowCount = 1;
-                        for (const dataEntry of flattenedResp) {
-                            if (dataEntry.isFolder) {
-                                rssFeedTable.updateRowData({
-                                    rowId: rowCount,
-                                    name: dataEntry.name,
-                                    unread: 0,
-                                    status: "isFolder",
-                                    indentation: dataEntry.depth,
-                                    dataUid: "",
-                                    dataUrl: "",
-                                    dataPath: dataEntry.fullName
-                                });
-                            }
-                            else {
-                                let status = "default";
-                                if (dataEntry.hasError)
-                                    status = "hasError";
-                                if (dataEntry.isLoading)
-                                    status = "isLoading";
-
-                                rssFeedTable.updateRowData({
-                                    rowId: rowCount,
-                                    name: dataEntry.name,
-                                    unread: 0,
-                                    status: status,
-                                    indentation: dataEntry.depth,
-                                    dataUid: dataEntry.uid,
-                                    dataUrl: dataEntry.url,
-                                    dataPath: dataEntry.fullName
-                                });
-
-                                // calculate number of unread
-                                const numberOfUnread = dataEntry.articles.map((art) => !art.isRead).filter((v) => v).length;
-                                // find all items that contain this rss feed and add unread count
-                                for (const row of rssFeedTable.getRowValues()) {
-                                    if (dataEntry.fullName.slice(0, row.full_data.dataPath.length) === row.full_data.dataPath)
-                                        row.full_data.unread += numberOfUnread;
-                                }
-
-                                pathByFeedId.set(dataEntry.uid, dataEntry.fullName);
-                                feedData[dataEntry.uid] = dataEntry.articles;
-                            }
-                            ++rowCount;
+                        // calculate number of unread
+                        const numberOfUnread = dataEntry.articles.reduce(((count, article) => !article.isRead ? (count + 1) : count), 0);
+                        // find all items that contain this rss feed and add unread count
+                        for (const row of rssFeedTable.getRowValues()) {
+                            if (dataEntry.fullName.slice(0, row.full_data.dataPath.length) === row.full_data.dataPath)
+                                row.full_data.unread += numberOfUnread;
                         }
-                        rssFeedTable.updateTable(false);
-                        rssFeedTable.updateIcons();
+
+                        pathByFeedId.set(dataEntry.uid, dataEntry.fullName);
+                        feedData[dataEntry.uid] = dataEntry.articles;
                     }
-                });
+                    ++rowCount;
+                }
+                rssFeedTable.updateTable(false);
+
+                if (resetUpdateInterval)
+                    resetInterval();
+
+                return true;
+            }
         };
 
         const refreshFeed = (feedUid) => {
@@ -756,7 +841,7 @@
                 if (row.full_data.dataUid === feedUid)
                     row.full_data.status = "isLoading";
             }
-            rssFeedTable.updateIcons();
+            rssFeedTable.updateTable(true);
 
             fetch("api/v2/rss/refreshItem", {
                     method: "POST",
@@ -779,6 +864,15 @@
                     continue;
                 refreshFeed(feedEntry);
             }
+
+            resetInterval();
+        };
+
+        const resetInterval = () => {
+            clearTimeout(feedRefreshTimer);
+            feedRefreshTimer = -1;
+            currentServerSyncRssDataInterval = serverSyncRssDataInterval;
+            load();
         };
 
         const moveItem = (oldPath) => {
@@ -836,8 +930,10 @@
         const markItemAsRead = (path) => {
             // feed data mark as read
             for (const feedID in feedData) {
-                if (pathByFeedId.get(feedID).slice(0, path.length) === path)
-                    feedData[feedID].each((el) => el.isRead = true);
+                if (pathByFeedId.get(feedID).slice(0, path.length) === path) {
+                    for (const el of feedData[feedID])
+                        el.isRead = true;
+                }
             }
 
             // mark rows as read
@@ -896,12 +992,12 @@
 
             // update feed data
             let prevReadState = true;
-            feedData[uid].each((article) => {
+            for (const article of feedData[uid]) {
                 if (article.id === id) {
                     prevReadState = article.isRead;
                     article.isRead = true;
                 }
-            });
+            }
 
             if (!prevReadState) {
                 // find all items that contain this feed and subtract 1
@@ -934,9 +1030,10 @@
                 .map((sRow) => rssFeedTable.getRow(sRow).full_data.dataPath);
             // filter children
             const reducedDatapaths = selectedDatapaths.filter((path) =>
-                selectedDatapaths.filter((innerPath) => path.slice(0, innerPath.length) === innerPath).length === 1
+                selectedDatapaths.filter(innerPath => path.startsWith(innerPath)).length === 1
             );
-            reducedDatapaths.each((path) => markItemAsRead(path));
+            for (const path of reducedDatapaths)
+                markItemAsRead(path);
         };
 
         const openRssDownloader = () => {

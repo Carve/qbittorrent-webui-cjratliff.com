@@ -48,6 +48,27 @@
 	--color-line-color: #d0d0d0;
 }
 
+/* Upstream's color variables, mapped to this theme's palette */
+html:root:root {
+	--color-accent-blue: var(--color-primary);
+	--color-background-blue: var(--color-primary);
+	--color-background-default: var(--color-background-alt);
+	--color-background-hover: #333333;
+	--color-background-popup: var(--color-background);
+	--color-background-primary: var(--color-background);
+	--color-border-blue: var(--color-primary);
+	--color-border-default: var(--color-line-color);
+	--color-icon-hover: none;
+	--color-text-blue: var(--color-primary);
+	--color-text-default: var(--color-text);
+	--color-text-white: #fff;
+}
+
+html:root:root.light {
+	--color-background-hover: #e0e0e0;
+	--color-text-white: #000;
+}
+
 body {
 	font-size: .875rem;
 	font-family: "Google Sans", -apple-system, "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";

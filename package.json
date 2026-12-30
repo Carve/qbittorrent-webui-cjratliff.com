@@ -6,6 +6,8 @@
     "url": "https://github.com/qbittorrent/qBittorrent.git"
   },
   "scripts": {
+    "upstream:check": "node tools/upstream-sync.mjs check",
+    "upstream:update": "node tools/upstream-sync.mjs update",
     "format": "js-beautify private/*.html private/scripts/*.js private/views/*.html public/*.html public/scripts/*.js && prettier --write **.css",
     "lint": "eslint private/*.html private/scripts/*.js private/views/*.html public/*.html public/scripts/*.js && stylelint **/*.css"
   },

@@ -57,6 +57,18 @@ WebUI\RootFolder=/path/to/qbittorrent-webui-cjratliff.com
     Google Sans
 
 
+## Keeping up with upstream
+This theme is based on the [qBittorrent WebUI](https://github.com/qbittorrent/qBittorrent/tree/master/src/webui). `upstream.json` records which upstream release it matches.
+
+```
+npm run upstream:check    # preview what a newer release would change
+npm run upstream:update   # merge it, keeping the theme customizations
+```
+
+A weekly GitHub Actions workflow runs the update and opens a pull request (a draft if there are conflicts).
+It needs *Settings > Actions > General > Allow GitHub Actions to create and approve pull requests*.
+
+
 ## Other
-*The current releases are for qBittorent versions 5.x and higher
+*The current releases are for qBittorrent versions 5.3.2 and higher
 *For qBittorent < 5.x, please use [v1.4.0](https://github.com/Carve/qbittorrent-webui-cjratliff.com/releases/tag/v1.4.0)*

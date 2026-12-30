@@ -4,24 +4,125 @@
 @import url(cjratliff.css);
 
 /* ---------------------------------------------------------------- */
+/* Adaptive color palette */
+
+/* Default rules */
+:root {
+    --color-accent-blue: hsl(210deg 65% 55%);
+    --color-text-blue: hsl(210deg 100% 55%);
+    --color-text-orange: hsl(26deg 100% 45%);
+    --color-text-red: hsl(0deg 100% 65%);
+    --color-text-green: hsl(110deg 94% 27%);
+    --color-text-white: hsl(0deg 0% 100%);
+    --color-text-disabled: hsl(0deg 0% 60%);
+    --color-text-default: hsl(0deg 0% 33%);
+    --color-background-primary: hsl(0deg 0% 100%);
+    --color-background-blue: hsl(210deg 65% 55%);
+    --color-background-popup: hsl(0deg 0% 100%);
+    --color-background-default: hsl(0deg 0% 94%);
+    --color-background-hover: hsl(26deg 80% 60%);
+    --color-border-blue: hsl(210deg 42% 48%);
+    --color-border-default: hsl(0deg 0% 85%);
+    --color-icon-hover: brightness(0) invert(100%) sepia(100%) saturate(0%)
+        hue-rotate(108deg) brightness(104%) contrast(104%);
+
+    & #torrentTrackersTableDiv tr {
+        --color-tracker-disabled: hsl(240deg 4% 46%);
+        --color-tracker-not-contacted: hsl(32deg 95% 44%);
+        --color-tracker-working: hsl(142deg 76% 36%);
+        --color-tracker-updating: hsl(210deg 100% 55%);
+        --color-tracker-not-working: hsl(0deg 100% 65%);
+    }
+
+    &:not(.dark) {
+        color-scheme: light;
+    }
+
+    &.dark {
+        --color-accent-blue: hsl(210deg 42% 48%);
+        --color-text-blue: hsl(210deg 88.1% 73.5%);
+        --color-text-orange: hsl(26deg 65% 70%);
+        --color-text-default: hsl(0deg 0% 90%);
+        --color-background-primary: hsl(0deg 0% 7%);
+        --color-background-blue: hsl(210deg 42% 48%);
+        --color-background-popup: hsl(0deg 0% 20%);
+        --color-background-default: hsl(0deg 0% 25%);
+        --color-background-hover: hsl(26deg 50% 55%);
+        --color-border-default: hsl(0deg 0% 33%);
+
+        & #torrentTrackersTableDiv tr {
+            --color-tracker-disabled: hsl(240deg 6% 83%);
+            --color-tracker-not-contacted: hsl(39deg 100% 72%);
+            --color-tracker-working: hsl(142deg 69% 58%);
+            --color-tracker-updating: hsl(210deg 88.1% 73.5%);
+            --color-tracker-not-working: hsl(0deg 100% 71%);
+        }
+
+        color-scheme: dark;
+
+        #rssButtonBar img,
+        #startSearchButton img,
+        #manageSearchPlugins img {
+            filter: brightness(0) saturate(100%) invert(100%) sepia(0%)
+                saturate(1%) hue-rotate(156deg) brightness(106%) contrast(101%);
+        }
+    }
+}
 
 
 
 /* Reset */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+}
+
+input,
+button,
+textarea,
+select {
+    font: inherit;
+}
+
 a img,
 :link img,
 :visited img {
     border: none;
 }
 
+ul,
+ol {
+    list-style: none;
+}
+
+/* Scrollbars */
+
+@supports (scrollbar-width: auto) and (selector(::-webkit-scrollbar)) {
+    :root[slick-uniqueid], /* targets iframe mocha dialogs */
+    .dynamicTableDiv,
+    .mochaContentWrapper,
+    .panel,
+    .scrollableMenu,
+    #rssDetailsView {
+        scrollbar-width: thin;
+    }
+}
+
 /* Forms */
 
+input[type="search"],
 input[type="text"],
 input[type="search"],
 input[type="number"],
 input[type="password"],
 input[type="button"],
 button,
+textarea,
 select {
     background-color: var(--color-background);
     border: solid 1px var(--color-line-color);
@@ -33,20 +134,24 @@ select {
 input[type="checkbox"],
 input[type="radio"] {
     accent-color: var(--color-primary);
+    margin: 3px 3px 3px 4px;
+}
+
+input[type="range"] {
+    accent-color: var(--color-primary);
 }
 
 input[type="button"],
 input[type="submit"],
 button {
     cursor: pointer;
-    padding: 4px 16px;
+    padding-left: 10px;
+    padding-right: 10px;
 }
 
 button:disabled {
     cursor: initial;
 }
-
-/*table { border-collapse: collapse; border-spacing: 0; }*/
 
 :focus {
     outline: none;
@@ -59,11 +164,21 @@ body {
     color: var(--color-text);
     font-family: 'Google Sans', -apple-system, 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
     font-size: 12px;
-    line-height: 18px;
-    margin: 0;
+    line-height: 1.5;
     text-align: left;
     scrollbar-width: thin;
     scrollbar-color: var(--color-background-alt2) var(--color-background);
+}
+
+:root.compact body {
+    --icon-size: 13px;
+
+    line-height: 1.2;
+}
+
+/* targets dialog windows loaded via iframes */
+body:not(:has(#desktop)) {
+    background-color: var(--color-background-popup);
 }
 
 .aside {
@@ -173,7 +288,6 @@ h4 {
     color: var(--color-text-alt);
     font-size: 12px;
     font-weight: bold;
-    margin: 0;
     padding: 0 0 5px;
 }
 
@@ -214,16 +328,10 @@ a:hover {
 }
 
 p {
-    margin: 0;
     padding: 0 0 9px;
 }
 
 /* List Elements */
-
-ul {
-    list-style: outside;
-    margin: 0 0 9px 16px;
-}
 
 dt {
     font-weight: bold;
@@ -277,6 +385,7 @@ hr {
     border: 0px;
     color: var(--color-text);
     height: 1px;
+    margin-bottom: 6px;
 }
 
 .vcenter {
@@ -289,7 +398,9 @@ hr {
 }
 
 #trackersUrls {
+    display: block;
     height: 100%;
+    margin: 0 auto 10px;
     width: 90%;
 }
 
@@ -342,7 +453,6 @@ a.propButton {
     border: 1px solid rgb(85 81 91);
     margin-left: 3px;
     margin-right: 3px;
-    /*border-radius: 3px;*/
     padding: 2px;
 }
 
@@ -355,23 +465,42 @@ a.propButton img {
     overflow-y: auto;
 }
 
+.propertiesTabContent {
+    height: 100%;
+
+    > div {
+        height: 100%;
+    }
+}
+
 /* context menu specific */
 
 .contextMenu {
     background-color: var(--color-background);
     color: var(--color-text);
     border: 1px solid var(--color-line-color);
-    display: none;
-    list-style-type: none;
+    opacity: 0;
     padding: 0;
+    transition:
+        opacity 0.2s ease-in-out,
+        visibility 0.2s ease-in-out;
+    visibility: hidden;
+}
+
+.contextMenu.visible {
+    opacity: 1;
+    visibility: visible;
 }
 
 .contextMenu .separator {
     border-top: 1px solid var(--color-line-color);
 }
 
+.contextMenu .separatorBottom {
+    border-bottom: 1px solid var(--color-border-default);
+}
+
 .contextMenu li {
-    margin: 0;
     padding: 0;
     user-select: none;
 }
@@ -379,8 +508,7 @@ a.propButton img {
 .contextMenu li.disabled {
     background-color: transparent;
     cursor: default;
-    filter: grayscale(1);
-    opacity: 0.6;
+    opacity: 0.5;
 }
 
 .contextMenu li.disabled a {
@@ -393,6 +521,7 @@ a.propButton img {
     font-family: 'Google Sans', -apple-system, 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
     font-size: 12px;
     padding: 5px 20px 5px 5px;
+    position: relative;
     text-decoration: none;
     white-space: nowrap;
 }
@@ -416,11 +545,10 @@ a.propButton img {
     color: var(--color-text);
     border: 1px solid var(--color-line-color);
     left: -999em;
-    list-style-type: none;
     margin: -29px 0 0 100%;
     padding: 0;
     position: absolute;
-    width: 164px;
+    width: max-content;
     z-index: 8000;
 }
 
@@ -453,63 +581,23 @@ a.propButton img {
 }
 
 .contextMenu li input[type="checkbox"] {
-    position: relative;
-    top: 3px;
+    margin: 0 0.5em 0 0;
+    width: 16px;
 }
 
 #contextCategoryList img {
     border: 1px solid transparent;
+    box-sizing: content-box;
     padding: 1px;
 }
 
 /* Sliders */
 
 .slider {
-    clear: both;
     font-size: 12px;
     font-weight: bold;
-    margin-bottom: 15px;
+    margin: 4px;
     position: relative;
-    width: 400px;
-}
-
-.sliderWrapper {
-    font-size: 1px;
-    height: 9px;
-    line-height: 1px;
-    position: relative;
-    width: 422px;
-}
-
-.sliderarea {
-    background: #f2f2f2 url("../images/slider-area.gif") repeat-x;
-    border: 1px solid #a3a3a3;
-    border-bottom: 1px solid #ccc;
-    border-left: 1px solid #ccc;
-    font-size: 1px;
-    height: 7px;
-    left: 0;
-    line-height: 1px;
-    margin: 0;
-    overflow: hidden;
-    padding: 0;
-    position: absolute;
-    top: 0;
-    width: 420px;
-}
-
-.sliderknob {
-    background: url("../images/knob.gif") no-repeat;
-    cursor: pointer;
-    font-size: 1px;
-    height: 9px;
-    left: 0;
-    line-height: 1px;
-    overflow: hidden;
-    position: absolute;
-    top: 0;
-    width: 19px;
-    z-index: 2;
 }
 
 .update {
@@ -536,9 +624,7 @@ a.propButton img {
 }
 
 .MyMenuIcon {
-    margin-bottom: -3px;
-    margin-left: -18px;
-    padding-right: 5px;
+    margin: 0 6px -3px -18px;
 }
 
 #mainWindowTabs {
@@ -552,6 +638,10 @@ a.propButton img {
     gap: 6px;
     float: right;
     margin-right: 30px;
+}
+
+#torrentsFilterToolbar.invisible {
+    display: none;
 }
 
 #torrentsFilterToolbar label[for="torrentsFilterSelect"] {
@@ -716,7 +806,6 @@ div.formRow {
 }
 
 .filterTitle {
-    box-sizing: border-box;
     cursor: pointer;
     display: flex;
     font-weight: bold;
@@ -730,7 +819,6 @@ div.formRow {
 }
 
 .filterTitle img {
-    box-sizing: border-box;
     height: 16px;
     padding: 2px;
     width: 16px;
@@ -744,10 +832,6 @@ div.formRow {
     transform: rotate(-90deg);
 }
 
-ul.filterList * {
-    box-sizing: border-box;
-}
-
 ul.filterList {
     margin: 0;
     padding-left: 0;
@@ -759,6 +843,7 @@ ul.filterList .selectedFilter > .link :is(img, button) {
 }
 
 ul.filterList span.link {
+    align-items: center;
     cursor: pointer;
     display: flex;
     gap: 5px;
@@ -784,7 +869,6 @@ span.link :is(img, button) {
 }
 
 .selectedFilter > span.link {
-    background-color: var(--color-background-blue);
     color: var(--color-background);
 }
 
@@ -816,6 +900,41 @@ span.link :is(img, button) {
     width: 16px;
 }
 
+td.generalLabel {
+    text-align: left;
+    vertical-align: top;
+    white-space: nowrap;
+    width: 1px;
+}
+
+td.fullWidth {
+    box-sizing: border-box;
+    max-width: none;
+    width: 100%;
+    word-break: break-all;
+}
+
+td.noWrap {
+    white-space: nowrap;
+}
+
+#tristateCb {
+    margin-bottom: 0;
+    margin-top: 0;
+}
+
+.filesTableCollapseIcon {
+    cursor: pointer;
+    height: var(--icon-size, 15px);
+    margin-right: 5px;
+    vertical-align: top;
+    width: var(--icon-size, 15px);
+}
+
+.filesTableCollapseIcon.rotate {
+    transform: rotate(270deg);
+}
+
 .unselectable {
     -webkit-touch-callout: none;
     user-select: none;
@@ -825,17 +944,21 @@ span.link :is(img, button) {
     padding: 2px;
 }
 
-.piecesbarWrapper {
-    position: relative;
-    width: 100%;
+#propBarsWrapper {
+    align-items: center;
+    display: grid;
+    gap: 4px 8px;
+    grid-template-columns: auto 1fr auto;
+    height: auto;
+    margin: 5px 2px;
 }
 
-.piecesbarCanvas {
-    height: 100%;
-    image-rendering: pixelated;
-    inset: 0;
-    position: absolute;
-    width: 100%;
+#propAvailabilityWrapper {
+    display: contents;
+}
+
+.propBarLabel {
+    text-align: right;
 }
 
 #watched_folders_tab {
@@ -858,20 +981,20 @@ span.link :is(img, button) {
 
 .select-watched-folder-editable select {
     border: none;
-    bottom: 0px;
-    left: 0px;
-    margin: 0;
+    bottom: 0;
+    left: 0;
+    padding: 0;
     position: absolute;
-    top: 0px;
-    width: 160px;
+    top: 0;
+    width: 158px;
 }
 
 .select-watched-folder-editable input {
     border: none;
-    left: 0px;
-    padding: 1px;
+    left: 0;
+    padding: 0;
     position: absolute;
-    top: 0px;
+    top: 0;
     width: 140px;
 }
 
@@ -890,14 +1013,17 @@ span.link :is(img, button) {
 
 .combo_priority {
     font-size: 1em;
+    height: 1.5em;
+    padding: 0 6px;
+    vertical-align: top;
 }
 
 td.statusBarSeparator {
-    background-image: url("../images/toolbox-divider.gif");
+    background-image: url("../images/toolbox-divider.svg");
     background-position: center 1px;
     background-repeat: no-repeat;
     background-size: 2px 18px;
-    width: 22px;
+    width: 24px;
 }
 
 /* Statistics window */
@@ -966,11 +1092,8 @@ td.statusBarSeparator {
     color: var(--highlight-color--green);
 }
 
-.searchPluginsTableRow {
-    cursor: pointer;
-}
-
-#torrentFilesTableDiv .dynamicTable tr.nonAlt:hover {
+#torrentFilesTableDiv .dynamicTable tr.nonAlt:hover,
+#addTorrentFilesTableDiv .dynamicTable tr.nonAlt:hover {
     background-color: var(--color-background);
     color: var(--color-text-white);
 }
@@ -986,11 +1109,6 @@ td.statusBarSeparator {
 }
 
 /* Modals */
-
-.modalDialog * {
-    box-sizing: border-box;
-}
-
 .modalDialog .mochaContent.pad {
     display: flex !important;
     /* override for default mocha inline style */

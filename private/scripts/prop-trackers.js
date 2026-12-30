@@ -99,12 +99,12 @@ window.qBittorrent.PropTrackers ??= (() => {
 
                 const trackers = await response.json();
                 if (trackers) {
-                    torrentTrackersTable.clear();
-
                     const notApplicable = "N/A";
-                    trackers.each((tracker) => {
-                        const row = {
-                            rowId: tracker.url,
+                    const rows = new Map();
+                    for (const tracker of trackers) {
+                        const rowId = tracker.url;
+                        rows.set(rowId, {
+                            rowId: rowId,
                             tier: (tracker.tier >= 0) ? tracker.tier : "",
                             btVersion: "",
                             url: tracker.url,
@@ -119,14 +119,13 @@ window.qBittorrent.PropTrackers ??= (() => {
                             _isTracker: true,
                             _hasEndpoints: tracker.endpoints && (tracker.endpoints.length > 0),
                             _sortable: !tracker.url.startsWith("** [")
-                        };
-
-                        torrentTrackersTable.updateRowData(row);
+                        });
 
                         if (tracker.endpoints !== undefined) {
                             for (const endpoint of tracker.endpoints) {
-                                const row = {
-                                    rowId: `endpoint|${tracker.url}|${endpoint.name}|${endpoint.bt_version}`,
+                                const rowId = `endpoint|${tracker.url}|${endpoint.name}|${endpoint.bt_version}`;
+                                rows.set(rowId, {
+                                    rowId: rowId,
                                     tier: "",
                                     btVersion: `v${endpoint.bt_version}`,
                                     url: endpoint.name,
@@ -141,12 +140,12 @@ window.qBittorrent.PropTrackers ??= (() => {
                                     _isTracker: false,
                                     _tracker: tracker.url,
                                     _sortable: true,
-                                };
-                                torrentTrackersTable.updateRowData(row);
+                                });
                             }
                         }
-                    });
+                    }
 
+                    torrentTrackersTable.setRows(rows);
                     torrentTrackersTable.updateTable(false);
 
                     if (selectedTrackers.length > 0)
@@ -255,13 +254,21 @@ window.qBittorrent.PropTrackers ??= (() => {
         if (current_hash.length === 0)
             return;
 
-        const trackerUrl = encodeURIComponent(torrentTrackersTable.selectedRowsIds()[0]);
+        const tracker = torrentTrackersTable.getRow(torrentTrackersTable.getSelectedRowId());
+        const contentURL = new URL("edittracker.html", window.location);
+        contentURL.search = new URLSearchParams({
+            v: "${CACHEID}",
+            hash: current_hash,
+            url: tracker.full_data.url,
+            tier: tracker.full_data.tier
+        });
+
         new MochaUI.Window({
             id: "trackersPage",
             icon: "images/qbittorrent-tray.svg",
             title: "Tracker editing",
             loadMethod: "iframe",
-            contentURL: `edittracker.html?v=${CACHEID}&hash=${current_hash}&url=${trackerUrl}`,
+            contentURL: contentURL.toString(),
             scrollbars: true,
             resizable: false,
             maximizable: false,
@@ -269,7 +276,7 @@ window.qBittorrent.PropTrackers ??= (() => {
             paddingVertical: 0,
             paddingHorizontal: 0,
             width: window.qBittorrent.Dialog.limitWidthToViewport(500),
-            height: 150,
+            height: 200,
             onCloseComplete: () => {
                 updateData();
             }
@@ -330,7 +337,7 @@ window.qBittorrent.PropTrackers ??= (() => {
         await clipboardCopy(text);
     });
 
-    torrentTrackersTable.setup("torrentTrackersTableDiv", "torrentTrackersTableFixedHeaderDiv", torrentTrackersContextMenu, true);
+    torrentTrackersTable.setup("torrentTrackersTableDiv", "torrentTrackersTableFixedHeaderDiv", torrentTrackersContextMenu);
 
     return exports();
 })();

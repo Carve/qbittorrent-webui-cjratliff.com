@@ -5,21 +5,19 @@ Tabs.css for Mocha UI
 Theme: Default
 
 Copyright:
-	Copyright (c) 2007-2009 Greg Houston, <http://greghoustondesign.com/>.
+    Copyright (c) 2007-2009 Greg Houston, <http://greghoustondesign.com/>.
 
 License:
-	MIT-style license.
+    MIT-style license.
 
 Required by:
-	Tabs.js
+    Tabs.js
 
 */
 
 /* Toolbar Tabs */
 
 .toolbarTabs {
-    background: url("../images/tabs.gif") repeat-x;
-    background-position: left -70px;
     overflow: visible;
     padding: 0 5px 2px 2px;
     user-select: none;
@@ -30,24 +28,22 @@ Required by:
 }
 
 .tab-menu {
+    display: flex;
     font-size: 11px;
-    line-height: 16px;
-    list-style: none;
-    margin: 0;
+    list-style-type: none;
+    overflow-x: auto;
     padding: 0;
 }
 
 .tab-menu li {
-    background: url("../images/tabs.gif") repeat-x;
-    background-position: left -35px;
     cursor: pointer;
+    flex: 0 0 auto;
     float: left;
-    margin: 0 0 5px;
 }
 
-.tab-menu li.selected {
-    background: url("../images/tabs.gif") repeat-x;
-    background-position: left 0;
+.tab-menu .selected img,
+.tab-menu li:hover img {
+    filter: var(--color-icon-hover);
 }
 
 .tab-menu .selected img,
@@ -69,6 +65,10 @@ Required by:
     margin-left: 8px;
     padding: 6px 15px 5px 9px;
     text-align: center;
+}
+
+.tab-menu li:first-child a {
+    margin-left: 4px;
 }
 
 .tab-menu li:hover a {

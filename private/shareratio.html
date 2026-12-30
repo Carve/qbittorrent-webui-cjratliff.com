@@ -13,9 +13,11 @@
         const UseGlobalLimit = -2;
         const NoLimit = -1;
         let limitReachedActionsEl;
+        let shareLimitsModeEl;
 
         window.addEventListener("DOMContentLoaded", (event) => {
             limitReachedActionsEl = document.getElementById("limitReachedActions");
+            shareLimitsModeEl = document.getElementById("shareLimitsModeActions");
 
             window.addEventListener("keydown", (event) => {
                 switch (event.key) {
@@ -40,7 +42,8 @@
                 maxRatio: Number(origValues[3]),
                 maxSeedingTime: Number(origValues[4]),
                 maxInactiveSeedingTime: Number(origValues[5]),
-                shareLimitAction: String(origValues[6])
+                shareLimitAction: String(origValues[6]),
+                shareLimitsMode: String(origValues[7])
             };
 
             // select default when orig values not passed. using double equals to compare string and int
@@ -71,6 +74,7 @@
                 }
 
                 limitReachedActionsEl.value = values.shareLimitAction;
+                shareLimitsModeEl.value = values.shareLimitsMode;
             }
 
             shareLimitChanged();
@@ -84,22 +88,28 @@
                     return;
 
                 const shareLimit = getSelectedRadioValue("shareLimit");
-                let ratioLimitValue = 0.00;
-                let seedingTimeLimitValue = 0;
-                let inactiveSeedingTimeLimitValue = 0;
+                let ratioLimitValue = 0; // eslint-disable-line no-useless-assignment -- ESLint trips over `else return;` case but we want to keep the variable initialized
+                let seedingTimeLimitValue = 0; // eslint-disable-line no-useless-assignment
+                let inactiveSeedingTimeLimitValue = 0; // eslint-disable-line no-useless-assignment
                 let shareLimitActionValue = "Default";
+                let shareLimitsModeValue = "Default";
 
                 if (shareLimit === "default") {
-                    ratioLimitValue = seedingTimeLimitValue = inactiveSeedingTimeLimitValue = UseGlobalLimit;
+                    ratioLimitValue = UseGlobalLimit;
+                    seedingTimeLimitValue = UseGlobalLimit;
+                    inactiveSeedingTimeLimitValue = UseGlobalLimit;
                 }
                 else if (shareLimit === "none") {
-                    ratioLimitValue = seedingTimeLimitValue = inactiveSeedingTimeLimitValue = NoLimit;
+                    ratioLimitValue = NoLimit;
+                    seedingTimeLimitValue = NoLimit;
+                    inactiveSeedingTimeLimitValue = NoLimit;
                 }
                 else if (shareLimit === "custom") {
                     ratioLimitValue = document.getElementById("setRatio").checked ? document.getElementById("ratio").value : -1;
                     seedingTimeLimitValue = document.getElementById("setTotalMinutes").checked ? document.getElementById("totalMinutes").value : -1;
                     inactiveSeedingTimeLimitValue = document.getElementById("setInactiveMinutes").checked ? document.getElementById("inactiveMinutes").value : -1;
                     shareLimitActionValue = limitReachedActionsEl.value;
+                    shareLimitsModeValue = shareLimitsModeEl.value;
                 }
                 else {
                     return;
@@ -113,7 +123,7 @@
                             seedingTimeLimit: seedingTimeLimitValue,
                             inactiveSeedingTimeLimit: inactiveSeedingTimeLimitValue,
                             shareLimitAction: shareLimitActionValue,
-                            shareLimitsMode: "Default"
+                            shareLimitsMode: shareLimitsModeValue,
                         })
                     })
                     .then((response) => {
@@ -128,8 +138,7 @@
         const getSelectedRadioValue = (name) => {
             const radios = document.getElementsByName(name);
 
-            for (let i = 0; i < radios.length; ++i) {
-                const radio = radios[i];
+            for (const radio of radios) {
                 if (radio.checked)
                     return radio.value;
             }
@@ -138,8 +147,7 @@
         const setSelectedRadioValue = (name, value) => {
             const radios = document.getElementsByName(name);
 
-            for (let i = 0; i < radios.length; ++i) {
-                const radio = radios[i];
+            for (const radio of radios) {
                 if (radio.value === value)
                     radio.checked = true;
             }
@@ -151,6 +159,7 @@
             document.getElementById("setTotalMinutes").disabled = !customShareLimit;
             document.getElementById("setInactiveMinutes").disabled = !customShareLimit;
             limitReachedActionsEl.disabled = !customShareLimit;
+            shareLimitsModeEl.disabled = !customShareLimit;
 
             enableInputBoxes();
 
@@ -192,6 +201,14 @@
             <input type="checkbox" id="setInactiveMinutes" class="shareLimitInput" onclick="enableInputBoxes()">
             <label id="inactiveMinutesLabel" for="setInactiveMinutes">inactive minutes</label>
             <input type="number" id="inactiveMinutes" value="0" step="1" min="0" class="shareLimitInput" aria-labelledby="inactiveMinutesLabel">
+        </div>
+        <div style="margin-left: 40px; margin-bottom: 5px;">
+            <label id="shareLimitsModeLabel" for="shareLimitsModeActions">Mode</label>
+            <select id="shareLimitsModeActions" aria-labelledby="shareLimitsModeLabel">
+                <option value="Default">Default (Match any limit)</option>
+                <option value="MatchAny">Match any limit</option>
+                <option value="MatchAll">Match all the limits</option>
+            </select>
         </div>
         <div style="margin-left: 40px; margin-bottom: 5px;">
             <label id="actionListLabel" for="limitReachedActions">Action when the limit is reached</label>

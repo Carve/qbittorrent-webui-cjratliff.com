@@ -40,14 +40,19 @@ window.qBittorrent.pathAutofill ??= (() => {
         };
     };
 
-    function showInputSuggestions(inputElement, names) {
+    const MAX_SUGGESTIONS = 25;
+
+    const showInputSuggestions = (inputElement, names) => {
         const datalist = document.createElement("datalist");
-        datalist.id = inputElement.id + "Suggestions";
-        for (const name of names) {
+        datalist.id = `${inputElement.id}Suggestions`;
+
+        const fragment = document.createDocumentFragment();
+        for (const name of names.slice(0, MAX_SUGGESTIONS)) {
             const option = document.createElement("option");
             option.value = name;
-            datalist.appendChild(option);
+            fragment.appendChild(option);
         }
+        datalist.appendChild(fragment);
 
         const oldDatalist = document.getElementById(`${inputElement.id}Suggestions`);
         if (oldDatalist !== null) {
@@ -57,29 +62,32 @@ window.qBittorrent.pathAutofill ??= (() => {
             inputElement.appendChild(datalist);
             inputElement.setAttribute("list", datalist.id);
         }
-    }
+    };
 
-    function showPathSuggestions(element, mode) {
+    const showPathSuggestions = (element, mode) => {
         const partialPath = element.value;
         if (partialPath === "")
             return;
 
-        fetch(`api/v2/app/getDirectoryContent?dirPath=${partialPath}&mode=${mode}`)
+        fetch(`api/v2/app/getDirectoryContent?dirPath=${partialPath}&mode=${mode}`, {
+                method: "GET",
+                cache: "no-store"
+            })
             .then(response => response.json())
             .then(filesList => { showInputSuggestions(element, filesList); })
             .catch(error => {});
-    }
+    };
 
-    function attachPathAutofill() {
+    const attachPathAutofill = () => {
         const directoryInputs = document.querySelectorAll(".pathDirectory:not(.pathAutoFillInitialized)");
         for (const input of directoryInputs) {
-            input.addEventListener("input", function() { showPathSuggestions(this, "dirs"); });
+            input.addEventListener("input", function(event) { showPathSuggestions(this, "dirs"); });
             input.classList.add("pathAutoFillInitialized");
         }
 
         const fileInputs = document.querySelectorAll(".pathFile:not(.pathAutoFillInitialized)");
         for (const input of fileInputs) {
-            input.addEventListener("input", function() { showPathSuggestions(this, "all"); });
+            input.addEventListener("input", function(event) { showPathSuggestions(this, "all"); });
             input.classList.add("pathAutoFillInitialized");
         }
     };
