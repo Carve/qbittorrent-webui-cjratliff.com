@@ -4,15 +4,12 @@
     v 0.4
 
 **************************************************************/
-.dynamicTable tbody tr,
-.dynamicTable tr.nonAlt,
-#torrentFilesTableDiv .dynamicTable tr.nonAlt {
-    background-color: var(--color-background);
+.altRowColors tbody tr:nth-child(odd of :not(.invisible)) {
+    background-color: var(--color-background-default);
 }
 
-.altRowColors .dynamicTable tbody tr:nth-child(even),
-.altRowColors .dynamicTable tbody tr.alt {
-    background-color: var(--color-background-alt);
+#transferList .dynamicTable td {
+    padding: 2px;
 }
 
 :root.compact .dynamicTable td {
@@ -26,27 +23,14 @@
     padding-top: 2px;
 }
 
-.dynamicTable tbody tr td {
-    font-size: 0.8125rem; /* 13px */
+.dynamicTableDiv table.dynamicTable tbody tr.selected {
+    background-color: var(--color-background-blue);
+    color: var(--color-text-white);
 }
 
-.dynamicTable tbody tr td progress-bar {
-    background: var(--color-primary);
-}
-
-.dynamicTable tbody tr.selected td progress-bar,
-.dynamicTable tbody tr.selected td progress-bar div {
-    background: var(--color-background-light);
-}
-
-.dynamicTable tbody tr td progress-bar div {
-    color: var(--color-text-alt) !important;
-}
-
-.dynamicTableDiv table.dynamicTable tbody tr.selected,
 .dynamicTableDiv table.dynamicTable tbody tr:hover {
-    background-color: var(--color-background-light);
-    color: var(--color-background) !important;
+    background-color: var(--color-background-hover);
+    color: var(--color-text-white);
 }
 
 #transferList .stateIcon,
@@ -124,11 +108,8 @@
 }
 
 .dynamicTable th {
-    background: var(--color-background);
-    color: var(--color-text);
-    border-right: 1px solid var(--color-line-color);
-    box-sizing: border-box;
-    padding: 4px;
+    border-right: 1px solid var(--color-border-default);
+    padding: 4px 2px;
     white-space: nowrap;
 }
 
@@ -141,12 +122,8 @@
 }
 
 .dynamicTable td {
-    padding: 4px;
+    padding: 4px 2px;
     white-space: nowrap;
-}
-
-.dynamicTable thead tr {
-    background-color: var(--color-background);
 }
 
 .dynamicTable th,
@@ -195,18 +172,6 @@ div:has(> div.dynamicTableDiv):not(.invisible) {
     border-bottom: 1px solid var(--color-border-default);
 }
 
-#propertiesPanel_pad {
-    height: 100%; /* Fixes Issue #106 */
-}
-
-#propertiesPanel_pad #propGeneral,
-#propertiesPanel_pad #propTrackers,
-#propertiesPanel_pad #propPeers,
-#propertiesPanel_pad #propWebSeeds,
-#propertiesPanel_pad #propFiles {
-    height: 100%;
-}
-
 .dynamicTableDiv {
     flex-grow: 1;
     overflow: auto;
@@ -233,16 +198,4 @@ div:has(> div.dynamicTableDiv):not(.invisible) {
     & .trackerNotWorking {
         color: var(--color-tracker-not-working);
     }
-}
-
-.dynamicTableDiv tbody tr td img.filesTableCollapseIcon {
-    height: 18px;
-    width: 18px;
-    vertical-align: middle;
-    margin: auto;
-    transform: rotate(180deg);
-}
-
-.dynamicTableDiv tbody tr td img.filesTableCollapseIcon.rotate {
-    transform: rotate(0deg);
 }

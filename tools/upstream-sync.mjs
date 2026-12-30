@@ -11,7 +11,7 @@
 // (upstream.json), and the target upstream version. Needs only Node and git.
 
 import { spawnSync } from "node:child_process";
-import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -21,6 +21,9 @@ const CONFIG_FILE = join(ROOT, "upstream.json");
 const config = JSON.parse(readFileSync(CONFIG_FILE, "utf8"));
 const CACHE = join(tmpdir(), "qbt-webui-upstream.git");
 const EMPTY = Buffer.alloc(0);
+// upstream files the theme leaves out on purpose
+const removed = new Set(config.removed ?? []);
+const THEME_SHEET = "css/cjratliff.css";
 
 const git = (args, { cwd = CACHE, allowFail = false } = {}) => {
     const result = spawnSync("git", args, { cwd: cwd, maxBuffer: 256 * 1024 * 1024 });
@@ -188,7 +191,8 @@ const main = () => {
     const paths = git(["diff", "--name-only", "--no-renames", "-z", baseCommit, targetCommit, "--",
         ...config.directories.map((dir) => `${config.path}/${dir}`)])
         .stdout.toString().split("\0").filter(Boolean)
-        .map((path) => path.slice(config.path.length + 1));
+        .map((path) => path.slice(config.path.length + 1))
+        .filter((path) => !removed.has(path));
 
     const labels = { base: config.ref, target: target };
     const plan = paths
@@ -200,8 +204,22 @@ const main = () => {
         ...config.directories.map((dir) => `${config.path}/${dir}`)])
         .stdout.toString().split("\0").filter(Boolean)
         .map((path) => path.slice(config.path.length + 1))
-        .filter((path) => !paths.includes(path) && !existsSync(join(ROOT, path)));
+        .filter((path) => !removed.has(path) && !paths.includes(path) && !existsSync(join(ROOT, path)));
     plan.push(...lacking.map((path) => ({ kind: "manual", path: path, note: "upstream has it, this theme does not" })));
+
+    // pages load the theme by linking its stylesheet, which new upstream pages won't do
+    const pages = new Map(readdirSync(join(ROOT, "private"), { recursive: true })
+        .map((name) => `private/${name.replaceAll("\\", "/")}`)
+        .filter((path) => path.endsWith(".html"))
+        .map((path) => [path, readFileSync(join(ROOT, path), "utf8")]));
+    for (const { path, content } of plan) {
+        if (path.startsWith("private/") && path.endsWith(".html") && content)
+            pages.set(path, content.toString("utf8"));
+    }
+    for (const [path, html] of pages) {
+        if (html.includes("css/style.css") && !html.includes(THEME_SHEET))
+            plan.push({ kind: "manual", path: path, note: `add a link to ${THEME_SHEET} after its other stylesheets` });
+    }
 
     const report = buildReport(plan, target, apply);
     console.log(report);

@@ -1,132 +1,2159 @@
+/*
+ * cjratliff.com theme
+ *
+ * All of the theme's styling lives here. The other stylesheets are stock qBittorrent,
+ * so upstream updates don't collide with the theme. This file is linked last on each page.
+ */
+
+@import url('../fonts/fonts.css');
+
+.dynamicTable tbody tr {
+    background-color: var(--color-background);
+}
+
+.altRowColors .dynamicTable tbody tr:nth-child(even),
+.altRowColors .dynamicTable tbody tr.alt {
+    background-color: var(--color-background-alt);
+}
+
+.dynamicTable tbody tr td {
+    font-size: 0.8125rem;
+}
+
+.dynamicTable tbody tr td progress-bar {
+    background: var(--color-primary);
+}
+
+.dynamicTable tbody tr.selected td progress-bar,
+.dynamicTable tbody tr.selected td progress-bar div {
+    background: var(--color-background-light);
+}
+
+.dynamicTable tbody tr td progress-bar div {
+    color: var(--color-text-alt) !important;
+}
+
+.dynamicTableDiv table.dynamicTable tbody tr.selected,
+.dynamicTableDiv table.dynamicTable tbody tr:hover {
+    background-color: var(--color-background-light);
+    color: var(--color-background) !important;
+}
+
+.dynamicTable th {
+    background: var(--color-background);
+    color: var(--color-text);
+    border-right: 1px solid var(--color-line-color);
+    box-sizing: border-box;
+    padding: 4px;
+}
+
+.dynamicTable td {
+    padding: 4px;
+}
+
+.dynamicTable thead tr {
+    background-color: var(--color-background);
+}
+
+#propertiesPanel_pad,
+#propertiesPanel_pad #propGeneral,
+#propertiesPanel_pad #propTrackers,
+#propertiesPanel_pad #propPeers,
+#propertiesPanel_pad #propWebSeeds,
+#propertiesPanel_pad #propFiles {
+    height: 100%;
+}
+
+.dynamicTableDiv tbody tr td img.filesTableCollapseIcon {
+    height: 18px;
+    width: 18px;
+    vertical-align: middle;
+    margin: auto;
+    transform: rotate(180deg);
+}
+
+.dynamicTableDiv tbody tr td img.filesTableCollapseIcon.rotate {
+    transform: rotate(0deg);
+}
+
 :root {
-	/* Dark is default */
-	color-scheme: dark;
-
-	--color-primary: #00d9ff;
-	--color-background: #202020;
-	--color-background-alt: #242424;
-	--color-background-alt2: #4e4e4e;
-	--color-background-light: #aaaaaa;
-	--color-background-hover: #333333;
-	--color-text: #c2c2c2;
-	--color-text-alt: #d3d3d3;
-	--color-text-default: var(--color-background);
-	--color-text-white: #fff;
-	--color-line-color: #2F3437;
-
-	--highlight-color--darkred: #b83739;
-	--highlight-color--red: #ce292c;
-	--highlight-color--orange: #d0822b;
-	--highlight-color--yellow: #fcdd04;
-	--highlight-color--green: #64e67c;
-	--highlight-color--brightgreen: #49ca61;
-	--highlight-color--blue: #9FC8EB;
-	--highlight-color--purple: #DEAFEB;
-
-	--callout-background-color-dark: #DFDFDC;
-	--calloutred-background-color-dark: #E8D4D8;
-	--calloutorange-background-color-dark: #E8DAC8;
-	--calloutyellow-background-color-dark: #E9E2BF;
-	--calloutgreen-background-color-dark: #CDE6D0;
-	--calloutblue-background-color-dark: #D6E2E6;
-	--calloutpurple-background-color-dark: #E4D5E3;
-
-	--text-shadow: 0.01em 0.01em 0.03em #727E84;
+    color-scheme: dark;
+    --color-primary: #00d9ff;
+    --color-background: #202020;
+    --color-background-alt: #242424;
+    --color-background-alt2: #4e4e4e;
+    --color-background-light: #aaaaaa;
+    --color-background-hover: #333333;
+    --color-text: #c2c2c2;
+    --color-text-alt: #d3d3d3;
+    --color-text-default: var(--color-background);
+    --color-text-white: #fff;
+    --color-line-color: #2F3437;
+    --highlight-color--darkred: #b83739;
+    --highlight-color--red: #ce292c;
+    --highlight-color--orange: #d0822b;
+    --highlight-color--yellow: #fcdd04;
+    --highlight-color--green: #64e67c;
+    --highlight-color--brightgreen: #49ca61;
+    --highlight-color--blue: #9FC8EB;
+    --highlight-color--purple: #DEAFEB;
+    --callout-background-color-dark: #DFDFDC;
+    --calloutred-background-color-dark: #E8D4D8;
+    --calloutorange-background-color-dark: #E8DAC8;
+    --calloutyellow-background-color-dark: #E9E2BF;
+    --calloutgreen-background-color-dark: #CDE6D0;
+    --calloutblue-background-color-dark: #D6E2E6;
+    --calloutpurple-background-color-dark: #E4D5E3;
+    --text-shadow: 0.01em 0.01em 0.03em #727E84;
 }
 
-
-:root.light {
-	color-scheme: light;
-	--color-primary: #0088aa;
-	--color-background: #f0f0f0;
-	--color-background-alt: #f5f5f5;
-	--color-background-alt2: #e0e0e0;
-	--color-background-light: #cccccc;
-	--color-text: #333333;
-	--color-text-alt: #555555;
-	--color-text-white: #000;
-	--color-line-color: #d0d0d0;
+button {
+    background-color: var(--color-background);
+    border: solid 1px var(--color-line-color);
+    border-radius: var(--radius);
+    padding: 4px 4px 4px 10px;
+    color: var(--color-text);
+    padding-left: 10px;
+    padding-right: 10px;
 }
 
-/* Upstream's color variables, mapped to this theme's palette */
-html:root:root {
-	--color-accent-blue: var(--color-primary);
-	--color-background-blue: var(--color-primary);
-	--color-background-default: var(--color-background-alt);
-	--color-background-hover: #333333;
-	--color-background-popup: var(--color-background);
-	--color-background-primary: var(--color-background);
-	--color-border-blue: var(--color-primary);
-	--color-border-default: var(--color-line-color);
-	--color-icon-hover: none;
-	--color-text-blue: var(--color-primary);
-	--color-text-default: var(--color-text);
-	--color-text-white: #fff;
+textarea,
+select,
+input[type="search"],
+input[type="text"],
+input[type="number"],
+input[type="password"] {
+    background-color: var(--color-background);
+    border: solid 1px var(--color-line-color);
+    border-radius: var(--radius);
+    padding: 4px 4px 4px 10px;
+    color: var(--color-text);
 }
 
-html:root:root.light {
-	--color-background-hover: #e0e0e0;
-	--color-text-white: #000;
+input[type="button"] {
+    background-color: var(--color-background);
+    border: solid 1px var(--color-line-color);
+    border-radius: var(--radius);
+    padding: 4px 4px 4px 10px;
+    color: var(--color-text);
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+    accent-color: var(--color-primary);
 }
 
 body {
-	font-size: .875rem;
-	font-family: "Google Sans", -apple-system, "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-	font-feature-settings: "kern", "liga", "clig", "calt";
+    background-color: var(--color-background);
+    color: var(--color-text);
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-background-alt2) var(--color-background);
+    font-size: .875rem;
+    font-family: "Google Sans", -apple-system, "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    font-feature-settings: "kern", "liga", "clig", "calt";
 }
 
-/* Text Colors */
+.download {
+    --button-bg: #353434;
+    --button-hover-bg: #464646;
+    --button-text-color: #CCCCCC;
+    --button-hover-text-color: #8bb9fe;
+    --button-border-radius: 10px;
+    --button-diameter: 36px;
+    --button-outline-width: 1px;
+    --button-outline-color: rgb(141, 141, 141);
+    box-sizing: border-box;
+    width: var(--button-diameter);
+    height: var(--button-diameter);
+    border-radius: var(--button-border-radius);
+    background-color: var(--button-bg);
+    color: var(--button-text-color);
+    border: none;
+    cursor: pointer;
+    position: relative;
+    outline: none;
+    background-image: url("../images/download.svg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 1.25em;
+    display: inline-block;
+    bottom: 8px;
+}
+
+.download:hover {
+    opacity: 1;
+    visibility: visible;
+    top: calc((100% + var(--tooltip-offset)) * -1);
+    background-color: var(--button-hover-bg);
+}
+
+.download:focus {
+    background-color: var(--button-hover-bg);
+}
+
+.download:active {
+    outline: var(--button-outline-width) solid var(--button-outline-color);
+}
+
+.button {
+    padding: 4px 4px;
+    background-color: #333;
+    border-radius: var(--radius);
+    border: 1px solid #dcdcdc;
+    display: inline-block;
+    cursor: pointer;
+    color: #FFF;
+    font-family: 'Google Sans', -apple-system, 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    font-size: 14px;
+}
+
+.button:hover {
+    background: linear-gradient(to bottom, #6c7c7c 5%, #768d87 100%);
+    background-color: #6c7c7c;
+}
+
+.button:active {
+    position: relative;
+    top: 1px;
+}
+
+h2 {
+    color: var(--color-text);
+}
+
+h3,
+h4 {
+    color: var(--color-text-alt);
+}
+
+#error_div,
+#rename_error {
+    color: var(--highlight-color--red);
+}
+
+a {
+    color: var(--highlight-color--orange);
+}
+
+fieldset {
+    margin: revert;
+    border: solid 1px var(--color-line-color);
+    border-radius: var(--radius);
+    padding: 4px 4px 4px 10px;
+}
+
+fieldset legend {
+    font-weight: bold;
+    margin-left: 8px;
+    padding: 4px;
+}
+
+fieldset label {
+    padding: 2px;
+}
+
+fieldset + div.formRow {
+    margin-top: 10px;
+}
+
+pre {
+    background-color: #f6f6f6;
+    border: 1px solid #d1d7dc;
+    color: #006600;
+    font-family: 'Google Sans', 'Courier New', Courier, monospace;
+}
+
+hr {
+    background-color: var(--color-line-color);
+    border: 0px;
+    color: var(--color-text);
+}
+
+#Filters .filterTitle {
+    padding-left: .2rem;
+}
+
+#Filters ul {
+    list-style-type: none;
+    margin-left: 0;
+    padding: 0;
+}
+
+#Filters .filterTitle img {
+    height: 16px;
+    padding: 2px 4px;
+    vertical-align: middle;
+    width: 16px;
+}
+
+#Filters ul img {
+    padding: 2px 4px;
+    vertical-align: middle;
+}
+
+#Filters ul li button.categoryToggle {
+    display: none;
+}
+
+.selectedFilter {
+    background-color: var(--color-background-light);
+    color: var(--color-background);
+}
+
+.selectedFilter a {
+    color: #ffffff;
+}
+
+#torrentFilesFilterToolbar {
+    margin-right: 30px;
+}
+
+#properties {
+    background-color: #e5e5e5;
+}
+
+.scrollableMenu {
+    overflow: revert;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.contextMenu {
+    display: revert;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    border: 1px solid var(--color-line-color);
+}
+
+.contextMenu .separator {
+    border-top: 1px solid var(--color-line-color);
+}
+
+.contextMenu li a {
+    align-items: revert;
+    gap: revert;
+    color: var(--color-text);
+    display: block;
+    font-family: 'Google Sans', -apple-system, 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    font-size: 12px;
+}
+
+.contextMenu li a:hover {
+    background-color: var(--color-text-alt);
+    color: var(--color-line-color);
+}
+
+.contextMenu li a.disabled {
+    color: #ccc;
+    font-style: italic;
+}
+
+.contextMenu li a.disabled:hover {
+    background-color: #eee;
+}
+
+.contextMenu li ul {
+    background: revert;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    border: 1px solid var(--color-line-color);
+}
+
+.contextMenu li a.arrow-right,
+.contextMenu li a:hover.arrow-right {
+    background-image: url("../images/arrow-right.gif");
+    background-position: right center;
+    background-repeat: no-repeat;
+}
+
+.contextMenu li:hover ul,
+.contextMenu li.ieHover ul,
+.contextMenu li li.ieHover ul,
+.contextMenu li li li.ieHover ul,
+.contextMenu li li:hover ul,
+.contextMenu li li li:hover ul {
+    left: auto;
+}
+
+.contextMenu li img {
+    margin-bottom: -4px;
+    margin-right: 4px;
+}
+
+#mochaToolbar {
+    height: 29px;
+}
+
+#mochaToolbar .divider {
+    background-image: revert;
+    background-position: revert;
+    background-repeat: revert;
+    border-left: 1px solid var(--color-line-color);
+}
+
+#torrentsFilterToolbar {
+    vertical-align: revert;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    float: right;
+    margin-right: 30px;
+}
+
+#torrentsFilterToolbar label[for="torrentsFilterSelect"] {
+    font-size: 0.75rem;
+    color: var(--color-text);
+    opacity: 0.7;
+    white-space: nowrap;
+}
+
+#torrentsFilterToolbar .filter-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+#torrentsFilterToolbar .filter-input-wrapper::before {
+    content: "";
+    position: absolute;
+    left: 0.6rem;
+    width: 0.85rem;
+    height: 0.85rem;
+    background-image: url("../images/edit-find.svg");
+    background-repeat: no-repeat;
+    background-size: contain;
+    opacity: 0.5;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+#torrentsFilterToolbar .filter-input-wrapper:focus-within::before {
+    opacity: 0.9;
+}
+
+#torrentsFilterInput {
+    background-image: revert;
+    background-position: revert;
+    background-repeat: revert;
+    background-size: revert;
+    min-width: revert;
+    -webkit-appearance: none;
+    appearance: none;
+    background-color: var(--color-background-alt);
+    border: 1px solid var(--color-line-color);
+    border-radius: var(--radius-pill);
+    box-sizing: border-box;
+    color: var(--color-text);
+    font-size: 0.8rem;
+    height: 22px;
+    line-height: 22px;
+    min-height: unset;
+    outline: none;
+    padding: 0 0.75rem 0 2rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, width 0.25s ease;
+    width: 180px;
+}
+
+#torrentsFilterInput:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 20%, transparent);
+    width: 230px;
+}
+
+#torrentsFilterInput::placeholder {
+    color: var(--color-text);
+    opacity: 0.4;
+}
+
+#torrentsFilterRegexBox + label {
+    margin-bottom: revert;
+    background-size: 1rem;
+    border: 1px solid var(--color-line-color);
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 22px;
+    width: 22px;
+    opacity: 0.55;
+    transition: border-color 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+}
+
+#torrentsFilterRegexBox + label:hover {
+    border-color: var(--color-primary);
+    opacity: 0.85;
+}
+
+#torrentsFilterRegexBox:checked + label {
+    margin-bottom: revert;
+    background-color: color-mix(in srgb, var(--color-primary) 15%, transparent);
+    background-size: 1rem;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 22px;
+    width: 22px;
+    opacity: 1;
+}
+
+#torrentsFilterSelect {
+    background-color: var(--color-background-alt);
+    border: 1px solid var(--color-line-color);
+    border-radius: var(--radius-pill);
+    color: var(--color-text);
+    font-size: 0.8rem;
+    height: 22px;
+    padding: 0 0.6rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+#torrentsFilterSelect:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 20%, transparent);
+}
+
+#torrentFilesFilterInput {
+    margin-top: revert;
+    padding-bottom: revert;
+    padding-top: revert;
+    background-position: 8px center;
+    background-size: 0.9em;
+    padding-left: 2.3em;
+    width: 160px;
+}
+
+label.checked {
+    background-position: 0 -13px;
+}
+
+label.partial {
+    background-position: 0 -26px;
+}
+
+ul.filterList span.link:hover {
+    background-color: var(--color-primary);
+    color: var(--color-background) !important;
+}
+
+.selectedFilter > span.link {
+    background-color: revert;
+    color: var(--color-background);
+}
+
+.light .selectedFilter > span.link {
+    color: var(--color-text-white);
+}
+
+td.generalLabel {
+    text-align: left;
+}
+
+.select-watched-folder-editable {
+    background-color: white;
+    border: solid grey 1px;
+    height: 20px;
+}
+
+#statisticspage * {
+    box-sizing: border-box;
+}
+
+#searchResultsTableContainer {
+    -moz-height: calc(100% - 150px);
+    -webkit-height: calc(100% - 150px);
+    height: calc(100% - 150px);
+}
+
+#searchResultsTableDiv {
+    -moz-height: calc(100% - 26px) !important;
+    -webkit-height: calc(100% - 26px) !important;
+    height: calc(100% - 26px) !important;
+}
+
+#searchResults .dynamicTable {
+    width: 100%;
+}
+
+.red {
+    color: var(--highlight-color--red);
+}
+
+.green {
+    color: var(--highlight-color--green);
+}
+
+#rememberBtn {
+    background: url('data:image/svg+xml,<svg height="32" viewBox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg"><path d="m22.58889 13.856795h-13.1776846v-3.690063c0-3.2959186 2.9557016-5.9772288 6.5888426-5.9772288 3.633136 0 6.588842 2.6814977 6.588842 5.9772288zm3.515031.03355v-3.723984c0-5.0541989-4.532547-9.16636116-10.103873-9.16636116-5.571329 0-10.1038769 4.11216226-10.1038769 9.16636116v3.72398c-.7962418.150954-1.3961709.793694-1.3961709 1.560369v13.955002c0 .879047.7884216 1.594288 1.7575164 1.594288h19.4849724c.969092 0 1.757511-.715241 1.757511-1.594288v-13.955002c0-.766675-.599832-1.408677-1.396079-1.560372z" fill="%23ff8c00" stroke-width="1.980014" /></svg>') center center / 24px no-repeat var(--color-background-popup);
+}
+
+#rememberBtn svg {
+    fill: var(--color-primary);
+}
+
+#rememberBtn.disabled svg {
+    fill: gray;
+}
+
+:root.light {
+    color-scheme: light;
+    --color-primary: #0088aa;
+    --color-background: #f0f0f0;
+    --color-background-alt: #f5f5f5;
+    --color-background-alt2: #e0e0e0;
+    --color-background-light: #cccccc;
+    --color-text: #333333;
+    --color-text-alt: #555555;
+    --color-text-white: #000;
+    --color-line-color: #d0d0d0;
+}
+
+html:root:root {
+    --color-accent-blue: var(--color-primary);
+    --color-background-blue: var(--color-primary);
+    --color-background-default: var(--color-background-alt);
+    --color-background-hover: #333333;
+    --color-background-popup: var(--color-background);
+    --color-background-primary: var(--color-background);
+    --color-border-blue: var(--color-primary);
+    --color-border-default: var(--color-line-color);
+    --color-icon-hover: none;
+    --color-text-blue: var(--color-primary);
+    --color-text-default: var(--color-text);
+    --color-text-white: #fff;
+}
+
+html:root:root.light {
+    --color-background-hover: #e0e0e0;
+    --color-text-white: #000;
+}
+
 .highlight-darkred {
-	color: var(--highlight-color--darkred) !important;
+    color: var(--highlight-color--darkred) !important;
 }
 
 .highlight-red {
-	color: var(--highlight-color--red) !important;
+    color: var(--highlight-color--red) !important;
 }
 
 .highlight-orange {
-	color: var(--highlight-color--orange) !important;
+    color: var(--highlight-color--orange) !important;
 }
 
 .highlight-yellow {
-	color: var(--highlight-color--yellow) !important;
+    color: var(--highlight-color--yellow) !important;
 }
 
 .highlight-green {
-	color: var(--highlight-color--green) !important;
+    color: var(--highlight-color--green) !important;
 }
 
 .highlight-brightgreen {
-	color: var(--highlight-color--brightgreen) !important;
+    color: var(--highlight-color--brightgreen) !important;
 }
 
 .highlight-blue {
-	color: var(--highlight-color--blue) !important;
+    color: var(--highlight-color--blue) !important;
 }
 
 .highlight-purple {
-	color: var(--highlight-color--purple) !important;
+    color: var(--highlight-color--purple) !important;
 }
 
-/* Fixes for darkmode */
 @media (prefers-color-scheme: dark) {
-	body.darkmode, body, .MyMenuIcon, #desktopNavbar li ul li a {
-		background-color: var(--color-background);
-		color: var(--color-text);
-	}
-}
+    body,
+    .MyMenuIcon,
+    #desktopNavbar li ul li a {
+        background-color: var(--color-background);
+        color: var(--color-text);
+    }
 
-/* Fix for progressbar */
+}
 td#progress {
-	background-color: var(--color-background);
-	color: var(--color-text);
+    background-color: var(--color-background);
+    color: var(--color-text);
 }
 
-td#progress .piecesbarWrapper {
-	margin-top: 3px;
+#desktopNavbar {
+    background-color: revert;
+    background: var(--color-background);
+    color: var(--color-text);
+    border-bottom: 1px solid #3f3f3f;
+    height: 20px;
+    margin: 0 0px;
 }
 
-td#progress .piecesbarWrapper .piecesbarCanvas {
-	height: 1rem;
-	width: 100%;
+#desktopNavbar ul,
+#desktopNavbar ul li #uploadLink {
+    background: var(--color-background);
+}
+
+#desktopNavbar ul li a {
+    color: var(--color-text);
+}
+
+#desktopNavbar ul li a:hover {
+    background-color: var(--color-background);
+    color: var(--color-text);
+}
+
+#desktopNavbar li ul {
+    background-color: revert;
+    background: var(--color-background) url("../images/bg-dropdown.gif") repeat-y;
+    border: 1px solid var(--color-line-color);
+}
+
+#desktopNavbar li ul li a,
+#desktopNavbar li ul li div.anchor {
+    color: var(--color-text);
+}
+
+#desktopNavbar li ul li a:hover,
+#desktopNavbar li ul li div.anchor:hover {
+    background-color: revert;
+    background: var(--color-primary);
+    border-radius: var(--radius);
+    color: var(--color-background);
+}
+
+li.divider {
+    margin-top: revert;
+    padding-top: revert;
+    border-top: 1px solid var(--color-line-color);
+    border-bottom: 1px solid var(--color-line-color);
+}
+
+#pageWrapper {
+    border-bottom: 1px solid var(--color-line-color);
+    border-top: 1px solid var(--color-line-color);
+}
+
+#desktopFooter {
+    padding: revert;
+    background: var(--color-background);
+    font-family: 'Google Sans', -apple-system, 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    height: 100%;
+    display: flex;
+    line-height: normal;
+    justify-content: center;
+    align-items: center;
+}
+
+.panel {
+    background: var(--color-background);
+    border-bottom: 1px solid var(--color-line-color);
+    color: var(--color-text);
+}
+
+.panel-header {
+    background: var(--color-background);
+    border-bottom: 1px solid var(--color-line-color);
+    color: var(--color-text);
+    height: 30px;
+}
+
+.horizontalHandle {
+    background: url("../images/bg-handle-horizontal.gif") repeat-x;
+}
+
+.horizontalHandle .handleIcon {
+    background: var(--color-line-color) url("../images/handle-icon-horizontal.gif") center center no-repeat;
+}
+
+.columnHandle {
+    background: var(--color-line-color) url("../images/handle-icon.gif") center center no-repeat;
+    border: 1px solid var(--color-line-color);
+    border-bottom: 0;
+    border-top: 0;
+}
+
+#desktopFooter td {
+    vertical-align: revert;
+}
+
+html body .logTableRowlogInfo {
+    color: var(--highlight-color--blue);
+}
+
+html body .logTableRowlogNormal {
+    color: var(--color-text-alt);
+}
+
+html body .logTableRowlogWarning {
+    color: var(--highlight-color--yellow);
+}
+
+html body .logTableRowlogError {
+    color: var(--highlight-color--red);
+}
+
+html body #logMessageTableDiv table.dynamicTable {
+    width: 100%;
+}
+
+html body #logView .vsb-menu {
+    background: var(--color-background);
+    border: 1px solid var(--color-line-color);
+}
+
+.mocha {
+    background-color: revert;
+    background: var(--color-background);
+    border: 1px solid var(--color-line-color);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 5px rgb(0 0 0 / 40%);
+}
+
+.mochaOverlay {
+    background-color: revert;
+    background: var(--color-background);
+}
+
+.mochaTitlebar {
+    background-color: revert;
+    background: url("../images/spacer.gif?from=fafafa&to=e5e5e5");
+}
+
+.mochaTitlebar h3 {
+    color: #888;
+}
+
+.mocha.isFocused .mochaTitlebar h3 {
+    color: var(--color-text);
+}
+
+.mochaToolbarWrapper {
+    background-color: revert;
+    background: var(--color-background);
+    border-top: 1px solid var(--color-line-color);
+    height: 29px;
+}
+
+div.mochaToolbarWrapper.bottom {
+    border-bottom: 1px solid var(--color-line-color);
+}
+
+.mochaToolbar {
+    border-top: 1px solid var(--color-line-color);
+}
+
+.mochaContentBorder {
+    border-bottom: 1px solid var(--color-line-color);
+    border-top: 1px solid var(--color-line-color);
+}
+
+.mochaContentWrapper {
+    background-color: revert;
+    background: var(--color-background);
+}
+
+.toolbarTabs {
+    padding: 0 5px 2px 2px;
+}
+
+.altRowColors tbody tr:nth-child(odd of :not(.invisible)) {
+    background-color: revert;
+}
+
+#transferList .dynamicTable td {
+    padding: revert;
+}
+
+.contextMenu li a:hover img:not(.highlightedCategoryIcon) {
+    filter: revert;
+}
+
+.contextMenu li:not(.disabled) .arrow-right::after {
+    border: revert;
+    border-width: revert;
+    content: revert;
+    display: revert;
+    padding: revert;
+    position: revert;
+    right: revert;
+    top: revert;
+    transform: revert;
+}
+
+.contextMenu li:not(.disabled):hover > ul {
+    left: revert;
+}
+
+#contextCategoryList img.highlightedCategoryIcon {
+    background-color: revert;
+}
+
+fieldset.settings {
+    border: revert;
+    padding: revert;
+}
+
+fieldset.settings legend {
+    font-weight: revert;
+    margin-left: revert;
+    padding: revert;
+}
+
+fieldset.settings label {
+    padding: revert;
+}
+
+fieldset.settings + div.formRow {
+    margin-top: revert;
+}
+
+#rememberBtn.disabled {
+    filter: revert;
+}
+
+body:not(:has(#desktop)) {
+    font-size: 12px;
+}
+
+/* Stock rules that would otherwise win over the theme */
+#transferList .dynamicTable td {
+    padding: 4px;
+}
+
+.dynamicTable tbody tr {
+    background-color: var(--color-background);
+}
+
+.altRowColors .dynamicTable tbody tr:nth-child(even) {
+    background-color: var(--color-background-alt);
+}
+
+.dynamicTableDiv table.dynamicTable tbody tr.selected,
+.dynamicTableDiv table.dynamicTable tbody tr:hover {
+    background-color: var(--color-background-light);
+}
+
+#torrentFilesFilterInput {
+    padding: 4px 4px 4px 2.3em;
+}
+
+fieldset {
+    margin: 0;
+}
+
+/* ================================================================
+ * Shape, spacing and type. Colors come from the palette above.
+ * ================================================================ */
+
+:root {
+    --radius: 8px;
+    --radius-pill: 999px;
+    --font-small: 0.75rem;
+    --font-base: 0.875rem;
+}
+
+input[type="url"],
+input[type="email"],
+input[type="time"],
+pre,
+.mocha,
+.mochaOverlay,
+.contextMenu,
+.contextMenu li ul,
+#desktopNavbar li ul {
+    border-radius: var(--radius);
+}
+
+.mocha,
+.mochaOverlay {
+    overflow: hidden;
+}
+
+/* Toolbar */
+#mochaToolbar {
+    padding: 3px 0 5px;
+}
+
+#mochaToolbar .mochaToolButton {
+    border-radius: var(--radius);
+    padding: 2px;
+}
+
+#torrentsFilterInput,
+#torrentsFilterSelect {
+    font-size: var(--font-small);
+    height: 26px;
+    line-height: 24px;
+}
+
+#torrentsFilterRegexBox + label {
+    height: 26px;
+    width: 26px;
+}
+
+/* Pill tabs */
+.tab-menu {
+    font-size: var(--font-small);
+    gap: 4px;
+}
+
+.tab-menu li a,
+.tab-menu li:first-child a {
+    border-radius: var(--radius-pill);
+    margin: 0 0 2px;
+    padding: 4px 12px;
+}
+
+.tab-menu li:first-child {
+    margin-left: 6px;
+}
+
+html .tab-menu li a {
+    background: none;
+    color: var(--color-text);
+}
+
+html .tab-menu li:hover a {
+    background-color: var(--color-background-alt);
+}
+
+html .tab-menu li.selected a {
+    background-color: var(--color-background-alt2);
+    font-weight: 600;
+}
+
+progress-bar {
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+}
+
+/* Sidebar */
+.filterTitle {
+    font-size: var(--font-small);
+    letter-spacing: 0.08em;
+    opacity: 0.8;
+    padding-top: 10px;
+}
+
+ul.filterList span.link {
+    border-radius: var(--radius);
+    margin: 1px 6px;
+    padding: 4px 8px;
+}
+
+/* Table headers */
+.dynamicTable th {
+    font-size: var(--font-small);
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+#transferList .dynamicTable td {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+/* General tab: headline numbers, then small cards */
+.generalContent {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+}
+
+.generalStats,
+.generalCards {
+    display: grid;
+    gap: 8px;
+}
+
+.generalStats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (min-width: 1400px) {
+    .generalStats {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+.generalCards {
+    align-items: stretch;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.generalStats .generalRow,
+.generalCard {
+    background-color: var(--color-background-alt);
+    border-radius: var(--radius);
+    padding: 6px 12px;
+}
+
+.generalStats .generalLabel {
+    display: block;
+    font-size: var(--font-small);
+    opacity: 0.7;
+}
+
+.generalStats [id] {
+    display: block;
+    font-size: var(--font-base);
+    font-weight: bold;
+}
+
+.generalCard h4 {
+    font-size: var(--font-small);
+    letter-spacing: 0.06em;
+    margin: 2px 0 4px;
+    text-transform: uppercase;
+}
+
+.generalCard .generalRow {
+    column-gap: 8px;
+    display: grid;
+    grid-template-columns: 9.5em minmax(0, 1fr);
+    line-height: 1.6;
+}
+
+.generalCard .generalLabel {
+    opacity: 0.7;
+}
+
+.generalContent [id] {
+    overflow-wrap: anywhere;
+    user-select: text;
+}
+
+#comment {
+    white-space: pre-wrap;
+}
+
+#desktopFooter {
+    font-size: var(--font-small);
+}
+
+/* ----------------------------------------------------------------
+ * Fixed-width digits, so numbers don't jitter as they update
+ * ---------------------------------------------------------------- */
+
+.dynamicTable td,
+#desktopFooter,
+.generalContent,
+ul.filterList span.link::after {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ----------------------------------------------------------------
+ * Table lines: no column borders in headers, hairline between rows
+ * ---------------------------------------------------------------- */
+
+.dynamicTable th {
+    border-color: transparent;
+}
+
+/* a faint edge remains where a column can be dragged */
+.dynamicTableFixedHeaderDiv .dynamicTable th:hover {
+    border-right-color: var(--color-line-color);
+}
+
+.dynamicTableFixedHeaderDiv {
+    border-bottom: 1px solid var(--color-line-color);
+}
+
+/* a shadow rather than a border, so row heights don't change */
+.dynamicTable tbody td {
+    box-shadow: inset 0 -1px var(--color-line-color);
+}
+
+/* ----------------------------------------------------------------
+ * Status bar
+ * ---------------------------------------------------------------- */
+
+#desktopFooter td.statusBarSeparator {
+    background: linear-gradient(var(--color-line-color), var(--color-line-color)) center / 1px 14px no-repeat;
+    border: 0;
+    padding: 0;
+    width: 21px;
+}
+
+/* ----------------------------------------------------------------
+ * Dialogs: labels and fields in columns, one primary button
+ * ---------------------------------------------------------------- */
+
+#submitbutton button[type="submit"],
+input[type="button"]#submitButton,
+#categoryNameButton,
+#renameButton,
+#setLocationButton,
+body > div input[type="button"]#save,
+input[type="button"][onclick*="applyPreferences"] {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-background);
+    cursor: pointer;
+    font-weight: 600;
+    min-width: 96px;
+    padding: 6px 18px;
+}
+
+#submitbutton button[type="submit"]:hover,
+input[type="button"]#submitButton:hover,
+#categoryNameButton:hover,
+#renameButton:hover,
+#setLocationButton:hover,
+body > div input[type="button"]#save:hover,
+input[type="button"][onclick*="applyPreferences"]:hover {
+    filter: brightness(1.1);
+}
+
+#submitbutton button:disabled,
+input[type="button"]:disabled {
+    cursor: default;
+    opacity: 0.5;
+}
+
+@media (min-width: 769px) {
+    /* Options */
+    fieldset.settings div.formRow > label:first-child:has(+ select),
+    fieldset.settings div.formRow > label:first-child:has(+ input[type="text"]) {
+        display: inline-block;
+        min-width: 14em;
+    }
+
+    fieldset.settings table td:first-child:has(> label:only-child) {
+        min-width: 14em;
+    }
+}
+
+/* quiet section borders */
+fieldset.settings {
+    border: 1px solid var(--color-line-color);
+    border-radius: var(--radius);
+    padding: 6px 10px 10px;
+}
+
+/* a select laid over a text box, used for the category */
+.select-watched-folder-editable {
+    background-color: var(--color-background);
+    border: 1px solid var(--color-line-color);
+    border-radius: var(--radius);
+    height: 26px;
+    overflow: hidden;
+}
+
+.select-watched-folder-editable select,
+.select-watched-folder-editable input {
+    border: 0;
+}
+
+/* Add torrent */
+#uploadForm fieldset.settings td {
+    padding: 3px 4px;
+    vertical-align: middle;
+}
+
+#uploadForm fieldset.settings td.noWrap:first-child {
+    padding-right: 12px;
+    width: 15em;
+}
+
+/* ----------------------------------------------------------------
+ * Sidebar counts, split out by scripts/cjratliff-sidebar.js
+ * ---------------------------------------------------------------- */
+
+ul.filterList span.link[data-count]::after {
+    content: attr(data-count);
+    font-size: var(--font-small);
+    margin-left: auto;
+    opacity: 0.7;
+    padding-left: 8px;
+}
+
+/* ----------------------------------------------------------------
+ * Empty tables say so
+ * ---------------------------------------------------------------- */
+
+#torrentsTableDiv,
+#torrentFilesTableDiv,
+#torrentTrackersTableDiv,
+#torrentPeersTableDiv,
+#torrentWebseedsTableDiv {
+    position: relative;
+}
+
+#torrentsTableDiv:not(:has(tbody > tr))::after,
+#torrentFilesTableDiv:not(:has(tbody > tr))::after,
+#torrentTrackersTableDiv:not(:has(tbody > tr))::after,
+#torrentPeersTableDiv:not(:has(tbody > tr))::after,
+#torrentWebseedsTableDiv:not(:has(tbody > tr))::after {
+    left: 0;
+    opacity: 0.6;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    text-align: center;
+    top: 72px;
+}
+
+#torrentsTableDiv:not(:has(tbody > tr))::after {
+    content: "No torrents to show";
+}
+
+#torrentFilesTableDiv:not(:has(tbody > tr))::after {
+    content: "No files to show";
+}
+
+#torrentTrackersTableDiv:not(:has(tbody > tr))::after {
+    content: "No trackers to show";
+}
+
+#torrentPeersTableDiv:not(:has(tbody > tr))::after {
+    content: "No peers to show";
+}
+
+#torrentWebseedsTableDiv:not(:has(tbody > tr))::after {
+    content: "No HTTP sources";
+}
+
+/* ----------------------------------------------------------------
+ * Light mode: darker icons, the originals are too pale there
+ * ---------------------------------------------------------------- */
+
+html:root.light body img[src$="images/filter-all.svg"],
+html:root.light body img[src$="images/view-categories.svg"] {
+    filter: brightness(0.3);
+}
+
+html:root.light body img[src$="images/application-rss.svg"],
+html:root.light body img[src$="images/application-url.svg"],
+html:root.light body img[src$="images/browser-cookies.svg"],
+html:root.light body img[src$="images/checked-completed.svg"],
+html:root.light body img[src$="images/collapse.svg"],
+html:root.light body img[src$="images/configure.svg"],
+html:root.light body img[src$="images/directory.svg"],
+html:root.light body img[src$="images/download.svg"],
+html:root.light body img[src$="images/edit-copy.svg"],
+html:root.light body img[src$="images/edit-find.svg"],
+html:root.light body img[src$="images/edit-rename.svg"],
+html:root.light body img[src$="images/folder-documents.svg"],
+html:root.light body img[src$="images/folder-new.svg"],
+html:root.light body img[src$="images/go-bottom.svg"],
+html:root.light body img[src$="images/go-down.svg"],
+html:root.light body img[src$="images/go-top.svg"],
+html:root.light body img[src$="images/go-up.svg"],
+html:root.light body img[src$="images/hash.svg"],
+html:root.light body img[src$="images/help-about.svg"],
+html:root.light body img[src$="images/help-contents.svg"],
+html:root.light body img[src$="images/insert-link.svg"],
+html:root.light body img[src$="images/list-add.svg"],
+html:root.light body img[src$="images/mail-inbox.svg"],
+html:root.light body img[src$="images/name.svg"],
+html:root.light body img[src$="images/network-connect.svg"],
+html:root.light body img[src$="images/network-server.svg"],
+html:root.light body img[src$="images/peers.svg"],
+html:root.light body img[src$="images/plugins.svg"],
+html:root.light body img[src$="images/preferences-advanced.svg"],
+html:root.light body img[src$="images/preferences-bittorrent.svg"],
+html:root.light body img[src$="images/preferences-desktop.svg"],
+html:root.light body img[src$="images/preferences-webui.svg"],
+html:root.light body img[src$="images/regex.svg"],
+html:root.light body img[src$="images/set-location.svg"],
+html:root.light body img[src$="images/tags.svg"],
+html:root.light body img[src$="images/torrent-creator.svg"],
+html:root.light body img[src$="images/trackers.svg"],
+html:root.light body img[src$="images/view-statistics.svg"] {
+    filter: brightness(0.63);
+}
+
+html:root.light body img[src$="images/connected.svg"],
+html:root.light body img[src$="images/downloading.svg"],
+html:root.light body img[src$="images/filter-active.svg"],
+html:root.light body img[src$="images/reannounce.svg"],
+html:root.light body img[src$="images/slow_off.svg"],
+html:root.light body img[src$="images/task-complete.svg"],
+html:root.light body img[src$="images/torrent-start.svg"],
+html:root.light body img[src$="images/torrent-start-forced.svg"],
+html:root.light body img[src$="images/dialog-warning.svg"],
+html:root.light body img[src$="images/firewalled.svg"],
+html:root.light body img[src$="images/object-locked.svg"],
+html:root.light body img[src$="images/pause-session.svg"],
+html:root.light body img[src$="images/ratio.svg"],
+html:root.light body img[src$="images/tracker-warning.svg"] {
+    filter: brightness(0.68);
+}
+
+html:root.light body img[src$="images/force-recheck.svg"] {
+    filter: brightness(0.55);
+}
+
+html:root.light body img[src$="images/filter-stalled.svg"],
+html:root.light body img[src$="images/stalledDL.svg"],
+html:root.light body img[src$="images/stalledUP.svg"],
+html:root.light body img[src$="images/queued.svg"],
+html:root.light body img[src$="images/stopped.svg"],
+html:root.light body img[src$="images/torrent-stop.svg"] {
+    filter: brightness(0.82);
+}
+
+html:root.light .stateIcon.stateDownloading {
+    background-image: url("../images/light/downloading.svg");
+}
+
+html:root.light .stateIcon.stateStalledUP {
+    background-image: url("../images/light/stalledUP.svg");
+}
+
+html:root.light .stateIcon.stateStalledDL {
+    background-image: url("../images/light/stalledDL.svg");
+}
+
+html:root.light .stateIcon.stateStoppedDL {
+    background-image: url("../images/light/stopped.svg");
+}
+
+html:root.light .stateIcon.stateStoppedUP {
+    background-image: url("../images/light/checked-completed.svg");
+}
+
+html:root.light .stateIcon.stateQueued {
+    background-image: url("../images/light/queued.svg");
+}
+
+html:root.light .stateIcon.stateChecking {
+    background-image: url("../images/light/force-recheck.svg");
+}
+
+html:root.light .stateIcon.stateMoving {
+    background-image: url("../images/light/set-location.svg");
+}
+
+html:root.light .stateIcon.stateRunning {
+    background-image: url("../images/light/torrent-start.svg");
+}
+
+html:root.light .dynamicTable th.sorted {
+    background-image: url("../images/light/go-up.svg");
+}
+
+html:root.light .dynamicTable th.sorted.reverse {
+    background-image: url("../images/light/go-down.svg");
+}
+
+html:root.light .panel-collapse,
+html:root.light .panel-expand {
+    background-image: url("../images/light/collapse.svg");
+}
+
+html:root.light #torrentsFilterToolbar .filter-input-wrapper::before,
+html:root.light #torrentFilesFilterInput {
+    background-image: url("../images/light/edit-find.svg");
+}
+
+html:root.light #torrentsFilterRegexBox + label,
+html:root.light #torrentsFilterRegexBox:checked + label {
+    background-image: url("../images/light/regex.svg");
+}
+
+/* ================================================================
+ * Desktop top bar: one row, everything on the same center line
+ * ================================================================ */
+
+@media (min-width: 769px) {
+    #desktopNavbar {
+        display: flow-root;
+        height: auto !important;
+        overflow: visible;
+    }
+
+    #desktopNavbar ul li a {
+        padding: 6px 10px;
+    }
+
+    #mochaToolbar:not(.invisible) {
+        align-items: center;
+        border-bottom: 1px solid var(--color-line-color);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        height: auto;
+        margin: 0;
+        overflow: visible;
+        padding: 7px 10px;
+    }
+
+    /* the stock markup starts with two non-breaking spaces */
+    #mochaToolbar {
+        font-size: 0;
+    }
+
+    #mochaToolbar > a,
+    #mochaToolbar > div[id$="Button"],
+    #queueingButtons:not(.invisible),
+    #queueingButtons > a {
+        align-items: center;
+        display: flex;
+        gap: 6px;
+        height: 30px;
+    }
+
+    #mochaToolbar label {
+        align-items: center;
+        display: flex;
+        height: 30px;
+        margin: 0;
+    }
+
+    #mochaToolbar .mochaToolButton {
+        box-sizing: border-box;
+        height: 30px;
+        margin: 0;
+        padding: 4px;
+        width: 30px;
+    }
+
+    #mochaToolbar .mochaToolButton:hover {
+        background-color: var(--color-background-alt2);
+    }
+
+    #mochaToolbar .divider {
+        background: none;
+        border: 0;
+        padding: 0;
+    }
+
+    #mochaToolbar .divider::before {
+        background: var(--color-line-color);
+        content: "";
+        height: 20px;
+        margin: 0 4px;
+        width: 1px;
+    }
+
+    #torrentsFilterToolbar:not(.invisible) {
+        float: none;
+        font-size: var(--font-small);
+        gap: 8px;
+        margin: 0 16px 0 auto;
+        order: 1;
+    }
+
+    #torrentsFilterToolbar .filter-input-wrapper,
+    #torrentsFilterInput,
+    #torrentsFilterSelect {
+        height: 30px;
+        margin: 0;
+    }
+
+    #torrentsFilterRegexBox + label {
+        box-sizing: border-box;
+        height: 30px;
+        margin: 0;
+        width: 30px;
+    }
+
+    #mainWindowTabs {
+        display: flex;
+        float: none;
+        height: 30px;
+        margin: 0;
+        order: 2;
+    }
+
+    /* keep the tabs at the right edge when the filter is hidden */
+    #mochaToolbar:has(> #torrentsFilterToolbar.invisible) > #mainWindowTabs {
+        margin-left: auto;
+    }
+
+    #mainWindowTabsList {
+        margin: 0;
+    }
+
+    #mainWindowTabsList li,
+    #mainWindowTabsList li:first-child {
+        margin: 0;
+    }
+
+    #mainWindowTabsList li a,
+    #mainWindowTabsList li:first-child a {
+        box-sizing: border-box;
+        height: 30px;
+        margin: 0;
+        padding: 0 14px;
+    }
+
+    #mainWindowTabs .clear {
+        display: none;
+    }
+
+    /* sidebar heading lines up with the table header */
+    .filterWrapper:first-child > .filterTitle {
+        box-sizing: border-box;
+        height: 27px;
+        padding-bottom: 0;
+        padding-top: 0;
+        align-items: center;
+    }
+}
+
+/* too narrow for one row: the tabs wrap, still against the right edge */
+@media (min-width: 769px) and (max-width: 940px) {
+    #mochaToolbar > #mainWindowTabs {
+        margin-left: auto;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1300px) {
+    #torrentsFilterToolbar label[for="torrentsFilterSelect"] {
+        display: none;
+    }
+
+    #torrentsFilterInput,
+    #torrentsFilterInput:focus {
+        width: 160px;
+    }
+
+    #mochaToolbar #mainWindowTabsList li a {
+        padding: 0 10px;
+    }
+}
+
+/* ================================================================
+ * Phones. scripts/cjratliff-mobile.js adds the two buttons and
+ * tags the torrent table cells with their column name.
+ * ================================================================ */
+
+.cj-mobile-only {
+    display: none;
+}
+
+@media (pointer: coarse) {
+    /* stops iOS zooming into focused fields */
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .cj-mobile-only {
+        display: inline-flex;
+    }
+
+    #desktop {
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    #desktopNavbar {
+        display: flow-root;
+    }
+
+    #desktopHeader,
+    #desktopNavbar {
+        height: auto !important;
+        overflow: visible;
+    }
+
+    #desktopNavbar ul li a {
+        padding: 9px 12px;
+    }
+
+    #desktopNavbar li ul {
+        max-height: 75dvh;
+        overflow-y: auto;
+    }
+
+    #desktopNavbar li ul li ul {
+        left: 20px;
+        margin-top: 0;
+    }
+
+    /* Header: tab switcher, then search, then the action buttons */
+    #mochaToolbar {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        font-size: 0;
+        gap: 8px 0;
+        margin: 0;
+        overflow: visible;
+        padding: 8px;
+        position: static;
+        white-space: normal;
+        width: auto;
+    }
+
+    /* forces the action buttons onto their own row */
+    #mochaToolbar::after {
+        content: "";
+        margin-top: -8px;
+        order: 3;
+        width: 100%;
+    }
+
+    #mochaToolbar > a,
+    #mochaToolbar > #uploadButton {
+        align-items: center;
+        background: var(--color-background-alt);
+        display: flex !important;
+        flex: 1 1 0;
+        height: 42px;
+        justify-content: center;
+        margin: 0;
+        order: 4;
+    }
+
+    #mochaToolbar > #uploadButton {
+        border-radius: var(--radius) 0 0 var(--radius);
+    }
+
+    #mochaToolbar > #preferencesButton {
+        border-radius: 0 var(--radius) var(--radius) 0;
+    }
+
+    #mochaToolbar > #uploadButton label {
+        align-items: center;
+        display: flex;
+        height: 100%;
+        justify-content: center;
+        width: 100%;
+    }
+
+    #mochaToolbar .mochaToolButton {
+        height: 22px;
+        margin: 0;
+        padding: 0;
+        width: 22px;
+    }
+
+    #mochaToolbar .divider {
+        border: 0;
+        padding: 0;
+    }
+
+    #queueingButtons,
+    #torrentCreatorButton,
+    #torrentsFilterToolbar label,
+    #torrentsFilterRegexBox,
+    #torrentsFilterSelect {
+        display: none !important;
+    }
+
+    #mainWindowTabs {
+        float: none;
+        font-size: var(--font-base);
+        order: -1;
+        width: 100%;
+    }
+
+    html #mainWindowTabsList {
+        background: var(--color-background-alt);
+        border-radius: var(--radius-pill);
+        display: flex;
+        padding: 3px;
+    }
+
+    html #mainWindowTabsList li {
+        flex: 1;
+        margin: 0;
+    }
+
+    html #mainWindowTabsList li.invisible {
+        display: none;
+    }
+
+    html #mainWindowTabsList li a {
+        justify-content: center;
+    }
+
+    #torrentsFilterToolbar {
+        flex: 1 1 0;
+        float: none;
+        margin: 0 8px;
+        min-width: 0;
+        order: 1;
+    }
+
+    #torrentsFilterToolbar .filter-input-wrapper,
+    #torrentsFilterInput,
+    #torrentsFilterInput:focus {
+        height: 38px;
+        width: 100%;
+    }
+
+    .cj-button {
+        align-items: center;
+        background: var(--color-background-alt);
+        border: 1px solid var(--color-line-color);
+        border-radius: var(--radius-pill);
+        color: var(--color-text);
+        font-size: var(--font-base);
+        justify-content: center;
+        min-height: 38px;
+        padding: 0 14px;
+    }
+
+    #cjFilters {
+        order: 0;
+    }
+
+    #cjDetails {
+        margin-left: auto;
+        order: 2;
+    }
+
+    #pageWrapper {
+        flex: 1;
+        height: auto !important;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    #mainColumn {
+        height: 100% !important;
+        width: 100% !important;
+    }
+
+    #filtersColumn_handle,
+    #mainColumn .horizontalHandle {
+        display: none !important;
+    }
+
+    /* Sidebar becomes a drawer */
+    #filtersColumn {
+        background: var(--color-background);
+        border-right: 1px solid var(--color-line-color);
+        bottom: 0;
+        height: 100dvh !important;
+        left: 0;
+        overflow-y: auto;
+        position: fixed;
+        top: 0;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+        visibility: hidden;
+        width: min(80vw, 300px) !important;
+        z-index: 500;
+    }
+
+    body.cj-drawer-open #filtersColumn {
+        box-shadow: 0 0 0 100vmax rgb(0 0 0 / 50%);
+        transform: none;
+        visibility: visible;
+    }
+
+    #filtersColumn .panelWrapper,
+    #filtersColumn .panel,
+    #filtersColumn .pad {
+        height: auto !important;
+    }
+
+    ul.filterList span.link {
+        padding: 9px 8px;
+    }
+
+    /* Torrent list fills the screen; details open over it */
+    #mainColumn > .panelWrapper:first-of-type,
+    #mainColumn > .panelWrapper:first-of-type > .panel {
+        height: 100% !important;
+    }
+
+    #propertiesPanel_wrapper {
+        display: none;
+    }
+
+    body.cj-details-open #propertiesPanel_wrapper {
+        background: var(--color-background);
+        display: block;
+        inset: 37px 0 0;
+        overflow: auto;
+        position: fixed;
+        z-index: 400;
+    }
+
+    body.cj-details-open #propertiesPanel {
+        height: calc(100dvh - 115px) !important;
+    }
+
+    body.cj-details-open #cjDetails {
+        min-height: 32px;
+        position: fixed;
+        right: 8px;
+        top: 2px;
+        z-index: 450;
+    }
+
+    #propertiesPanel_header .toolbarTabs {
+        overflow-x: auto;
+    }
+
+    .generalStats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .generalCards {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Each torrent is a card */
+    #torrentsTableFixedHeaderDiv {
+        display: none !important;
+    }
+
+    #torrentsTableDiv {
+        height: 100% !important;
+        overflow-x: hidden;
+    }
+
+    #torrentsTableDiv table.dynamicTable {
+        display: block;
+        position: relative;
+        width: 100% !important;
+    }
+
+    #torrentsTableDiv .dynamicTable tbody {
+        display: block;
+    }
+
+    #torrentsTableDiv .dynamicTable tbody tr {
+        border-radius: var(--radius);
+        box-sizing: border-box;
+        column-gap: 10px;
+        display: grid;
+        grid-template-areas:
+            "name name name name"
+            "progress progress progress progress"
+            "status size speed ratio";
+        grid-template-columns: minmax(0, 1fr) auto auto auto;
+        grid-template-rows: auto 6px auto;
+        height: 78px;
+        left: 8px;
+        padding: 10px 12px;
+        right: 8px;
+        row-gap: 6px;
+    }
+
+    #torrentsTableDiv .dynamicTable tbody tr:not(.selected) {
+        background-color: var(--color-background-alt);
+    }
+
+    #transferList .dynamicTable tbody td {
+        box-shadow: none;
+        display: none;
+        max-width: none !important;
+        min-width: 0;
+        padding: 0;
+        width: auto !important;
+    }
+
+    #transferList .dynamicTable tbody td[data-col="name"],
+    #transferList .dynamicTable tbody td[data-col="progress"],
+    #transferList .dynamicTable tbody td[data-col="status"],
+    #transferList .dynamicTable tbody td[data-col="size"],
+    #transferList .dynamicTable tbody td[data-col="dlspeed"],
+    #transferList .dynamicTable tbody td[data-col="upspeed"],
+    #transferList .dynamicTable tbody td[data-col="ratio"] {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    #torrentsTableDiv td[data-col="name"] {
+        font-size: var(--font-base);
+        font-weight: bold;
+        grid-area: name;
+    }
+
+    /* slim bar; the percentage moves next to the status */
+    #torrentsTableDiv td[data-col="progress"] {
+        grid-area: progress;
+    }
+
+    #torrentsTableDiv td[data-col="progress"] progress-bar {
+        border: 0 !important;
+        border-radius: var(--radius-pill);
+        font-size: 0;
+        height: 6px !important;
+        overflow: hidden;
+    }
+
+    #torrentsTableDiv td[data-col="status"][data-percent]::after {
+        content: " · " attr(data-percent);
+    }
+
+    #torrentsTableDiv td[data-col="status"],
+    #torrentsTableDiv td[data-col="size"],
+    #torrentsTableDiv td[data-col="dlspeed"],
+    #torrentsTableDiv td[data-col="upspeed"],
+    #torrentsTableDiv td[data-col="ratio"] {
+        font-size: var(--font-small);
+        font-variant-numeric: tabular-nums;
+    }
+
+    #torrentsTableDiv td[data-col="dlspeed"]::before {
+        content: "↓ ";
+        opacity: 0.6;
+    }
+
+    #torrentsTableDiv td[data-col="upspeed"]::before {
+        content: "↑ ";
+        opacity: 0.6;
+    }
+
+    #torrentsTableDiv td[data-col="ratio"]::before {
+        color: var(--color-text);
+        content: "Ratio ";
+        opacity: 0.6;
+    }
+
+    #torrentsTableDiv tr.selected td[data-col="ratio"]::before,
+    #torrentsTableDiv tr:hover td[data-col="ratio"]::before {
+        color: var(--color-background);
+    }
+
+    #torrentsTableDiv td[data-col="status"] {
+        grid-area: status;
+    }
+
+    #torrentsTableDiv td[data-col="size"] {
+        grid-area: size;
+    }
+
+    /* show whichever direction is moving: download while incomplete, else upload */
+    #torrentsTableDiv td[data-col="dlspeed"],
+    #torrentsTableDiv td[data-col="upspeed"] {
+        grid-area: speed;
+    }
+
+    #torrentsTableDiv tr.cj-downloading td[data-col="upspeed"],
+    #torrentsTableDiv tr:not(.cj-downloading) td[data-col="dlspeed"] {
+        visibility: hidden;
+    }
+
+    #torrentsTableDiv td[data-col="ratio"] {
+        grid-area: ratio;
+    }
+
+    /* the torrent-only buttons have nothing to act on in Search and RSS */
+    #mochaToolbar:has(#torrentsFilterToolbar.invisible) .cj-button {
+        display: none;
+    }
+
+    /* Search controls wrap instead of clipping */
+    #searchResults {
+        display: flex;
+        flex-direction: column;
+        padding: 0 8px;
+    }
+
+    /* results take the space left over, so the plugins button stays in view */
+    #searchResultsNoPlugins,
+    #searchResultsNoSearches,
+    #searchResultsTableContainer {
+        flex: 1;
+        height: auto !important;
+        min-height: 0;
+    }
+
+    #searchResults > div:last-child {
+        flex-shrink: 0;
+        height: 40px !important;
+    }
+
+    #searchResults #searchResultsHeader {
+        height: auto;
+        overflow: visible;
+    }
+
+    #searchResults #searchResultsHeaderContainer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        height: auto;
+        margin: 8px 0;
+    }
+
+    #searchResults #searchPattern {
+        width: 100%;
+    }
+
+    #searchResults #searchResultsHeaderContainer select {
+        flex: 1;
+        margin: 0;
+        min-width: 0;
+    }
+
+    /* Windows and dialogs fill the screen */
+    .mocha:not(.isMinimized) {
+        height: 100dvh !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100vw !important;
+    }
+
+    .mocha .mochaOverlay,
+    .mocha .mochaContentBorder,
+    .mocha .mochaTitlebar {
+        width: 100% !important;
+    }
+
+    .mocha .mochaOverlay {
+        height: 100% !important;
+    }
+
+    .mocha .mochaContentWrapper {
+        height: calc(100dvh - 70px) !important;
+        overflow: auto !important;
+        width: 100% !important;
+    }
+
+    .mocha iframe {
+        height: 100%;
+        width: 100%;
+    }
+
+    .mocha .resizeHandle,
+    .mocha .handle {
+        display: none !important;
+    }
+
+    #desktopFooter {
+        white-space: nowrap;
+    }
+
+    #desktopFooter table {
+        margin: 0 !important;
+        width: 100% !important;
+    }
+
+    #desktopFooter td {
+        padding: 0 4px;
+    }
+
+    @media (max-width: 360px) {
+        #desktopFooter {
+            font-size: 0.65rem;
+        }
+
+        #desktopFooter td {
+            padding: 0 2px;
+        }
+    }
+
+    #desktopFooter #freeSpaceOnDisk,
+    #desktopFooter #DHTNodes,
+    #desktopFooter #externalIPs,
+    #desktopFooter .statusBarSeparator {
+        display: none;
+    }
+
+    #desktopFooter td.speedLabel {
+        min-width: 0;
+    }
 }

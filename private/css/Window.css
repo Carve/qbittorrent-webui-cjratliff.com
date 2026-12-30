@@ -19,16 +19,15 @@ Required by:
 ---------------------------------------------------------------- */
 
 .mocha {
-    background: var(--color-background);
-    border: 1px solid var(--color-line-color);
+    background-color: var(--color-background-default);
     border-radius: 5px;
-    box-shadow: 0 1px 5px rgb(0 0 0 / 40%);
+    box-shadow: rgb(51 51 51) 0 1px 5px;
     display: none;
     overflow: hidden;
 }
 
 .mochaOverlay {
-    background: var(--color-background);
+    background-color: var(--color-background-default);
     border-radius: 5px;
     height: auto !important; /* also fixes out of block issue */
     left: 0;
@@ -48,16 +47,14 @@ Required by:
 */
 
 .mochaTitlebar {
-    background: url("../images/spacer.gif?from=fafafa&to=e5e5e5");
+    background-color: var(--color-background-default);
     border-radius: 5px;
     overflow: hidden;
     width: 100%;
 }
 
 .mochaTitlebar h3 {
-    color: #888;
-    background-size: 16px !important;
-    /* override mocha titlebar logo inline style */
+    background-size: 16px !important; /* override mocha titlebar logo inline style */
     font-size: 12px;
     font-weight: bold;
     line-height: 15px;
@@ -67,14 +64,9 @@ Required by:
     white-space: nowrap;
 }
 
-.mocha.isFocused .mochaTitlebar h3 {
-    color: var(--color-text);
-}
-
 .mochaToolbarWrapper {
-    background: var(--color-background);
-    border-top: 1px solid var(--color-line-color);
-    height: 29px;
+    background-color: var(--color-background-popup);
+    height: auto !important;
     overflow: hidden;
     position: relative;
     width: 100%; /* For IE */
@@ -82,24 +74,24 @@ Required by:
 
 div.mochaToolbarWrapper.bottom {
     border: 0;
-    border-bottom: 1px solid var(--color-line-color);
+    border-bottom: 1px solid var(--color-border-default);
 }
 
 .mochaToolbar {
-    border-top: 1px solid var(--color-line-color);
+    border-top: 1px solid var(--color-border-default);
     height: auto !important;
     padding-top: 4px;
     width: 100%; /* For IE */
 }
 
 .mochaContentBorder {
-    border-bottom: 1px solid var(--color-line-color);
-    border-top: 1px solid var(--color-line-color);
+    border-bottom: 1px solid var(--color-border-default);
+    border-top: 1px solid var(--color-border-default);
 }
 
 /* Has a fixed height and scrollbars if required. */
 .mochaContentWrapper {
-    background: var(--color-background);
+    background-color: var(--color-background-popup);
     font-size: 12px;
     overflow: auto;
 }

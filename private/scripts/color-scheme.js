@@ -42,8 +42,8 @@ window.qBittorrent.ColorScheme ??= (() => {
     const update = () => {
         const root = document.documentElement;
         const colorScheme = clientData.get("color_scheme");
-        // theme: light unless dark was explicitly chosen
-        const isDark = colorScheme === "dark";
+        // theme: dark unless light was explicitly chosen
+        const isDark = colorScheme !== "light";
         root.classList.toggle("dark", isDark);
         root.classList.toggle("light", !isDark);
     };

@@ -1,9 +1,3 @@
-/* New UI --------------------------------------------------------- */
-
-@import url('../fonts/fonts.css');
-@import url(cjratliff.css);
-
-/* ---------------------------------------------------------------- */
 /* Adaptive color palette */
 
 /* Default rules */
@@ -69,9 +63,8 @@
     }
 }
 
-
-
 /* Reset */
+
 *,
 *::before,
 *::after {
@@ -117,28 +110,30 @@ ol {
 
 input[type="search"],
 input[type="text"],
-input[type="search"],
 input[type="number"],
 input[type="password"],
 input[type="button"],
 button,
 textarea,
 select {
-    background-color: var(--color-background);
-    border: solid 1px var(--color-line-color);
-    border-radius: 8px;
-    padding: 4px 4px 4px 10px;
-    color: var(--color-text);
+    border: 1px solid var(--color-border-default);
+    border-radius: 3px;
+    color: var(--color-text-default);
+    padding: 3px;
+}
+
+select {
+    padding: 4px;
 }
 
 input[type="checkbox"],
 input[type="radio"] {
-    accent-color: var(--color-primary);
+    accent-color: var(--color-accent-blue);
     margin: 3px 3px 3px 4px;
 }
 
 input[type="range"] {
-    accent-color: var(--color-primary);
+    accent-color: var(--color-accent-blue);
 }
 
 input[type="button"],
@@ -160,14 +155,12 @@ button:disabled {
 /* Structure */
 
 body {
-    background-color: var(--color-background);
-    color: var(--color-text);
-    font-family: 'Google Sans', -apple-system, 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    background-color: var(--color-background-primary);
+    color: var(--color-text-default);
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 12px;
     line-height: 1.5;
     text-align: left;
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-background-alt2) var(--color-background);
 }
 
 :root.compact body {
@@ -189,116 +182,24 @@ body:not(:has(#desktop)) {
     display: none;
 }
 
-/* Buttons */
-
-.download {
-    --button-bg: #353434;
-    --button-hover-bg: #464646;
-    --button-text-color: #CCCCCC;
-    --button-hover-text-color: #8bb9fe;
-    --button-border-radius: 10px;
-    --button-diameter: 36px;
-    --button-outline-width: 1px;
-    --button-outline-color: rgb(141, 141, 141);
-}
-
-.download {
-    box-sizing: border-box;
-    width: var(--button-diameter);
-    height: var(--button-diameter);
-    border-radius: var(--button-border-radius);
-    background-color: var(--button-bg);
-    color: var(--button-text-color);
-    border: none;
-    cursor: pointer;
-    position: relative;
-    outline: none;
-    background-image: url("../images/download.svg");
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: 1.25em;
-    display: inline-block;
-    bottom: 8px;
-}
-
-.download:hover,
-.download:focus:not(:focus-visible) .tooltip {
-    opacity: 1;
-    visibility: visible;
-    top: calc((100% + var(--tooltip-offset)) * -1);
-}
-
-.download:hover,
-.download:focus {
-    background-color: var(--button-hover-bg);
-}
-
-.download:active {
-    outline: var(--button-outline-width) solid var(--button-outline-color);
-}
-
-.button {
-    padding: 4px 4px;
-    background-color: #333;
-    border-radius: 2px;
-    border: 1px solid #dcdcdc;
-    display: inline-block;
-    cursor: pointer;
-    color: #FFF;
-    font-family: 'Google Sans', -apple-system, 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    font-size: 14px;
-}
-
-.button:hover {
-    background: linear-gradient(to bottom, #6c7c7c 5%, #768d87 100%);
-    background-color: #6c7c7c;
-}
-
-.button:active {
-    position: relative;
-    top: 1px;
-}
-
-.custom-file-upload {
-    padding: 10px 5px;
-    width: 140px;
-    background-color: #333;
-    color: #FFF;
-    text-transform: uppercase;
-    text-align: center;
-    display: inline-block;
-    cursor: pointer;
-}
-
-.custom-file-upload:hover {
-    background: linear-gradient(to bottom, #6c7c7c 5%, #768d87 100%);
-    background-color: #6c7c7c;
-}
-
-.custom-file-upload:active {
-    position: relative;
-    top: 1px;
-}
-
 /* Typography */
 
 h2,
 h3,
 h4 {
-    color: var(--color-text-alt);
     font-size: 12px;
     font-weight: bold;
     padding: 0 0 5px;
 }
 
 h2 {
-    color: var(--color-text);
+    color: var(--color-text-default);
     font-size: 14px;
     font-weight: bold;
 }
 
 #mochaPage h3 {
-    border-bottom: 1px solid #bbb;
+    border-bottom: 1px solid var(--color-border-default);
     display: block;
     font-size: 12px;
     margin: 0 0 8px;
@@ -307,7 +208,7 @@ h2 {
 
 #error_div,
 #rename_error {
-    color: var(--highlight-color--red);
+    color: var(--color-text-red);
     float: left;
     font-size: 14px;
     font-weight: bold;
@@ -318,7 +219,7 @@ h4 {
 }
 
 a {
-    color: var(--highlight-color--orange);
+    color: var(--color-text-orange);
     cursor: pointer;
     text-decoration: none;
 }
@@ -344,33 +245,19 @@ dd {
 /* Forms */
 
 fieldset {
-    border: solid 1px var(--color-line-color);
-    border-radius: 8px;
-    padding: 4px 4px 4px 10px;
-}
-
-fieldset legend {
-    font-weight: bold;
-    margin-left: 8px;
-    padding: 4px;
-}
-
-fieldset label {
-    padding: 2px;
-}
-
-fieldset+div.formRow {
-    margin-top: 10px;
+    border: 1px solid var(--color-border-default);
+    border-radius: 1px;
+    margin: 0 2px;
 }
 
 /* Code */
 
 pre {
-    background-color: #f6f6f6;
-    border: 1px solid #d1d7dc;
-    color: #006600;
+    background-color: var(--color-background-default);
+    border: 1px solid var(--color-border-default);
+    color: var(--color-text-green);
     display: block;
-    font-family: 'Google Sans Display', 'Courier New', Courier, monospace;
+    font-family: "Courier New", Courier, monospace;
     font-size: 11px;
     margin: 0 0 10px;
     max-height: 250px;
@@ -381,9 +268,9 @@ pre {
 /* Dividers */
 
 hr {
-    background-color: var(--color-line-color);
-    border: 0px;
-    color: var(--color-text);
+    background-color: var(--color-background-default);
+    border: 0;
+    color: var(--color-text-default);
     height: 1px;
     margin-bottom: 6px;
 }
@@ -405,48 +292,16 @@ hr {
 }
 
 #Filters {
-    overflow-x: hidden !important;
-    /* override for default mocha inline style */
+    overflow-x: hidden !important; /* override for default mocha inline style */
 }
 
-#Filters .filterTitle {
-    padding-left: .2rem;
-}
-
-#Filters ul {
-    list-style-type: none;
-    margin-left: 0;
-    padding: 0;
-}
-
-#Filters .filterTitle img,
 #Filters ul img {
     height: 16px;
-    padding: 2px 4px;
-    vertical-align: middle;
     width: 16px;
 }
 
-#Filters ul li button.categoryToggle {
-    display: none;
-}
-
-.selectedFilter {
-    background-color: var(--color-background-light);
-    color: var(--color-background);
-}
-
-.selectedFilter a {
-    color: #ffffff;
-}
-
-#torrentFilesFilterToolbar {
-    float: right;
-    margin-right: 5px;
-}
-
 #properties {
-    background-color: #e5e5e5;
+    background-color: var(--color-background-default);
 }
 
 a.propButton {
@@ -461,8 +316,7 @@ a.propButton img {
 }
 
 .scrollableMenu {
-    overflow-x: hidden;
-    overflow-y: auto;
+    overflow: hidden auto;
 }
 
 .propertiesTabContent {
@@ -476,9 +330,9 @@ a.propButton img {
 /* context menu specific */
 
 .contextMenu {
-    background-color: var(--color-background);
-    color: var(--color-text);
-    border: 1px solid var(--color-line-color);
+    background-color: var(--color-background-default);
+    border: 1px solid var(--color-border-default);
+    display: none;
     opacity: 0;
     padding: 0;
     transition:
@@ -493,7 +347,7 @@ a.propButton img {
 }
 
 .contextMenu .separator {
-    border-top: 1px solid var(--color-line-color);
+    border-top: 1px solid var(--color-border-default);
 }
 
 .contextMenu .separatorBottom {
@@ -516,10 +370,10 @@ a.propButton img {
 }
 
 .contextMenu li a {
-    color: var(--color-text);
-    display: block;
-    font-family: 'Google Sans', -apple-system, 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    font-size: 12px;
+    align-items: center;
+    color: var(--color-text-default);
+    display: flex;
+    gap: 2px;
     padding: 5px 20px 5px 5px;
     position: relative;
     text-decoration: none;
@@ -527,23 +381,17 @@ a.propButton img {
 }
 
 .contextMenu li a:hover {
-    background-color: var(--color-text-alt);
-    color: var(--color-line-color);
+    background-color: var(--color-background-hover);
+    color: var(--color-text-white);
 }
 
-.contextMenu li a.disabled {
-    color: #ccc;
-    font-style: italic;
-}
-
-.contextMenu li a.disabled:hover {
-    background-color: #eee;
+.contextMenu li a:hover img:not(.highlightedCategoryIcon) {
+    filter: var(--color-icon-hover);
 }
 
 .contextMenu li ul {
-    background-color: var(--color-background);
-    color: var(--color-text);
-    border: 1px solid var(--color-line-color);
+    background: var(--color-background-default);
+    border: 1px solid var(--color-border-default);
     left: -999em;
     margin: -29px 0 0 100%;
     padding: 0;
@@ -556,27 +404,26 @@ a.propButton img {
     position: relative;
 }
 
-.contextMenu li a.arrow-right,
-.contextMenu li a:hover.arrow-right {
-    background-image: url("../images/arrow-right.gif");
-    background-position: right center;
-    background-repeat: no-repeat;
+.contextMenu li:not(.disabled) .arrow-right::after {
+    border: solid currentcolor;
+    border-width: 0 2px 2px 0;
+    content: "";
+    display: inline-block;
+    padding: 2px;
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: rotate(-45deg) translateY(-50%);
 }
 
-.contextMenu li:hover ul,
-.contextMenu li.ieHover ul,
-.contextMenu li li.ieHover ul,
-.contextMenu li li li.ieHover ul,
-.contextMenu li li:hover ul,
-.contextMenu li li li:hover ul {
+.contextMenu li:not(.disabled):hover > ul {
     /* lists nested under hovered list items */
     left: auto;
 }
 
 .contextMenu li img {
     height: 16px;
-    margin-bottom: -4px;
-    margin-right: 4px;
+    margin-right: 0.5em;
     width: 16px;
 }
 
@@ -589,6 +436,10 @@ a.propButton img {
     border: 1px solid transparent;
     box-sizing: content-box;
     padding: 1px;
+}
+
+#contextCategoryList img.highlightedCategoryIcon {
+    background-color: hsl(213deg 94% 86%);
 }
 
 /* Sliders */
@@ -611,14 +462,16 @@ a.propButton img {
 /* Mocha Customization */
 
 #mochaToolbar {
-    height: 29px;
+    height: auto !important;
     margin-top: 5px;
     overflow-y: hidden;
     position: relative;
 }
 
 #mochaToolbar .divider {
-    border-left: 1px solid var(--color-line-color);
+    background-image: url("../images/toolbox-divider.svg");
+    background-position: left center;
+    background-repeat: no-repeat;
     padding-left: 14px;
     padding-top: 15px;
 }
@@ -633,171 +486,96 @@ a.propButton img {
 }
 
 #torrentsFilterToolbar {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    float: right;
-    margin-right: 30px;
+    display: inline-block;
+    vertical-align: top;
 }
 
 #torrentsFilterToolbar.invisible {
     display: none;
 }
 
-#torrentsFilterToolbar label[for="torrentsFilterSelect"] {
-    font-size: 0.75rem;
-    color: var(--color-text);
-    opacity: 0.7;
-    white-space: nowrap;
-}
-
-/* Search input wrapper for icon positioning */
-#torrentsFilterToolbar .filter-input-wrapper {
-    position: relative;
-    display: flex;
-    align-items: center;
-}
-
-#torrentsFilterToolbar .filter-input-wrapper::before {
-    content: "";
-    position: absolute;
-    left: 0.6rem;
-    width: 0.85rem;
-    height: 0.85rem;
-    background-image: url("../images/edit-find.svg");
-    background-repeat: no-repeat;
-    background-size: contain;
-    opacity: 0.5;
-    pointer-events: none;
-    transition: opacity 0.2s ease;
-}
-
-#torrentsFilterToolbar .filter-input-wrapper:focus-within::before {
-    opacity: 0.9;
-}
-
 #torrentsFilterInput {
-    -webkit-appearance: none;
-    appearance: none;
-    background-color: var(--color-background-alt);
-    border: 1px solid var(--color-line-color);
-    border-radius: 20px;
-    box-sizing: border-box;
-    color: var(--color-text);
-    font-size: 0.8rem;
-    height: 22px;
-    line-height: 22px;
-    min-height: unset;
-    outline: none;
-    padding: 0 0.75rem 0 2rem;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, width 0.25s ease;
-    width: 180px;
-}
-
-#torrentsFilterInput:focus {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 20%, transparent);
-    width: 230px;
-}
-
-#torrentsFilterInput::placeholder {
-    color: var(--color-text);
-    opacity: 0.4;
+    background-color: var(--color-background-default);
+    background-image: url("../images/edit-find.svg");
+    background-position: 2px;
+    background-repeat: no-repeat;
+    background-size: 1.5em;
+    border: 1px solid var(--color-border-default);
+    border-radius: 3px;
+    min-width: 170px;
+    padding: 2px 2px 2px 25px;
 }
 
 #torrentsFilterRegexBox {
     display: none;
 }
 
-#torrentsFilterRegexBox+label {
+#torrentsFilterRegexBox + label {
     background-image: url("../images/regex.svg");
     background-position: center;
     background-repeat: no-repeat;
-    background-size: 1rem;
-    border: 1px solid var(--color-line-color);
-    border-radius: 20px;
+    background-size: 1.5em;
+    border: 1px solid var(--color-border-default);
+    border-radius: 4px;
     cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 22px;
-    width: 22px;
-    opacity: 0.55;
-    transition: border-color 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+    display: inline-block;
+    height: 26px;
+    margin-bottom: -9px;
+    width: 26px;
 }
 
-#torrentsFilterRegexBox+label:hover {
-    border-color: var(--color-primary);
-    opacity: 0.85;
-}
-
-#torrentsFilterRegexBox:checked+label {
-    background-color: color-mix(in srgb, var(--color-primary) 15%, transparent);
+#torrentsFilterRegexBox:checked + label {
+    background-color: var(--color-background-default);
     background-image: url("../images/regex.svg");
     background-position: center;
     background-repeat: no-repeat;
-    background-size: 1rem;
-    border: 1px solid var(--color-primary);
-    border-radius: 20px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 22px;
-    width: 22px;
-    opacity: 1;
+    background-size: 1.5em;
+    border: 1px solid var(--color-accent-blue);
+    border-radius: 4px;
+    display: inline-block;
+    height: 26px;
+    margin-bottom: -9px;
+    width: 26px;
 }
 
 #torrentsFilterSelect {
-    background-color: var(--color-background-alt);
-    border: 1px solid var(--color-line-color);
-    border-radius: 20px;
-    color: var(--color-text);
-    font-size: 0.8rem;
-    height: 22px;
-    padding: 0 0.6rem;
-    outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    cursor: pointer;
-}
-
-#torrentsFilterSelect:focus {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 20%, transparent);
+    padding: 2px 4px;
 }
 
 #torrentFilesFilterToolbar {
     float: right;
-    margin-right: 30px;
+    margin-right: 5px;
 }
 
 #torrentFilesFilterInput {
     background-image: url("../images/edit-find.svg");
-    background-position: 8px center;
+    background-position: 1px;
     background-repeat: no-repeat;
-    background-size: 0.9em;
-    padding-left: 2.3em;
-    width: 160px;
+    background-size: 1.5em;
+    margin-top: -1px;
+    padding-bottom: 1px;
+    padding-left: 2em;
+    padding-top: 1px;
+    width: 190px;
 }
 
-/* Tri-state checkbox */
-
-label.tristate {
-    background: url("../images/3-state-checkbox.gif") 0 0 no-repeat;
-    display: block;
-    float: left;
-    height: 13px;
-    margin: 0.15em 8px 5px 0px;
-    overflow: hidden;
-    text-indent: -999em;
-    width: 13px;
+fieldset.settings {
+    border: 1px solid var(--color-border-default);
+    padding: 4px 4px 6px 6px;
 }
 
-label.checked {
-    background-position: 0 -13px;
+fieldset.settings legend {
+    font-weight: bold;
+    margin-left: 8px;
+    padding: 4px;
 }
 
-label.partial {
-    background-position: 0 -26px;
+fieldset.settings label {
+    padding: 2px;
+}
+
+fieldset.settings + div.formRow {
+    margin-top: 10px;
 }
 
 div.formRow {
@@ -823,6 +601,7 @@ div.formRow {
     padding: 2px;
     width: 16px;
 }
+
 .collapsedCategory > ul {
     display: none;
 }
@@ -853,8 +632,8 @@ ul.filterList span.link {
 }
 
 ul.filterList span.link:hover {
-    background-color: var(--color-primary);
-    color: var(--color-background) !important;
+    background-color: var(--color-background-hover);
+    color: var(--color-text-white);
 }
 
 span.link :last-child {
@@ -869,13 +648,9 @@ span.link :is(img, button) {
 }
 
 .selectedFilter > span.link {
-    color: var(--color-background);
-}
-
-.light .selectedFilter > span.link {
+    background-color: var(--color-background-blue);
     color: var(--color-text-white);
 }
-
 
 .subcategories,
 .subcategories ul {
@@ -901,7 +676,7 @@ span.link :is(img, button) {
 }
 
 td.generalLabel {
-    text-align: left;
+    text-align: right;
     vertical-align: top;
     white-space: nowrap;
     width: 1px;
@@ -972,9 +747,8 @@ td.noWrap {
 }
 
 .select-watched-folder-editable {
-    background-color: white;
-    border: solid grey 1px;
-    height: 20px;
+    border: 1px solid var(--color-border-default);
+    height: 22px;
     position: relative;
     width: 160px;
 }
@@ -1027,10 +801,6 @@ td.statusBarSeparator {
 }
 
 /* Statistics window */
-#statisticspage * {
-    box-sizing: border-box;
-}
-
 #statisticsContent {
     & table {
         background-color: var(--color-background-default);
@@ -1064,20 +834,8 @@ td.statusBarSeparator {
 }
 
 #searchResultsTableContainer {
-    -moz-height: calc(100% - 150px);
-    -webkit-height: calc(100% - 150px);
-    height: calc(100% - 150px);
+    height: calc(100% - 177px);
     overflow: auto;
-}
-
-#searchResultsTableDiv {
-    -moz-height: calc(100% - 26px) !important;
-    -webkit-height: calc(100% - 26px) !important;
-    height: calc(100% - 26px) !important;
-}
-
-#searchResults .dynamicTable {
-    width: 100%;
 }
 
 #searchResults .numSearchResults {
@@ -1085,58 +843,44 @@ td.statusBarSeparator {
 }
 
 .red {
-    color: var(--highlight-color--red);
+    color: var(--color-text-red);
 }
 
 .green {
-    color: var(--highlight-color--green);
+    color: var(--color-text-green);
 }
 
 #torrentFilesTableDiv .dynamicTable tr.nonAlt:hover,
 #addTorrentFilesTableDiv .dynamicTable tr.nonAlt:hover {
-    background-color: var(--color-background);
+    background-color: var(--color-background-hover);
     color: var(--color-text-white);
-}
-
-#torrentFilesTableDiv .dynamicTable tr.nonAlt.selected {
-    background-color: #354158;
-    color: #fff;
-}
-
-#torrentFilesTableDiv .dynamicTable tr.nonAlt:hover {
-    background-color: #ee6600;
-    color: #fff;
 }
 
 /* Modals */
 .modalDialog .mochaContent.pad {
-    display: flex !important;
-    /* override for default mocha inline style */
+    display: flex !important; /* override for default mocha inline style */
     flex-direction: column;
     height: 100%;
 }
 
-.modalDialog .mochaContent.pad> :last-child {
+.modalDialog .mochaContent.pad > :last-child {
     align-self: flex-end;
 }
 
-.modalDialog .mochaContent.pad> :first-child {
+.modalDialog .mochaContent.pad > :first-child {
     margin: auto 0;
 }
 
 #rememberBtn {
-    background: url('data:image/svg+xml,<svg height="32" viewBox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg"><path d="m22.58889 13.856795h-13.1776846v-3.690063c0-3.2959186 2.9557016-5.9772288 6.5888426-5.9772288 3.633136 0 6.588842 2.6814977 6.588842 5.9772288zm3.515031.03355v-3.723984c0-5.0541989-4.532547-9.16636116-10.103873-9.16636116-5.571329 0-10.1038769 4.11216226-10.1038769 9.16636116v3.72398c-.7962418.150954-1.3961709.793694-1.3961709 1.560369v13.955002c0 .879047.7884216 1.594288 1.7575164 1.594288h19.4849724c.969092 0 1.757511-.715241 1.757511-1.594288v-13.955002c0-.766675-.599832-1.408677-1.396079-1.560372z" fill="%23ff8c00" stroke-width="1.980014" /></svg>') center center / 24px no-repeat var(--color-background-popup);
+    background: url("../images/object-locked.svg") center center / 24px
+        no-repeat var(--color-background-popup);
     height: 38px;
     padding: 4px 6px;
     width: 38px;
 }
 
-#rememberBtn svg {
-    fill: var(--color-primary);
-}
-
-#rememberBtn.disabled svg {
-    fill: gray;
+#rememberBtn.disabled {
+    filter: grayscale(100%);
 }
 
 #deleteFromDiskCB {

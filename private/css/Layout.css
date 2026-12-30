@@ -28,8 +28,7 @@ Required by:
 }
 
 #topNav {
-    color: #d4dce4;
-    font-family: 'Google Sans', -apple-system, 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    font-family: Verdana, Arial, Helvetica, sans-serif;
     font-size: 10px;
     padding: 13px 10px 0 0;
     position: absolute;
@@ -49,23 +48,18 @@ Required by:
 /* Navbar */
 
 #desktopNavbar {
-    background: var(--color-background);
-    color: var(--color-text);
-    border-bottom: 1px solid #3f3f3f;
-    height: 20px;
-    margin: 0 0px;
+    background-color: var(--color-background-default);
     overflow: hidden; /* Remove this line if you want the menu to be backward compatible with Firefox 2 */
 }
 
 #desktopNavbar ul {
-    background: var(--color-background);
     font-size: 12px;
     margin: 0;
     padding: 0;
     user-select: none;
 }
 
-#desktopNavbar>ul>li {
+#desktopNavbar > ul > li {
     float: left;
 }
 
@@ -73,19 +67,15 @@ Required by:
     display: block;
 }
 
-#desktopNavbar ul li #uploadLink {
-    background: var(--color-background);
-}
-
 #desktopNavbar ul li a {
-    color: var(--color-text);
+    color: var(--color-text-default);
     font-weight: normal;
     padding: 4px 10px;
 }
 
 #desktopNavbar ul li a:hover {
-    background-color: var(--color-background);
-    color: var(--color-text);
+    background-color: var(--color-background-hover);
+    color: var(--color-text-white);
 }
 
 #desktopNavbar a:hover img {
@@ -106,8 +96,8 @@ Required by:
 }
 
 #desktopNavbar li ul {
-    background: var(--color-background) url("../images/bg-dropdown.gif") repeat-y;
-    border: 1px solid var(--color-line-color);
+    background-color: var(--color-background-default);
+    border: 1px solid var(--color-border-default);
     left: -999em;
     position: absolute;
     z-index: 8000;
@@ -138,31 +128,17 @@ Required by:
 
 #desktopNavbar li ul li a,
 #desktopNavbar li ul li div.anchor {
-    color: var(--color-text);
+    color: var(--color-text-default);
     font-weight: normal;
     min-width: 155px;
     padding: 4px 10px 4px 23px;
     position: relative;
 }
 
-#desktopNavbar li ul.viewMenu li a {
-    background: var(--color-background);
-}
-
-#desktopNavbar li ul.viewMenu li a:hover {
-    background: var(--color-primary);
-    color: var(--color-background);
-}
-
-#desktopNavbar li ul.viewMenu li a:hover img {
-    filter: invert(1);
-}
-
 #desktopNavbar li ul li a:hover,
 #desktopNavbar li ul li div.anchor:hover {
-    background: var(--color-primary);
-    border-radius: 2px;
-    color: var(--color-background);
+    background-color: var(--color-background-hover);
+    color: var(--color-text-white);
 }
 
 /* lists nested under hovered list items */
@@ -181,16 +157,14 @@ Required by:
 }
 
 li.divider {
-    /*border-top: 1px solid #ebebeb;
+    border-top: 1px solid var(--color-border-default);
     margin-top: 2px;
-    padding-top: 3px;*/
-    border-top: 1px solid var(--color-line-color);
-    border-bottom: 1px solid var(--color-line-color);
+    padding-top: 3px;
 }
 
 #pageWrapper {
-    border-bottom: 1px solid var(--color-line-color);
-    border-top: 1px solid var(--color-line-color);
+    border-bottom: 1px solid var(--color-border-default);
+    border-top: 1px solid var(--color-border-default);
     overflow: hidden; /* This can be set to hidden or auto */
     position: relative;
 }
@@ -211,14 +185,10 @@ li.divider {
 }
 
 #desktopFooter {
-    background: var(--color-background);
-    font-family: 'Google Sans', -apple-system, 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    font-family: Verdana, Arial, Helvetica, sans-serif;
     font-size: 11px;
-    height: 100%;
-    display: flex;
-    line-height: normal;
-    justify-content: center;
-    align-items: center;
+    height: 28px;
+    padding: 2px;
 }
 
 /* Panel Layout
@@ -235,9 +205,7 @@ li.divider {
 /* Panels */
 
 .panel {
-    background: var(--color-background);
-    border-bottom: 1px solid var(--color-line-color);
-    color: var(--color-text);
+    border-bottom: 1px solid var(--color-border-default);
     overflow: auto;
     position: relative;
 }
@@ -246,9 +214,6 @@ li.divider {
     border-bottom: 0;
 }
 
-.panelAlt {
-    background: var(--color-background);
-}
 .bottomPanel {
     border-bottom: 0;
 }
@@ -258,33 +223,14 @@ li.divider {
     padding: 8px;
 }
 
-#mainPanel {
-    background: var(--color-background);
-        color: var(--color-text);
-}
-
 .panel-header {
-    background: var(--color-background);
-        border-bottom: 1px solid var(--color-line-color);
-        color: var(--color-text);
-    height: 30px;
+    border-bottom: 1px solid var(--color-border-default);
     overflow: hidden;
     position: relative;
 }
 
 .panel-headerContent {
     padding-top: 2px;
-}
-
-.panel-headerContent.tabs {
-    background-position: left -68px;
-}
-
-.panel-headerContent.tabs {
-    background: url("../images/tabs.gif") repeat-x;
-}
-.light .panel-headerContent.tabs {
-    background: url("../images/tabs-light.gif") repeat-x;
 }
 
 .panel-header h2 {
@@ -312,7 +258,6 @@ li.divider {
 /* Column and Panel Handles */
 
 .horizontalHandle {
-    background: url("../images/bg-handle-horizontal.gif") repeat-x;
     font-size: 1px;
     height: 4px;
     line-height: 1px;
@@ -324,7 +269,7 @@ li.divider {
 }
 
 .horizontalHandle .handleIcon {
-    background: var(--color-line-color) url("../images/handle-icon-horizontal.gif") center center
+    background: url("../images/handle-icon-horizontal.svg") center center
         no-repeat;
     height: 6px;
     margin: 0 auto;
@@ -332,8 +277,8 @@ li.divider {
 }
 
 .columnHandle {
-    background: var(--color-line-color) url("../images/handle-icon.gif") center center no-repeat;
-    border: 1px solid var(--color-line-color);
+    background: url("../images/handle-icon.svg") center center no-repeat;
+    border: 1px solid var(--color-border-default);
     border-bottom: 0;
     border-top: 0;
     float: left;
@@ -396,6 +341,7 @@ div.toolbox.divider {
 
 #desktopFooter td {
     text-align: left;
+    vertical-align: top;
 }
 
 td.speedLabel {
@@ -409,50 +355,4 @@ td.speedLabel {
 
 #DHTNodes {
     white-space: nowrap;
-}
-
-.progressbar_dark {
-    background: var(--color-background-alt);
-    color: var(--color-text-default) !important;
-}
-
-.progressbar_light {
-    background: var(--color-background-alt) !important;
-    color: var(--color-text) !important;
-}
-
-html body .logTableRowlogInfo {
-    color: var(--highlight-color--blue);
-}
-
-html body .logTableRowlogNormal {
-    color: var(--color-text-alt);
-}
-
-html body .logTableRowlogWarning {
-    color: var(--highlight-color--yellow);
-}
-
-html body .logTableRowlogError {
-    color: var(--highlight-color--red);
-}
-
-html body #logMessageTableDiv table.dynamicTable {
-        width: 100%;
-}
-
-html body #logView .vsb-menu {
-    background: var(--color-background);
-    border: 1px solid var(--color-line-color);
-}
-
-html body #propProgressWrapper {
-    display: flex;
-    position: relative;
-    flex-direction: row
-}
-
-html body #propProgressWrapper #progress {
-    width: 100%;
-    padding: 0 .5rem;
 }

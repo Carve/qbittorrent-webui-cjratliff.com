@@ -1,9 +1,9 @@
 # qBittorrent Web UI theme - cjratliff.com [^1]
 [^1]: Based on colorscheme from [cjratliff.com](https://cjratliff.com)
 
-![Screenshot](github/qBittorrent-webui-theme-CJRatliff.com.jpg)
+![Desktop, dark and light themes](github/qBittorrent-webui-theme-CJRatliff.com.jpg)
 
-![Screenshot of Light Theme](github/qBittorrent-webui-theme-CJRatliff.com-light.jpg)
+![Phone layout: torrent list, details and light theme](github/qBittorrent-webui-theme-CJRatliff.com-mobile.jpg)
 
 ## Installation
 First, you need to download a copy of the latest release (or clone / download this repository for the latest).
@@ -56,6 +56,11 @@ WebUI\RootFolder=/path/to/qbittorrent-webui-cjratliff.com
 ### Fonts
     Google Sans
 
+
+## Customizing
+All styling for the theme is in `private/css/cjratliff.css` (the login page uses `public/css/cjratliff-login.css`). The other stylesheets are stock qBittorrent, so upstream updates do not collide with the theme.
+
+The theme is dark unless **Light** is chosen under *Options > Behavior > Color scheme*. On screens up to 768px wide it switches to a phone layout: torrents become cards, with **Filters** and **Details** buttons, and a long press opens the context menu.
 
 ## Keeping up with upstream
 This theme is based on the [qBittorrent WebUI](https://github.com/qbittorrent/qBittorrent/tree/master/src/webui). `upstream.json` records which upstream release it matches.

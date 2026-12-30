@@ -10,101 +10,51 @@
             <span id="averageAvailability"></span>
         </span>
     </div>
-    <hr>
-    <fieldset>
-        <legend><b>Transfer</b></legend>
-        <table style="width: 100%">
-            <tbody>
-                <tr>
-                    <td class="generalLabel">Time Active:</td>
-                    <td id="time_elapsed"></td>
-                    <td class="generalLabel">ETA:</td>
-                    <td id="eta"></td>
-                    <td class="generalLabel">Connections:</td>
-                    <td id="nb_connections"></td>
-                </tr>
-                <tr>
-                    <td class="generalLabel">Downloaded:</td>
-                    <td id="total_downloaded"></td>
-                    <td class="generalLabel">Uploaded:</td>
-                    <td id="total_uploaded"></td>
-                    <td class="generalLabel">Seeds:</td>
-                    <td id="seeds"></td>
-                </tr>
-                <tr>
-                    <td class="generalLabel">Download Speed:</td>
-                    <td id="dl_speed"></td>
-                    <td class="generalLabel">Upload Speed:</td>
-                    <td id="up_speed"></td>
-                    <td class="generalLabel">Peers:</td>
-                    <td id="peers"></td>
-                </tr>
-                <tr>
-                    <td class="generalLabel">Download Limit:</td>
-                    <td id="dl_limit"></td>
-                    <td class="generalLabel">Upload Limit:</td>
-                    <td id="up_limit"></td>
-                    <td class="generalLabel">Wasted:</td>
-                    <td id="total_wasted"></td>
-                </tr>
-                <tr>
-                    <td class="generalLabel">Share Ratio:</td>
-                    <td id="share_ratio"></td>
-                    <td class="generalLabel">Reannounce In:</td>
-                    <td id="reannounce"></td>
-                    <td class="generalLabel">Last Seen Complete:</td>
-                    <td id="last_seen"></td>
-                </tr>
-                <tr>
-                    <td class="generalLabel" title="Ratio / Time Active (in months), indicates how popular the torrent is">Popularity:</td>
-                    <td id="popularity" title="Ratio / Time Active (in months), indicates how popular the torrent is"></td>
-                </tr>
-            </tbody>
-        </table>
-    </fieldset>
-    <fieldset>
-        <legend><b>Information</b></legend>
-        <table style="width: 100%">
-            <tbody>
-                <tr>
-                    <td class="generalLabel">Total Size:</td>
-                    <td id="total_size"></td>
-                    <td class="generalLabel">Pieces:</td>
-                    <td id="pieces"></td>
-                    <td class="generalLabel">Created By:</td>
-                    <td id="created_by"></td>
-                </tr>
-                <tr>
-                    <td class="generalLabel">Added On:</td>
-                    <td id="addition_date"></td>
-                    <td class="generalLabel">Completed On:</td>
-                    <td id="completion_date"></td>
-                    <td class="generalLabel">Created On:</td>
-                    <td id="creation_date"></td>
-                </tr>
-                <tr>
-                    <td class="generalLabel">Private:</td>
-                    <td id="private"></td>
-                </tr>
-                <tr>
-                    <td class="generalLabel">Info Hash v1:</td>
-                    <td colspan="5" id="torrent_hash_v1"></td>
-                </tr>
-                <tr>
-                    <td class="generalLabel">Info Hash v2:</td>
-                    <td colspan="5" id="torrent_hash_v2"></td>
-                </tr>
-                <tr>
-                    <td class="generalLabel">Save Path:</td>
-                    <td colspan="5" id="save_path"></td>
-                </tr>
-                <tr>
-                    <td class="generalLabel">Comment:</td>
-                    <td colspan="5" style="white-space: pre-wrap;" id="comment"></td>
-                </tr>
-            </tbody>
-        </table>
-    </fieldset>
+    <div class="generalContent">
+        <section class="generalStats">
+            <div class="generalRow"><span class="generalLabel">Downloaded</span><span id="total_downloaded"></span></div>
+            <div class="generalRow"><span class="generalLabel">Uploaded</span><span id="total_uploaded"></span></div>
+            <div class="generalRow"><span class="generalLabel">Share Ratio</span><span id="share_ratio"></span></div>
+            <div class="generalRow"><span class="generalLabel">Download Speed</span><span id="dl_speed"></span></div>
+            <div class="generalRow"><span class="generalLabel">Upload Speed</span><span id="up_speed"></span></div>
+            <div class="generalRow"><span class="generalLabel">ETA</span><span id="eta"></span></div>
+        </section>
+        <div class="generalCards">
+        <section class="generalCard">
+            <h4>Activity</h4>
+            <div class="generalRow"><span class="generalLabel">Time Active</span><span id="time_elapsed"></span></div>
+            <div class="generalRow"><span class="generalLabel">Reannounce In</span><span id="reannounce"></span></div>
+            <div class="generalRow"><span class="generalLabel">Last Seen Complete</span><span id="last_seen"></span></div>
+            <div class="generalRow" title="Ratio / Time Active (in months), indicates how popular the torrent is"><span class="generalLabel">Popularity</span><span id="popularity" title="Ratio / Time Active (in months), indicates how popular the torrent is"></span></div>
+            <div class="generalRow"><span class="generalLabel">Wasted</span><span id="total_wasted"></span></div>
+        </section>
+        <section class="generalCard">
+            <h4>Swarm and limits</h4>
+            <div class="generalRow"><span class="generalLabel">Seeds</span><span id="seeds"></span></div>
+            <div class="generalRow"><span class="generalLabel">Peers</span><span id="peers"></span></div>
+            <div class="generalRow"><span class="generalLabel">Connections</span><span id="nb_connections"></span></div>
+            <div class="generalRow"><span class="generalLabel">Download Limit</span><span id="dl_limit"></span></div>
+            <div class="generalRow"><span class="generalLabel">Upload Limit</span><span id="up_limit"></span></div>
+        </section>
+        <section class="generalCard">
+            <h4>Torrent</h4>
+            <div class="generalRow"><span class="generalLabel">Total Size</span><span id="total_size"></span></div>
+            <div class="generalRow"><span class="generalLabel">Pieces</span><span id="pieces"></span></div>
+            <div class="generalRow"><span class="generalLabel">Added On</span><span id="addition_date"></span></div>
+            <div class="generalRow"><span class="generalLabel">Completed On</span><span id="completion_date"></span></div>
+            <div class="generalRow"><span class="generalLabel">Private</span><span id="private"></span></div>
+        </section>
+        </div>
+        <section class="generalCard generalWide">
+            <h4>Files and source</h4>
+            <div class="generalRow"><span class="generalLabel">Save Path</span><span id="save_path"></span></div>
+            <div class="generalRow"><span class="generalLabel">Info Hash v1</span><span id="torrent_hash_v1"></span></div>
+            <div class="generalRow"><span class="generalLabel">Info Hash v2</span><span id="torrent_hash_v2"></span></div>
+            <div class="generalRow"><span class="generalLabel">Created By</span><span id="created_by"></span></div>
+            <div class="generalRow"><span class="generalLabel">Created On</span><span id="creation_date"></span></div>
+            <div class="generalRow"><span class="generalLabel">Comment</span><span id="comment"></span></div>
+        </section>
+    </div>
 </div>
 
 <div id="propTrackers" class="propertiesTabContent invisible unselectable">

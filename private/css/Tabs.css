@@ -19,12 +19,7 @@ Required by:
 
 .toolbarTabs {
     overflow: visible;
-    padding: 0 5px 2px 2px;
     user-select: none;
-}
-
-.light .toolbarTabs {
-    background: url("../images/tabs-light.gif") repeat-x;
 }
 
 .tab-menu {
@@ -46,24 +41,15 @@ Required by:
     filter: var(--color-icon-hover);
 }
 
-.tab-menu .selected img,
-.tab-menu li:hover img {
-    filter: var(--color-icon-hover);
-}
-
 .tab-menu li a {
     align-items: center;
-    background: url("../images/tabs.gif") repeat-x;
-    background-position: right -35px;
-    border-radius: 6%;
-    color: var(--color-text);
+    background-color: var(--color-background-default);
+    border-radius: 3px 3px 0 0;
+    color: var(--color-text-default);
     display: flex;
-    justify-content: center;
-    align-items: center;
-    font-weight: normal;
     gap: 5px;
-    margin-left: 8px;
-    padding: 6px 15px 5px 9px;
+    margin-left: 6px;
+    padding: 5px 7px 3px;
     text-align: center;
 }
 
@@ -77,22 +63,6 @@ Required by:
 }
 
 .tab-menu li.selected a {
-    background: url("../images/tabs.gif") repeat-x;
-    background-position: right 0;
-    color: #e0e0e0;
-    font-weight: bold;
-    border-radius: 6%;
-}
-
-.light .tab-menu li,
-.light .tab-menu li.selected,
-.light .tab-menu li a,
-.light .tab-menu li.selected a {
-    background: url("../images/tabs-light.gif") repeat-x;
-}
-
-.light .tab-menu li.selected,
-.light .tab-menu li.selected a {
+    background-color: var(--color-background-blue);
     color: var(--color-text-white);
-    font-weight: 600;
 }
